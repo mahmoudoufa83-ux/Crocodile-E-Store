@@ -1,5 +1,7 @@
 import "../styles/ProductPage.css";
 
+import { useEffect } from "react";
+
 import ProductCard from "../components/common/ProductCard";
 import FilterSidebar from "../components/products/FilterSidebar";
 
@@ -20,6 +22,164 @@ function Products() {
   } = useFilter();
 
   const keyword = (search || "").trim().toLowerCase();
+
+  /*
+   * =========================
+   * SEO محلي لصفحة المنتجات
+   * =========================
+   *
+   * العنوان والوصف بيتغيروا حسب
+   * الفلتر (category / brand) المختار،
+   * وده بيدي محتوى SEO مختلف لكل
+   * تركيبة فلتر بدل عنوان ثابت.
+   */
+
+  useEffect(() => {
+    const brandPart =
+      brand && brand !== "All"
+        ? `${brand} `
+        : "";
+
+    const categoryPart =
+      category && category !== "All"
+        ? `${category} `
+        : "منتجات ";
+
+    const pageTitle = `${brandPart}${categoryPart}طابعات وأحبار وتونر في مصر | Crocodile Print Solutions`;
+
+    const pageDescription = `تسوق ${brandPart}${categoryPart}طابعات، أحبار، وتونر أونلاين في مصر بأفضل الأسعار. توصيل سريع لجميع المحافظات: القاهرة، الجيزة، الإسكندرية، وباقي مصر مع Crocodile Print Solutions.`;
+
+    /*
+     * TITLE
+     */
+    document.title = pageTitle;
+
+    /*
+     * DESCRIPTION
+     */
+    let descriptionMeta =
+      document.querySelector(
+        'meta[name="description"]'
+      ) as HTMLMetaElement | null;
+
+    if (!descriptionMeta) {
+      descriptionMeta =
+        document.createElement("meta");
+
+      descriptionMeta.name =
+        "description";
+
+      document.head.appendChild(
+        descriptionMeta
+      );
+    }
+
+    descriptionMeta.content =
+      pageDescription;
+
+    /*
+     * ROBOTS
+     */
+    let robotsMeta =
+      document.querySelector(
+        'meta[name="robots"]'
+      ) as HTMLMetaElement | null;
+
+    if (!robotsMeta) {
+      robotsMeta =
+        document.createElement("meta");
+
+      robotsMeta.name = "robots";
+
+      document.head.appendChild(
+        robotsMeta
+      );
+    }
+
+    robotsMeta.content =
+      "index, follow";
+
+    /*
+     * CANONICAL
+     */
+    let canonical =
+      document.querySelector(
+        'link[rel="canonical"]'
+      ) as HTMLLinkElement | null;
+
+    if (!canonical) {
+      canonical =
+        document.createElement("link");
+
+      canonical.rel = "canonical";
+
+      document.head.appendChild(
+        canonical
+      );
+    }
+
+    canonical.href =
+      "https://crocodilehp.com/products";
+
+    /*
+     * OPEN GRAPH
+     */
+    function setMetaProperty(
+      property: string,
+      content: string
+    ) {
+      let meta =
+        document.querySelector(
+          `meta[property="${property}"]`
+        ) as HTMLMetaElement | null;
+
+      if (!meta) {
+        meta =
+          document.createElement(
+            "meta"
+          );
+
+        meta.setAttribute(
+          "property",
+          property
+        );
+
+        document.head.appendChild(
+          meta
+        );
+      }
+
+      meta.content = content;
+    }
+
+    setMetaProperty(
+      "og:title",
+      pageTitle
+    );
+
+    setMetaProperty(
+      "og:description",
+      pageDescription
+    );
+
+    setMetaProperty(
+      "og:url",
+      "https://crocodilehp.com/products"
+    );
+
+    setMetaProperty(
+      "og:type",
+      "website"
+    );
+
+    /*
+     * CLEANUP عند مغادرة الصفحة
+     */
+    return () => {
+      document.title =
+        "Crocodile Print Solutions";
+    };
+  }, [category, brand]);
 
   /*
    * توحيد اسم الـ Category

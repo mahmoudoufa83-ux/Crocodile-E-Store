@@ -381,6 +381,8 @@ function ProductDetails() {
                 }
                 loading="eager"
                 decoding="async"
+                width="600"
+                height="600"
               />
 
             </div>
@@ -477,8 +479,7 @@ function ProductDetails() {
                 type="button"
                 onClick={() => {
                   if (
-                    quantity <
-                    product.stock
+                    quantity < product.stock
                   ) {
                     setQuantity(
                       quantity + 1
