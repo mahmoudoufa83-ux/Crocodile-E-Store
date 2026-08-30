@@ -16,10 +16,7 @@ function Checkout() {
     clearCart,
   } = useCart();
 
-  const {
-    addOrder,
-    getShippingCost,
-  } = useOrders();
+  const { addOrder } = useOrders();
 
   const { user } = useAuth();
 
@@ -48,13 +45,15 @@ function Checkout() {
    * =========================
    * SHIPPING
    * =========================
+   *
+   * الشحن بقى مسؤولية العميل بالكامل.
+   * العميل بيختار شركة الشحن اللي يفضلها
+   * ويدفعلها مباشرة وقت الاستلام.
+   *
+   * لذلك التكلفة النهائية = سعر المنتجات فقط.
    */
 
-  const shippingCost =
-    getShippingCost(city);
-
-  const finalTotal =
-    totalPrice + shippingCost;
+  const finalTotal = totalPrice;
 
   /*
    * =========================
@@ -79,14 +78,6 @@ function Checkout() {
     ) {
       alert(
         "Please fill all billing details."
-      );
-
-      return;
-    }
-
-    if (shippingCost <= 0) {
-      alert(
-        "Please select a valid governorate."
       );
 
       return;
@@ -123,10 +114,10 @@ function Checkout() {
           totalPrice,
 
         /*
-         * Shipping cost
+         * لا يوجد شحن يتم تحصيله من المتجر.
+         * الشحن مسؤولية العميل مع شركة الشحن.
          */
-        shippingCost:
-          shippingCost,
+        shippingCost: 0,
 
         /*
          * Final order total
@@ -386,28 +377,32 @@ function Checkout() {
           </select>
 
           {/* =========================
-              SHIPPING INFO
+              SHIPPING NOTICE
           ========================== */}
 
-          {city && (
-            <div
-              style={{
-                marginTop: "15px",
-                padding: "15px",
-                background:
-                  "#f7f7f7",
-                borderRadius:
-                  "10px",
-              }}
-            >
-              <strong>
-                Shipping:
-              </strong>{" "}
-
-              {shippingCost.toLocaleString()}{" "}
-              EGP
-            </div>
-          )}
+          <div
+            style={{
+              marginTop: "15px",
+              padding: "15px",
+              background:
+                "#fff8e6",
+              border:
+                "1px solid #f0d98c",
+              borderRadius:
+                "10px",
+              fontSize:
+                "14px",
+              lineHeight:
+                "1.6",
+            }}
+          >
+            <strong>
+              ملاحظة الشحن:
+            </strong>{" "}
+            تكلفة الشحن غير مشمولة في السعر أعلاه.
+            يقوم العميل باختيار شركة الشحن المفضلة له
+            ودفع تكلفة الشحن مباشرة لشركة الشحن عند الاستلام.
+          </div>
 
           <button
             className="place-order"
@@ -471,20 +466,27 @@ function Checkout() {
           </div>
 
           {/* =========================
-              SHIPPING
+              SHIPPING NOTE
           ========================== */}
 
           <div
             className="summary-total"
+            style={{
+              fontSize: "13px",
+              opacity: 0.8,
+            }}
           >
-            <h3>
+            <h3
+              style={{
+                fontSize: "14px",
+              }}
+            >
               Shipping
             </h3>
 
-            <h3>
-              {shippingCost.toLocaleString()}{" "}
-              EGP
-            </h3>
+            <span>
+              Paid to courier on delivery
+            </span>
           </div>
 
           <hr />

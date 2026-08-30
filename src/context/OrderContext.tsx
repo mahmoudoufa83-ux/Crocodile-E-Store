@@ -21,7 +21,6 @@ import {
 import { db } from "../firebase";
 
 import { useAuth } from "./AuthContext";
-import { useStore } from "./StoreContext";
 
 import type {
   Order,
@@ -47,10 +46,6 @@ type OrderContextType = {
   ) => Promise<void>;
 
   refreshOrders: () => Promise<void>;
-
-  getShippingCost: (
-    city: string
-  ) => number;
 };
 
 const OrderContext =
@@ -68,238 +63,11 @@ export function OrderProvider({
     loading: authLoading,
   } = useAuth();
 
-  const { settings } = useStore();
-
   const [orders, setOrders] =
     useState<Order[]>([]);
 
   const [loading, setLoading] =
     useState(true);
-
-  /*
-   * =========================
-   * SHIPPING COST
-   * =========================
-   *
-   * Finds the shipping price
-   * according to the customer's
-   * governorate.
-   */
-
-  function getShippingCost(
-    city: string
-  ): number {
-    if (!city) {
-      return 0;
-    }
-
-    const normalizedCity =
-      city.trim().toLowerCase();
-
-    const shippingRates =
-      settings.shippingRates;
-
-    const cityMap: Record<
-      string,
-      keyof typeof shippingRates
-    > = {
-      cairo: "Cairo",
-
-      "القاهرة": "Cairo",
-
-      giza: "Giza",
-
-      "الجيزة": "Giza",
-
-      alexandria:
-        "Alexandria",
-
-      "الإسكندرية":
-        "Alexandria",
-
-      "alexandria governorate":
-        "Alexandria",
-
-      qalyubia:
-        "Qalyubia",
-
-      "القليوبية":
-        "Qalyubia",
-
-      dakahlia:
-        "Dakahlia",
-
-      "الدقهلية":
-        "Dakahlia",
-
-      sharqia:
-        "Sharqia",
-
-      "الشرقية":
-        "Sharqia",
-
-      gharbia:
-        "Gharbia",
-
-      "الغربية":
-        "Gharbia",
-
-      monufia:
-        "Monufia",
-
-      "المنوفية":
-        "Monufia",
-
-      beheira:
-        "Beheira",
-
-      "البحيرة":
-        "Beheira",
-
-      "kafr el sheikh":
-        "KafrElSheikh",
-
-      "kafr-el-sheikh":
-        "KafrElSheikh",
-
-      "كفر الشيخ":
-        "KafrElSheikh",
-
-      damietta:
-        "Damietta",
-
-      "دمياط":
-        "Damietta",
-
-      "port said":
-        "PortSaid",
-
-      "port-said":
-        "PortSaid",
-
-      "بورسعيد":
-        "PortSaid",
-
-      ismailia:
-        "Ismailia",
-
-      "ismailia governorate":
-        "Ismailia",
-
-      "الإسماعيلية":
-        "Ismailia",
-
-      suez:
-        "Suez",
-
-      "السويس":
-        "Suez",
-
-      "north sinai":
-        "NorthSinai",
-
-      "north-sinai":
-        "NorthSinai",
-
-      "شمال سيناء":
-        "NorthSinai",
-
-      "south sinai":
-        "SouthSinai",
-
-      "south-sinai":
-        "SouthSinai",
-
-      "جنوب سيناء":
-        "SouthSinai",
-
-      fayoum:
-        "Fayoum",
-
-      "الفيوم":
-        "Fayoum",
-
-      "beni suef":
-        "BeniSuef",
-
-      "beni-suef":
-        "BeniSuef",
-
-      "بني سويف":
-        "BeniSuef",
-
-      minya:
-        "Minya",
-
-      "المنيا":
-        "Minya",
-
-      assiut:
-        "Assiut",
-
-      "أسيوط":
-        "Assiut",
-
-      sohag:
-        "Sohag",
-
-      "سوهاج":
-        "Sohag",
-
-      qena:
-        "Qena",
-
-      "قنا":
-        "Qena",
-
-      luxor:
-        "Luxor",
-
-      "الأقصر":
-        "Luxor",
-
-      aswan:
-        "Aswan",
-
-      "أسوان":
-        "Aswan",
-
-      "red sea":
-        "RedSea",
-
-      "red-sea":
-        "RedSea",
-
-      "البحر الأحمر":
-        "RedSea",
-
-      "new valley":
-        "NewValley",
-
-      "new-valley":
-        "NewValley",
-
-      "الوادي الجديد":
-        "NewValley",
-
-      matrouh:
-        "Matrouh",
-
-      "مطروح":
-        "Matrouh",
-    };
-
-    const rateKey =
-      cityMap[normalizedCity];
-
-    if (!rateKey) {
-      return 0;
-    }
-
-    return Number(
-      shippingRates[rateKey] ?? 0
-    );
-  }
 
   /*
    * =========================
@@ -399,26 +167,17 @@ export function OrderProvider({
    * 1. Guest
    * 2. Normal User
    * 3. Admin
+   *
+   * الشحن بقى مسؤولية العميل بالكامل،
+   * والمتجر لا يحصّل أي تكلفة شحن.
+   * لذلك shippingCost دايماً صفر،
+   * وfinalTotal = سعر المنتجات فقط.
    */
 
   async function addOrder(
     order: OrderData
   ): Promise<void> {
     try {
-      /*
-       * Calculate shipping again
-       * before saving the order.
-       *
-       * This makes sure the price
-       * stored in Firestore matches
-       * the selected governorate.
-       */
-
-      const shippingCost =
-        getShippingCost(
-          order.city
-        );
-
       /*
        * Products total.
        */
@@ -427,12 +186,18 @@ export function OrderProvider({
         Number(order.total);
 
       /*
+       * لا يوجد شحن يتم تحصيله
+       * من المتجر.
+       */
+
+      const shippingCost = 0;
+
+      /*
        * Final order total.
        */
 
       const finalTotal =
-        productsTotal +
-        shippingCost;
+        productsTotal;
 
       /*
        * =========================
@@ -665,8 +430,6 @@ export function OrderProvider({
         deleteOrder,
 
         refreshOrders,
-
-        getShippingCost,
       }}
     >
       {children}
