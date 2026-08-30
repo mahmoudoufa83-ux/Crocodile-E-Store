@@ -3,6 +3,7 @@ import "../../styles/ProductCard.css";
 import {
   FaHeart,
   FaShoppingCart,
+  FaBolt,
 } from "react-icons/fa";
 
 import {
@@ -75,6 +76,46 @@ function ProductCard({
         product.category || "Unknown",
       stock: product.stock ?? 0,
     });
+  }
+
+  /*
+   * =========================
+   * BUY IT NOW
+   * =========================
+   *
+   * بيضيف المنتج للكارت بكمية 1
+   * وبعدين يوديك مباشرة على صفحة
+   * الدفع من غير ما تحتاج تروح
+   * للكارت الأول.
+   */
+
+  function handleBuyNow(
+    event: React.MouseEvent
+  ) {
+    event.stopPropagation();
+    event.preventDefault();
+
+    if ((product.stock ?? 0) === 0) {
+      return;
+    }
+
+    addToCart({
+      id: product.id,
+      name:
+        product.name ||
+        "Unnamed Product",
+      price: product.price ?? 0,
+      image:
+        product.image ||
+        "https://via.placeholder.com/300x300?text=No+Image",
+      brand:
+        product.brand || "Unknown",
+      category:
+        product.category || "Unknown",
+      stock: product.stock ?? 0,
+    });
+
+    navigate("/checkout");
   }
 
   return (
@@ -201,23 +242,40 @@ function ProductCard({
         </div>
 
         {/* =========================
-            ADD TO CART
+            ADD TO CART / BUY NOW
         ========================== */}
 
-        <button
-          type="button"
-          className="add-cart"
-          disabled={
-            (product.stock ?? 0) === 0
-          }
-          onClick={handleAddToCart}
-        >
-          <FaShoppingCart />
+        <div className="action-buttons">
 
-          {(product.stock ?? 0) > 0
-            ? "Add To Cart"
-            : "Out Of Stock"}
-        </button>
+          <button
+            type="button"
+            className="add-cart"
+            disabled={
+              (product.stock ?? 0) === 0
+            }
+            onClick={handleAddToCart}
+          >
+            <FaShoppingCart />
+
+            {(product.stock ?? 0) > 0
+              ? "Add To Cart"
+              : "Out Of Stock"}
+          </button>
+
+          <button
+            type="button"
+            className="buy-now"
+            disabled={
+              (product.stock ?? 0) === 0
+            }
+            onClick={handleBuyNow}
+          >
+            <FaBolt />
+
+            Buy It Now
+          </button>
+
+        </div>
 
       </div>
     </div>

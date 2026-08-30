@@ -262,6 +262,16 @@
 }
 
 /* =========================================================
+   ACTION BUTTONS (ADD TO CART + BUY NOW)
+   ========================================================= */
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* =========================================================
    ADD TO CART
    ========================================================= */
 
@@ -321,6 +331,71 @@
 }
 
 /* =========================================================
+   BUY IT NOW
+   ========================================================= */
+
+.buy-now {
+  width: 100%;
+
+  min-height: 50px;
+
+  padding: 14px 15px;
+
+  border: 2px solid #8d7b68;
+
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #8d7b68;
+
+  font-size: 16px;
+
+  font-family: inherit;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  gap: 10px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.2s ease;
+}
+
+.buy-now:hover:not(:disabled) {
+  background: #8d7b68;
+
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+.buy-now:disabled {
+  border-color: #bfbfbf;
+
+  color: #bfbfbf;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+.buy-now:disabled:hover {
+  background: #ffffff;
+
+  color: #bfbfbf;
+
+  transform: none;
+}
+
+/* =========================================================
    MOBILE
    ========================================================= */
 
@@ -341,7 +416,8 @@
     font-size: 22px;
   }
 
-  .add-cart {
+  .add-cart,
+  .buy-now {
     min-height: 48px;
 
     font-size: 15px;
