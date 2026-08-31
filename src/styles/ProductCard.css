@@ -262,6 +262,28 @@
 }
 
 /* =========================================================
+   FREE SHIPPING BADGE
+   ========================================================= */
+
+.free-shipping-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 14px;
+
+  padding: 8px 12px;
+
+  background: #eaf7ec;
+  color: #1e7d32;
+
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================================
    ACTION BUTTONS (ADD TO CART + BUY NOW)
    ========================================================= */
 

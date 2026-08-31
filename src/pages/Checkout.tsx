@@ -7,6 +7,8 @@ import { useCart } from "../context/CartContext";
 import { useOrders } from "../context/OrderContext";
 import { useAuth } from "../context/AuthContext";
 
+import { FREE_SHIPPING_ACTIVE } from "../config/shipping";
+
 function Checkout() {
   const navigate = useNavigate();
 
@@ -380,29 +382,55 @@ function Checkout() {
               SHIPPING NOTICE
           ========================== */}
 
-          <div
-            style={{
-              marginTop: "15px",
-              padding: "15px",
-              background:
-                "#fff8e6",
-              border:
-                "1px solid #f0d98c",
-              borderRadius:
-                "10px",
-              fontSize:
-                "14px",
-              lineHeight:
-                "1.6",
-            }}
-          >
-            <strong>
-              ملاحظة الشحن:
-            </strong>{" "}
-            تكلفة الشحن غير مشمولة في السعر أعلاه.
-            يقوم العميل باختيار شركة الشحن المفضلة له
-            ودفع تكلفة الشحن مباشرة لشركة الشحن عند الاستلام.
-          </div>
+          {FREE_SHIPPING_ACTIVE ? (
+            <div
+              style={{
+                marginTop: "15px",
+                padding: "15px",
+                background:
+                  "#eaf7ec",
+                border:
+                  "1px solid #1e7d32",
+                borderRadius:
+                  "10px",
+                fontSize:
+                  "14px",
+                lineHeight:
+                  "1.6",
+                color:
+                  "#1e7d32",
+              }}
+            >
+              🚚 <strong>
+                شحن مجاني:
+              </strong>{" "}
+              طلبك هيتوصلك مجانًا لفترة محدودة، على حساب Crocodile Print Solutions.
+            </div>
+          ) : (
+            <div
+              style={{
+                marginTop: "15px",
+                padding: "15px",
+                background:
+                  "#fff8e6",
+                border:
+                  "1px solid #f0d98c",
+                borderRadius:
+                  "10px",
+                fontSize:
+                  "14px",
+                lineHeight:
+                  "1.6",
+              }}
+            >
+              <strong>
+                ملاحظة الشحن:
+              </strong>{" "}
+              تكلفة الشحن غير مشمولة في السعر أعلاه.
+              يقوم العميل باختيار شركة الشحن المفضلة له
+              ودفع تكلفة الشحن مباشرة لشركة الشحن عند الاستلام.
+            </div>
+          )}
 
           <button
             className="place-order"
@@ -485,7 +513,9 @@ function Checkout() {
             </h3>
 
             <span>
-              Paid to courier on delivery
+              {FREE_SHIPPING_ACTIVE
+                ? "Free 🚚"
+                : "Paid to courier on delivery"}
             </span>
           </div>
 

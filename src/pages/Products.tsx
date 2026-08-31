@@ -9,6 +9,8 @@ import { useSearch } from "../context/SearchContext";
 import { useFilter } from "../context/FilterContext";
 import { useProducts } from "../context/ProductContext";
 
+import { FREE_SHIPPING_ACTIVE } from "../config/shipping";
+
 function Products() {
   const { search } = useSearch();
   const { products } = useProducts();
@@ -327,6 +329,27 @@ function Products() {
         ========================== */}
 
         <div className="products-content">
+
+          {/* =========================
+              FREE SHIPPING BANNER
+          ========================== */}
+
+          {FREE_SHIPPING_ACTIVE && (
+            <div
+              style={{
+                textAlign: "center",
+                padding: "14px 20px",
+                marginBottom: "20px",
+                background: "#eaf7ec",
+                color: "#1e7d32",
+                borderRadius: "10px",
+                fontSize: "15px",
+                fontWeight: 600,
+              }}
+            >
+              🚚 شحن مجاني على جميع الطلبات لفترة محدودة
+            </div>
+          )}
 
           <div className="section-title">
             <span>OUR STORE</span>

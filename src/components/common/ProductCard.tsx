@@ -4,6 +4,7 @@ import {
   FaHeart,
   FaShoppingCart,
   FaBolt,
+  FaTruck,
 } from "react-icons/fa";
 
 import {
@@ -14,6 +15,8 @@ import {
 import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 import type { Product } from "../../types/Product";
+
+import { FREE_SHIPPING_ACTIVE } from "../../config/shipping";
 
 function ProductCard({
   product,
@@ -77,17 +80,6 @@ function ProductCard({
       stock: product.stock ?? 0,
     });
   }
-
-  /*
-   * =========================
-   * BUY IT NOW
-   * =========================
-   *
-   * بيضيف المنتج للكارت بكمية 1
-   * وبعدين يوديك مباشرة على صفحة
-   * الدفع من غير ما تحتاج تروح
-   * للكارت الأول.
-   */
 
   function handleBuyNow(
     event: React.MouseEvent
@@ -240,6 +232,17 @@ function ProductCard({
           )}
 
         </div>
+
+        {/* =========================
+            FREE SHIPPING BADGE
+        ========================== */}
+
+        {FREE_SHIPPING_ACTIVE && (
+          <div className="free-shipping-badge">
+            <FaTruck />
+            شحن مجاني لفترة محدودة
+          </div>
+        )}
 
         {/* =========================
             ADD TO CART / BUY NOW
