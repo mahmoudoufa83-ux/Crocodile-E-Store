@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 import ProductCard from "../components/common/ProductCard";
 import FilterSidebar from "../components/products/FilterSidebar";
+import Reveal from "../components/common/Reveal";
 
 import { useSearch } from "../context/SearchContext";
 import { useFilter } from "../context/FilterContext";
@@ -367,11 +368,17 @@ function Products() {
 
             {filteredProducts.length > 0 ? (
               filteredProducts.map(
-                (product) => (
-                  <ProductCard
+                (product, index) => (
+                  <Reveal
                     key={product.id}
-                    product={product}
-                  />
+                    delay={
+                      (index % 8) * 70
+                    }
+                  >
+                    <ProductCard
+                      product={product}
+                    />
+                  </Reveal>
                 )
               )
             ) : (

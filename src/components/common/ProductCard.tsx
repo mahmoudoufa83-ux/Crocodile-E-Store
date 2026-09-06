@@ -1,5 +1,7 @@
 import "../../styles/ProductCard.css";
 
+import { motion } from "framer-motion";
+
 import {
   FaHeart,
   FaShoppingCart,
@@ -110,8 +112,38 @@ function ProductCard({
     navigate("/checkout");
   }
 
+  /*
+   * =========================
+   * SPRING TRANSITIONS
+   * =========================
+   *
+   * إعدادات مشتركة للحركة المرنة
+   * (spring physics) عبر كل الأزرار
+   * والكارت، عشان الإحساس يبقى
+   * موحّد في كل حتة.
+   */
+
+  const cardSpring = {
+    type: "spring" as const,
+    stiffness: 260,
+    damping: 20,
+  };
+
+  const buttonSpring = {
+    type: "spring" as const,
+    stiffness: 400,
+    damping: 17,
+  };
+
   return (
-    <div className="product-card">
+    <motion.div
+      className="product-card"
+      whileHover={{
+        y: -10,
+        scale: 1.015,
+      }}
+      transition={cardSpring}
+    >
 
       {/* =========================
           PRODUCT IMAGE
@@ -165,14 +197,22 @@ function ProductCard({
           WISHLIST
       ========================== */}
 
-      <button
+      <motion.button
         type="button"
         className="wishlist-btn"
         onClick={handleWishlist}
         aria-label="Add to wishlist"
+        whileHover={{
+          scale: 1.15,
+          rotate: -8,
+        }}
+        whileTap={{
+          scale: 0.9,
+        }}
+        transition={buttonSpring}
       >
         <FaHeart />
-      </button>
+      </motion.button>
 
       {/* =========================
           PRODUCT INFO
@@ -250,38 +290,60 @@ function ProductCard({
 
         <div className="action-buttons">
 
-          <button
+          <motion.button
             type="button"
             className="add-cart"
             disabled={
               (product.stock ?? 0) === 0
             }
             onClick={handleAddToCart}
+            whileHover={
+              (product.stock ?? 0) > 0
+                ? { scale: 1.04 }
+                : undefined
+            }
+            whileTap={
+              (product.stock ?? 0) > 0
+                ? { scale: 0.95 }
+                : undefined
+            }
+            transition={buttonSpring}
           >
             <FaShoppingCart />
 
             {(product.stock ?? 0) > 0
               ? "Add To Cart"
               : "Out Of Stock"}
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
             className="buy-now"
             disabled={
               (product.stock ?? 0) === 0
             }
             onClick={handleBuyNow}
+            whileHover={
+              (product.stock ?? 0) > 0
+                ? { scale: 1.04 }
+                : undefined
+            }
+            whileTap={
+              (product.stock ?? 0) > 0
+                ? { scale: 0.95 }
+                : undefined
+            }
+            transition={buttonSpring}
           >
             <FaBolt />
 
             Buy It Now
-          </button>
+          </motion.button>
 
         </div>
 
       </div>
-    </div>
+    </motion.div>
   );
 }
 

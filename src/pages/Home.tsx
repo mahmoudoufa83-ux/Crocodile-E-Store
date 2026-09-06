@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 
+import Reveal from "../components/common/Reveal";
+
 import Hero from "../components/home/Hero";
 import Categories from "../components/home/Categories";
 import FeaturedProducts from "../components/home/FeaturedProducts";
@@ -43,6 +45,7 @@ function Home() {
     <>
       {/* =========================
           HERO
+          (يظهر فورًا من غير حركة)
       ========================== */}
 
       <Hero />
@@ -51,37 +54,49 @@ function Home() {
           CATEGORIES
       ========================== */}
 
-      <Categories />
+      <Reveal>
+        <Categories />
+      </Reveal>
 
       {/* =========================
           FEATURED PRODUCTS
       ========================== */}
 
-      <FeaturedProducts />
+      <Reveal>
+        <FeaturedProducts />
+      </Reveal>
 
       {/* =========================
           OFFERS
       ========================== */}
 
-      <Offers />
+      <Reveal>
+        <Offers />
+      </Reveal>
 
       {/* =========================
           WHY CHOOSE US
       ========================== */}
 
-      <WhyChooseUs />
+      <Reveal>
+        <WhyChooseUs />
+      </Reveal>
 
       {/* =========================
           BRANDS
       ========================== */}
 
-      <Brands />
+      <Reveal>
+        <Brands />
+      </Reveal>
 
       {/* =========================
           TESTIMONIALS
       ========================== */}
 
-      <Testimonials />
+      <Reveal>
+        <Testimonials />
+      </Reveal>
     </>
   );
 }
