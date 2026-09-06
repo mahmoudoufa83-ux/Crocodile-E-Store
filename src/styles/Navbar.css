@@ -26,10 +26,24 @@ NAVBAR
   position: fixed;
   top: 0;
   left: 0;
+  transform: translateX(0);
 
   z-index: 10000;
 
   box-shadow: 0 5px 20px rgba(21, 128, 61, 0.12);
+
+  border-radius: 0;
+
+  transition:
+    width 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    top 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    left 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    border-radius 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.45s ease,
+    box-shadow 0.45s ease;
 }
 
 /* =========================================================
@@ -58,6 +72,9 @@ CONTAINER
   align-items: center;
 
   column-gap: 28px;
+
+  transition:
+    height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* =========================================================
@@ -145,6 +162,8 @@ LOGO TEXT
   line-height: 1;
 
   font-weight: 700;
+
+  transition: font-size 0.35s ease;
 }
 
 .logo-text span {
@@ -155,6 +174,10 @@ LOGO TEXT
   letter-spacing: 2px;
 
   margin-top: 5px;
+
+  transition:
+    opacity 0.3s ease,
+    max-height 0.3s ease;
 }
 
 /* =========================================================
@@ -193,6 +216,10 @@ SEARCH
   background: #ffffff;
 
   color: #222;
+
+  transition:
+    height 0.3s ease,
+    font-size 0.3s ease;
 }
 
 .search-box input::placeholder {
@@ -224,7 +251,10 @@ Do NOT apply this style to search-result-item buttons.
 
   cursor: pointer;
 
-  transition: 0.3s;
+  transition:
+    background 0.3s,
+    height 0.3s ease,
+    width 0.3s ease;
 
   font-size: 18px;
 
@@ -473,6 +503,9 @@ DESKTOP NAVIGATION
   min-width: 0;
 
   overflow: hidden;
+
+  transition:
+    opacity 0.3s ease;
 }
 
 .nav-links a,
@@ -946,6 +979,143 @@ TABLET / SMALL LAPTOP
 }
 
 /* =========================================================
+SCROLLED / FLOATING PILL NAVBAR
+(DESKTOP + TABLET ONLY)
+========================================================= */
+
+@media (min-width: 851px) {
+
+  .navbar.scrolled {
+    top: 14px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 88%;
+
+    max-width: 1300px;
+
+    height: 76px;
+
+    border-radius: 60px;
+
+    background: rgba(223, 243, 230, 0.85);
+
+    backdrop-filter: blur(14px);
+
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+      0 15px 35px rgba(21, 128, 61, 0.22);
+  }
+
+  .navbar.scrolled .container {
+    height: 76px;
+
+    grid-template-rows: 76px;
+
+    column-gap: 20px;
+  }
+
+  /*
+   * إخفاء صف الروابط (Categories/Brands/...)
+   * وقت السكرول عشان يبان الشكل مضغوط.
+   */
+
+  .navbar.scrolled .nav-links {
+    display: none;
+  }
+
+  /*
+   * إظهار زرار المنيو (المخفي أصلاً)
+   * عشان يقدر المستخدم يوصل للروابط
+   * من اللوحة الجانبية بدل الصف المخفي.
+   */
+
+  .navbar.scrolled .menu {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+
+    background: #15803d;
+
+    color: #ffffff;
+
+    font-size: 17px;
+  }
+
+  .navbar.scrolled .menu:hover {
+    background: #166534;
+  }
+
+  /*
+   * تصغير الشعار والأزرار
+   * عشان يتناسب مع الشكل المضغوط.
+   */
+
+  .navbar.scrolled .navbar-logo-image {
+    width: 110px;
+
+    height: 40px;
+  }
+
+  .navbar.scrolled .navbar-logo-fallback {
+    width: 110px;
+
+    height: 40px;
+
+    font-size: 30px;
+  }
+
+  .navbar.scrolled .logo-text h2 {
+    font-size: 20px;
+  }
+
+  .navbar.scrolled .logo-text span {
+    opacity: 0;
+
+    max-height: 0;
+
+    overflow: hidden;
+
+    margin: 0;
+  }
+
+  .navbar.scrolled .icon,
+  .navbar.scrolled .language-btn {
+    width: 40px;
+
+    height: 40px;
+  }
+
+  .navbar.scrolled .login {
+    height: 40px;
+
+    min-height: 40px;
+
+    padding: 9px 14px;
+  }
+
+  /*
+   * السماح لعرض اللوحة الجانبية
+   * (Mobile Menu) عند السكرول فقط،
+   * حتى على الديسكتوب/التابلت.
+   */
+
+  .navbar.scrolled ~ .mobile-menu,
+  .navbar.scrolled ~ .mobile-overlay {
+    display: block !important;
+  }
+}
+
+/* =========================================================
 MOBILE
 ========================================================= */
 
@@ -1307,6 +1477,83 @@ MOBILE
   .mobile-menu,
   .mobile-overlay {
     display: none !important;
+  }
+}
+
+/* =========================================================
+SCROLLED NAVBAR (MOBILE)
+========================================================= */
+
+@media (max-width: 850px) {
+
+  .navbar.scrolled {
+    top: 8px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 96%;
+
+    border-radius: 22px;
+
+    background: rgba(223, 243, 230, 0.92);
+
+    backdrop-filter: blur(12px);
+
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+      0 12px 28px rgba(21, 128, 61, 0.25);
+  }
+
+  .navbar.scrolled .container {
+    padding: 6px 10px 8px;
+  }
+
+  .navbar.scrolled .navbar-logo-image {
+    width: 120px !important;
+
+    height: 42px !important;
+  }
+
+  .navbar.scrolled .navbar-logo-fallback {
+    width: 95px;
+
+    height: 38px;
+
+    font-size: 26px;
+  }
+
+  .navbar.scrolled .icon,
+  .navbar.scrolled .login,
+  .navbar.scrolled .language-btn {
+    width: 38px;
+
+    height: 38px;
+  }
+
+  .navbar.scrolled .search-box input {
+    height: 38px;
+
+    font-size: 13px;
+  }
+
+  .navbar.scrolled .search-box > button {
+    height: 38px;
+
+    width: 44px;
+  }
+
+  .navbar.scrolled .nav-links {
+    padding: 2px 2px 4px;
+  }
+
+  .navbar.scrolled .nav-links a,
+  .navbar.scrolled .nav-scroll-btn {
+    padding: 6px 11px;
+
+    font-size: 12px;
   }
 }
 

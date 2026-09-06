@@ -69,11 +69,54 @@ function Navbar() {
     setShowSearchResults,
   ] = useState(false);
 
+  /*
+   * =========================
+   * SCROLLED NAVBAR (PILL SHAPE)
+   * =========================
+   *
+   * بيتحول النافبار لشكل كبسولة
+   * (pill) عند السكرول لأسفل.
+   */
+
+  const [
+    isScrolled,
+    setIsScrolled,
+  ] = useState(false);
+
   const desktopSearchRef =
     useRef<HTMLDivElement | null>(null);
 
   const mobileSearchRef =
     useRef<HTMLDivElement | null>(null);
+
+  /*
+   * =========================
+   * SCROLL LISTENER
+   * =========================
+   */
+
+  useEffect(() => {
+    function handleScroll() {
+      setIsScrolled(
+        window.scrollY > 40
+      );
+    }
+
+    handleScroll();
+
+    window.addEventListener(
+      "scroll",
+      handleScroll,
+      { passive: true }
+    );
+
+    return () => {
+      window.removeEventListener(
+        "scroll",
+        handleScroll
+      );
+    };
+  }, []);
 
   /*
    * =========================
@@ -398,7 +441,11 @@ function Navbar() {
 
   return (
     <>
-      <header className="navbar">
+      <header
+        className={`navbar ${
+          isScrolled ? "scrolled" : ""
+        }`}
+      >
         <div className="container">
 
           {/* =========================
