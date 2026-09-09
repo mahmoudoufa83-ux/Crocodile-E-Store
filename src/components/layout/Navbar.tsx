@@ -475,18 +475,16 @@ function Navbar() {
               color: "inherit",
             }}
           >
-            {settings.logo &&
-            settings.logo.trim() !== "" ? (
-              <img
-                src={settings.logo}
-                alt="Crocodile Print Solutions"
-                className="navbar-logo-image"
-              />
-            ) : (
-              <div className="navbar-logo-fallback">
-                🐊
-              </div>
-            )}
+            <img
+              src={
+                settings.logo &&
+                settings.logo.trim() !== ""
+                  ? settings.logo
+                  : "/logo-header.png"
+              }
+              alt="Crocodile Print Solutions"
+              className="navbar-logo-image"
+            />
 
             <div className="logo-text">
               <h2>
