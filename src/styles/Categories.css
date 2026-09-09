@@ -10,7 +10,7 @@
 }
 
 .section-title span{
-    color:#8D7B68;
+    color:#15803d;
     font-weight:700;
     letter-spacing:2px;
     font-size:14px;
@@ -36,7 +36,7 @@
 }
 
 .category-card{
-    background:#F6F5F3;
+    background:#eef9f1;
     border-radius:22px;
     padding:45px 35px;
     transition:.35s;
@@ -47,16 +47,16 @@
 
 .category-card:hover{
     transform:translateY(-10px);
-    background:#23211D;
-    border-color:#BCA37F;
-    box-shadow:0 20px 45px rgba(0,0,0,.18);
+    background:#14532d;
+    border-color:#79c98f;
+    box-shadow:0 20px 45px rgba(21,128,61,.25);
 }
 
 .category-icon{
     width:80px;
     height:80px;
     border-radius:18px;
-    background:#8D7B68;
+    background:#15803d;
     display:flex;
     justify-content:center;
     align-items:center;
@@ -64,13 +64,13 @@
     transition:.35s;
 }
 
-.category-card svg{
-    color:#fff;
-    font-size:36px;
+.category-icon img{
+    width:40px;
+    height:40px;
 }
 
 .category-card:hover .category-icon{
-    background:#BCA37F;
+    background:#79c98f;
     transform:rotate(-8deg) scale(1.05);
 }
 
@@ -98,7 +98,7 @@
     align-items:center;
     gap:10px;
     border:none;
-    background:#8D7B68;
+    background:#15803d;
     color:#fff;
     padding:14px 24px;
     border-radius:10px;
@@ -109,7 +109,7 @@
 }
 
 .category-card button:hover{
-    background:#BCA37F;
+    background:#166534;
 }
 
 .category-card button svg{

@@ -1,11 +1,6 @@
 import "../../styles/Categories.css";
 
-import {
-  FaPrint,
-  FaTint,
-  FaBoxOpen,
-  FaArrowRight,
-} from "react-icons/fa";
+import { FaArrowRight } from "react-icons/fa";
 
 import { useNavigate } from "react-router-dom";
 import { useFilter } from "../../context/FilterContext";
@@ -55,7 +50,7 @@ function Categories() {
           }}
         >
           <div className="category-icon">
-            <FaPrint />
+            <img src="/images/category-printer.svg" alt="Printers" />
           </div>
 
           <h3>Printers</h3>
@@ -95,7 +90,7 @@ function Categories() {
           }}
         >
           <div className="category-icon">
-            <FaBoxOpen />
+            <img src="/images/category-toner.svg" alt="Toners" />
           </div>
 
           <h3>Toners</h3>
@@ -135,7 +130,7 @@ function Categories() {
           }}
         >
           <div className="category-icon">
-            <FaTint />
+            <img src="/images/category-ink.svg" alt="Ink" />
           </div>
 
           <h3>Ink</h3>
