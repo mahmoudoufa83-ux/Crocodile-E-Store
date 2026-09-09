@@ -476,12 +476,7 @@ function Navbar() {
             }}
           >
             <img
-              src={
-                settings.logo &&
-                settings.logo.trim() !== ""
-                  ? settings.logo
-                  : "/logo-header.png"
-              }
+              src="/logo-header.png"
               alt="Crocodile Print Solutions"
               className="navbar-logo-image"
             />

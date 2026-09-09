@@ -17,6 +17,12 @@ function Hero() {
       <div className="hero-overlay"></div>
 
       <div className="hero-content">
+        <img
+          src="/hero-logo.png"
+          alt={settings.storeName}
+          className="hero-logo"
+        />
+
         <span className="hero-badge">
           PREMIUM PRINTER • TONER • INK
         </span>
