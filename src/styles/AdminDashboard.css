@@ -105,8 +105,8 @@
     flex-wrap:wrap;
 }
 
-.primary-btn,
-.secondary-btn{
+.admin-primary-btn,
+.admin-secondary-btn{
 
     display:flex;
 
@@ -129,28 +129,28 @@
     transition:.3s;
 }
 
-.primary-btn{
+.admin-primary-btn{
 
     background:#8D7B68;
 
     color:#fff;
 }
 
-.primary-btn:hover{
+.admin-primary-btn:hover{
 
     transform:translateY(-4px);
 
     box-shadow:0 10px 20px rgba(141,123,104,.25);
 }
 
-.secondary-btn{
+.admin-secondary-btn{
 
     background:#232323;
 
     color:#fff;
 }
 
-.secondary-btn:hover{
+.admin-secondary-btn:hover{
 
     transform:translateY(-4px);
 
@@ -395,8 +395,8 @@
         width:100%;
     }
 
-    .primary-btn,
-    .secondary-btn{
+    .admin-primary-btn,
+    .admin-secondary-btn{
 
         flex:1;
 

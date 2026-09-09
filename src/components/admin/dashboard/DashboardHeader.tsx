@@ -52,7 +52,7 @@ function DashboardHeader() {
       <div className="dashboard-header-right">
         <button
           type="button"
-          className="primary-btn"
+          className="admin-primary-btn"
           onClick={() => navigate("/admin/products")}
         >
           <FaPlus />
@@ -61,7 +61,7 @@ function DashboardHeader() {
 
         <button
           type="button"
-          className="secondary-btn"
+          className="admin-secondary-btn"
           onClick={() => window.open("/", "_blank")}
         >
           <FaStore />
