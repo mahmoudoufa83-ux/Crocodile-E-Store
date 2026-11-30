@@ -144,7 +144,9 @@ function Footer() {
             </li>
 
             <li>
-              <a href="#">Shipping</a>
+              <a href="/returns#shipping">
+                Shipping
+              </a>
             </li>
 
           </ul>

@@ -34,12 +34,12 @@ function Brands() {
       id="brands"
     >
       <div className="section-title">
-        <span>TOP BRANDS</span>
+        <span>أشهر البراندات</span>
 
-        <h2>Official Brand Partners</h2>
+        <h2>براندات بنوفرها</h2>
 
         <p>
-          We proudly provide genuine products from the world's leading printing companies.
+          بنوفر منتجات أصلية وكومباتبل من أكبر شركات الطباعة في العالم.
         </p>
       </div>
 

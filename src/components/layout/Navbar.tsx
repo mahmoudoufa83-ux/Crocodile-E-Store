@@ -485,10 +485,6 @@ function Navbar() {
               <h2>
                 {settings.storeName}
               </h2>
-
-              <span>
-                Print Solutions
-              </span>
             </div>
           </Link>
 

@@ -20,7 +20,7 @@ function Hero() {
       
 
         <span className="hero-badge">
-          PREMIUM PRINTER • TONER • INK
+          طابعات • تونر • أحبار
         </span>
 
         <h1 className="hero-title">
@@ -28,13 +28,12 @@ function Hero() {
         </h1>
 
         <h3 className="hero-subtitle">
-          PRINTERS • TONERS • INKS
+          أصلي وكومباتبل • أسعار جملة للمحلات والشركات
         </h3>
 
         <p>
-          Original printers, cartridges, toners and inks with competitive
-          prices, trusted brands, professional support and fast delivery
-          across Egypt.
+          طابعات وأحبار وتونر أصلية وكومباتبل بأسعار منافسة، فواتير
+          إلكترونية وضريبية، وشحن سريع لكل محافظات مصر.
         </p>
 
         <div className="hero-buttons">
@@ -42,14 +41,14 @@ function Hero() {
             className="primary-btn"
             onClick={() => navigate("/products")}
           >
-            Shop Now
+            اتسوق دلوقتي
           </button>
 
           <button
             className="secondary-btn"
             onClick={() => navigate("/products")}
           >
-            View Products
+            شوف المنتجات
           </button>
         </div>
       </div>

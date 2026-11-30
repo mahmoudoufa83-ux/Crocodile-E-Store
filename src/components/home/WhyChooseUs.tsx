@@ -11,23 +11,23 @@ function WhyChooseUs() {
   const features = [
     {
       icon: <FaTruck />,
-      title: "Fast Delivery",
-      desc: "Fast and secure delivery all over Egypt with reliable shipping.",
+      title: "شحن سريع",
+      desc: "شحن سريع وآمن لكل محافظات مصر.",
     },
     {
       icon: <FaShieldAlt />,
-      title: "100% Genuine Products",
-      desc: "Original printers, toners and inks from trusted brands with warranty.",
+      title: "أصلي وكومباتبل بكل صراحة",
+      desc: "منتجات أصلية وكومباتبل عالي الجودة، ونوع كل منتج موضح بوضوح في اسمه ووصفه.",
     },
     {
       icon: <FaTags />,
-      title: "Best Prices",
-      desc: "Competitive prices with exclusive offers for businesses and individuals.",
+      title: "أحسن الأسعار",
+      desc: "أسعار منافسة وأسعار جملة خاصة للمحلات والشركات.",
     },
     {
       icon: <FaHeadset />,
-      title: "Professional Support",
-      desc: "Our experts are ready to help you choose the right printer and cartridges.",
+      title: "دعم محترف",
+      desc: "فريقنا جاهز يساعدك تختار الطابعة والأحبار المناسبة لشغلك.",
     },
   ];
 
@@ -36,12 +36,12 @@ function WhyChooseUs() {
 
       <div className="section-title">
 
-        <span>WHY CHOOSE CROCODILE</span>
+        <span>ليه كروكودايل</span>
 
-        <h2>Trusted Printing Solutions</h2>
+        <h2>حلول طباعة تثق فيها</h2>
 
         <p>
-          Everything you need for your printing business in one place.
+          كل اللي محتاجه لشغل الطباعة في مكان واحد.
         </p>
 
       </div>

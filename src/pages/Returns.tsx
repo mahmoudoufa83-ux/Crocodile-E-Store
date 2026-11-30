@@ -156,6 +156,7 @@ function Returns() {
         ========================== */}
 
         <div
+          id="shipping"
           style={{
             marginTop: "40px",
           }}
@@ -173,6 +174,22 @@ function Returns() {
                 : "Shipping Rates by Governorate"}
             </h2>
           </div>
+
+          {settings.shippingPolicy ? (
+            <div
+              className="policy-content"
+              style={{ marginBottom: "20px" }}
+            >
+              <div
+                style={{
+                  whiteSpace: "pre-wrap",
+                  lineHeight: 1.9,
+                }}
+              >
+                {settings.shippingPolicy}
+              </div>
+            </div>
+          ) : null}
 
           <div
             style={{
