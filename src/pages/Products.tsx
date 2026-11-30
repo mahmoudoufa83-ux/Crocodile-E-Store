@@ -1,6 +1,6 @@
 import "../styles/ProductPage.css";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import ProductCard from "../components/common/ProductCard";
 import FilterSidebar from "../components/products/FilterSidebar";
@@ -16,6 +16,7 @@ import { translations } from "../translations";
 function Products() {
   const { language } = useLanguage();
   const t = translations[language];
+  const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useSearch();
   const { products } = useProducts();
 
@@ -325,7 +326,7 @@ function Products() {
         ========================== */}
 
         <aside className="products-filter">
-          <FilterSidebar />
+          <FilterSidebar open={filterOpen} onClose={() => setFilterOpen(false)} />
         </aside>
 
         {/* =========================
@@ -338,6 +339,17 @@ function Products() {
               FREE SHIPPING BANNER
           ========================== */}
 
+
+          <button
+            type="button"
+            className="filter-open-btn"
+            onClick={() => setFilterOpen(true)}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            </svg>
+            {t.products.filter}
+          </button>
 
           <div className="section-title">
             <span>{t.products.ourStore}</span>

@@ -104,9 +104,9 @@
 
     border-radius:50%;
 
-    background:#232323;
+    background:#79c98f;
 
-    color:white;
+    color:#14532d;
 
     cursor:pointer;
 
@@ -116,7 +116,7 @@
 
 .quantity-controller button:hover{
 
-    background:#8D7B68;
+    background:#5fb879;
 
 }
 
@@ -156,9 +156,9 @@
 
     border-radius:50%;
 
-    background:#E53935;
+    background:#79c98f;
 
-    color:white;
+    color:#14532d;
 
     cursor:pointer;
 
@@ -224,9 +224,9 @@
 
     margin-top:20px;
 
-    background:#E53935;
+    background:#79c98f;
 
-    color:white;
+    color:#14532d;
 
     cursor:pointer;
 
@@ -238,7 +238,7 @@
 
 .clear-btn:hover{
 
-    background:#c62828;
+    background:#5fb879;
 
 }
 
@@ -254,9 +254,9 @@
 
     border-radius:10px;
 
-    background:#232323;
+    background:#79c98f;
 
-    color:white;
+    color:#14532d;
 
     font-size:17px;
 
@@ -268,7 +268,7 @@
 
 .checkout-btn:hover{
 
-    background:#8D7B68;
+    background:#5fb879;
 
 }
 
@@ -338,9 +338,9 @@ margin-top:25px;
 
 border:none;
 
-background:#232323;
+background:#79c98f;
 
-color:white;
+color:#14532d;
 
 border-radius:8px;
 
@@ -354,6 +354,6 @@ transition:.3s;
 
 .checkout-btn:hover{
 
-background:#8D7B68;
+background:#5fb879;
 
 }

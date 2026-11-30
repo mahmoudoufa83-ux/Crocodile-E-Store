@@ -206,3 +206,31 @@
   }
 
 }
+/* Mobile filter trigger (drawer) */
+
+.filter-open-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  margin-bottom: 14px;
+  background: #79c98f;
+  color: #14532d;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-open-btn:hover {
+  background: #5fb879;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .filter-open-btn {
+    display: inline-flex;
+  }
+}

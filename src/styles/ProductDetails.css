@@ -236,9 +236,9 @@
 
   border-radius: 8px;
 
-  background: #232323;
+  background: #79c98f;
 
-  color: white;
+  color: #14532d;
 
   cursor: pointer;
 
@@ -273,13 +273,13 @@
 
   padding: 18px;
 
-  background: #232323;
+  background: #79c98f;
 
   border: none;
 
   border-radius: 10px;
 
-  color: white;
+  color: #14532d;
 
   font-size: 17px;
 
@@ -298,7 +298,8 @@
 
 
 .cart-btn:hover {
-  background: #8d7b68;
+  background: #5fb879;
+  color: #ffffff;
 }
 
 
@@ -309,9 +310,9 @@
 
   border-radius: 10px;
 
-  background: #8d7b68;
+  background: #79c98f;
 
-  color: white;
+  color: #14532d;
 
   font-size: 22px;
 
@@ -322,7 +323,8 @@
 
 
 .wish-btn:hover {
-  background: #232323;
+  background: #5fb879;
+  color: #ffffff;
 }
 
 

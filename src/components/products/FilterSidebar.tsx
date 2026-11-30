@@ -1,183 +1,174 @@
-import "../../styles/FilterSidebar.css";
-
 import { useFilter } from "../../context/FilterContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../translations";
+import "../../styles/FilterSidebar.css";
 
-function FilterSidebar() {
-  const { language } = useLanguage();
-  const t = translations[language];
+const MAX_PRICE = 100000;
+
+type RadioGroupProps = {
+  label: string;
+  options: { value: string; label: string }[];
+  value: string;
+  onChange: (v: string) => void;
+  name: string;
+};
+
+function RadioGroup({ label, options, value, onChange, name }: RadioGroupProps) {
+  return (
+    <details className="filter-group" open>
+      <summary className="filter-group-title">
+        {label}
+        <span className="filter-chevron" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+      </summary>
+      <div className="filter-group-body">
+        {options.map((opt) => (
+          <label key={opt.value} className="filter-option">
+            <input
+              type="radio"
+              name={name}
+              checked={value === opt.value}
+              onChange={() => onChange(opt.value)}
+            />
+            <span>{opt.label}</span>
+          </label>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+function Chevron() {
+  return (
+    <span className="filter-chevron" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
+function FilterSidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const {
     category,
     setCategory,
-
     brand,
     setBrand,
-
     sort,
     setSort,
-
     maxPrice,
     setMaxPrice,
-
     inStock,
     setInStock,
-
     resetFilters,
   } = useFilter();
+  const { language } = useLanguage();
+  const t = translations[language];
 
   return (
-    <aside className="filter-sidebar">
+    <>
+      {open && <div className="filter-backdrop" onClick={onClose} aria-hidden="true" />}
+      <aside className={`filter-sidebar${open ? " open" : ""}`} aria-label={t.products.filter}>
+        <div className="filter-head">
+          <h2>{t.products.filter}</h2>
+          <button type="button" className="filter-close" onClick={onClose} aria-label="Close filters">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
 
-      {/* =========================
-          FILTER HEADER
-      ========================== */}
-
-      <div className="filter-header">
-
-        <h2>{t.products.filter}</h2>
-
-        <button
-          className="reset-btn"
-          onClick={resetFilters}
-          type="button"
-        >
-          {t.products.reset}
-        </button>
-
-      </div>
-
-      {/* =========================
-          CATEGORY
-      ========================== */}
-
-      <div className="filter-group">
-
-        <label htmlFor="category-filter">
-          {t.products.category}
-        </label>
-
-        <select
-          id="category-filter"
-          value={category}
-          onChange={(e) =>
-            setCategory(e.target.value)
-          }
-        >
-          <option value="All">{t.products.all}</option>
-          <option value="Printers">{t.products.printers}</option>
-          <option value="Ink">{t.products.ink}</option>
-          <option value="Toner">{t.products.toner}</option>
-        </select>
-
-      </div>
-
-      {/* =========================
-          BRAND
-      ========================== */}
-
-      <div className="filter-group">
-
-        <label htmlFor="brand-filter">
-          {t.products.brand}
-        </label>
-
-        <select
-          id="brand-filter"
-          value={brand}
-          onChange={(e) =>
-            setBrand(e.target.value)
-          }
-        >
-          <option value="All">{t.products.all}</option>
-          <option value="HP">HP</option>
-          <option value="Canon">Canon</option>
-          <option value="Epson">Epson</option>
-          <option value="Brother">Brother</option>
-        </select>
-
-      </div>
-
-      {/* =========================
-          MAXIMUM PRICE
-      ========================== */}
-
-      <div className="filter-group">
-
-        <label htmlFor="price-filter">
-          {t.products.maximumPrice}
-        </label>
-
-        <input
-          id="price-filter"
-          type="range"
-          min="0"
-          max="50000"
-          step="100"
-          value={maxPrice}
-          onChange={(e) =>
-            setMaxPrice(
-              Number(e.target.value)
-            )
-          }
+        <RadioGroup
+          name="sort"
+          label={t.products.sortBy}
+          value={sort}
+          onChange={setSort}
+          options={[
+            { value: "Newest", label: t.products.newest },
+            { value: "Price Low", label: t.products.priceLow },
+            { value: "Price High", label: t.products.priceHigh },
+            { value: "Rating", label: t.products.rating },
+          ]}
         />
 
-        <span className="price-value">
-          {maxPrice.toLocaleString()} {t.products.egp}
-        </span>
+        <RadioGroup
+          name="category"
+          label={t.products.category}
+          value={category}
+          onChange={setCategory}
+          options={[
+            { value: "All", label: t.products.all },
+            { value: "Printers", label: t.products.printers },
+            { value: "Ink", label: t.products.ink },
+            { value: "Toner", label: t.products.toner },
+          ]}
+        />
 
-      </div>
+        <RadioGroup
+          name="brand"
+          label={t.products.brand}
+          value={brand}
+          onChange={setBrand}
+          options={[
+            { value: "All", label: t.products.all },
+            { value: "HP", label: "HP" },
+            { value: "Canon", label: "Canon" },
+            { value: "Epson", label: "Epson" },
+            { value: "Brother", label: "Brother" },
+          ]}
+        />
 
-      {/* =========================
-          STOCK
-      ========================== */}
+        <details className="filter-group" open>
+          <summary className="filter-group-title">
+            {t.products.maximumPrice}
+            <Chevron />
+          </summary>
+          <div className="filter-group-body">
+            <div className="price-value">
+              {maxPrice.toLocaleString()} {t.products.egp}
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={MAX_PRICE}
+              step={1000}
+              value={maxPrice}
+              onChange={(e) => setMaxPrice(Number(e.target.value))}
+              aria-label={t.products.maximumPrice}
+            />
+          </div>
+        </details>
 
-      <div className="filter-group">
-
-        <label className="checkbox">
-
-          <input
-            type="checkbox"
-            checked={inStock}
-            onChange={(e) =>
-              setInStock(e.target.checked)
-            }
-          />
-
-          <span>
+        <details className="filter-group" open>
+          <summary className="filter-group-title">
             {t.products.availableOnly}
-          </span>
+            <Chevron />
+          </summary>
+          <div className="filter-group-body">
+            <label className="filter-option">
+              <input
+                type="checkbox"
+                checked={inStock}
+                onChange={(e) => setInStock(e.target.checked)}
+              />
+              <span>{t.products.availableOnly}</span>
+            </label>
+          </div>
+        </details>
 
-        </label>
-
-      </div>
-
-      {/* =========================
-          SORT
-      ========================== */}
-
-      <div className="filter-group">
-
-        <label htmlFor="sort-filter">
-          {t.products.sortBy}
-        </label>
-
-        <select
-          id="sort-filter"
-          value={sort}
-          onChange={(e) =>
-            setSort(e.target.value)
-          }
-        >
-          <option value="Newest">{t.products.newest}</option>
-          <option value="Price Low">{t.products.priceLow}</option>
-          <option value="Price High">{t.products.priceHigh}</option>
-          <option value="Rating">{t.products.rating}</option>
-        </select>
-
-      </div>
-
-    </aside>
+        <div className="filter-actions">
+          <button type="button" className="filter-reset" onClick={resetFilters}>
+            {t.products.reset}
+          </button>
+          <button type="button" className="filter-apply" onClick={onClose}>
+            {t.products.applyFilters}
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }
 

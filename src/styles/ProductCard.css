@@ -94,7 +94,7 @@
 }
 
 .wishlist-btn:hover {
-  background: #8d7b68;
+  background: #5fb879;
   color: #ffffff;
 }
 
@@ -231,8 +231,8 @@
   padding: 14px 15px;
   border: none;
   border-radius: 8px;
-  background: #232323;
-  color: #ffffff;
+  background: #79c98f;
+  color: #14532d;
   font-size: 16px;
   font-family: inherit;
   cursor: pointer;
@@ -244,7 +244,8 @@
 }
 
 .add-cart:hover:not(:disabled) {
-  background: #8d7b68;
+  background: #5fb879;
+  color: #ffffff;
 }
 
 .add-cart:disabled {
@@ -265,10 +266,10 @@
   width: 100%;
   min-height: 50px;
   padding: 14px 15px;
-  border: 2px solid #8d7b68;
+  border: 2px solid #79c98f;
   border-radius: 8px;
-  background: #ffffff;
-  color: #8d7b68;
+  background: #79c98f;
+  color: #14532d;
   font-size: 16px;
   font-family: inherit;
   font-weight: 600;
@@ -283,7 +284,7 @@
 }
 
 .buy-now:hover:not(:disabled) {
-  background: #8d7b68;
+  background: #5fb879;
   color: #ffffff;
 }
 

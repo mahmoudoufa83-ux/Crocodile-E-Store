@@ -94,9 +94,9 @@ max-width:500px;
 
 padding:18px 40px;
 
-background:#d4af37;
+background:#79c98f;
 
-color:#111;
+color:#14532d;
 
 border:none;
 
@@ -114,7 +114,8 @@ transition:.35s;
 
 .offer-content button:hover{
 
-background:#fff;
+background:#5fb879;
+color:#fff;
 
 transform:translateY(-4px);
 

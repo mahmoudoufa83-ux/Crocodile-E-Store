@@ -114,6 +114,7 @@ const ar = {
     productsWord: "منتج",
     filter: "فلتر",
     reset: "مسح الفلاتر",
+    applyFilters: "تطبيق الفلاتر",
     category: "القسم",
     maximumPrice: "أقصى سعر",
     availableOnly: "المنتجات المتاحة فقط",

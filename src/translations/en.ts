@@ -120,6 +120,7 @@ const en = {
     productsWord: "Products",
     filter: "Filter",
     reset: "Reset",
+    applyFilters: "Apply Filters",
     category: "Category",
     maximumPrice: "Maximum Price",
     availableOnly: "Available Products Only",

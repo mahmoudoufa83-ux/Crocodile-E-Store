@@ -243,9 +243,9 @@ Do NOT apply this style to search-result-item buttons.
 
   border: none;
 
-  background: #15803d;
+  background: #79c98f;
 
-  color: white;
+  color: #14532d;
 
   border-radius: 0 8px 8px 0;
 
@@ -661,9 +661,9 @@ LOGIN
 
   border-radius: 8px;
 
-  background: #15803d;
+  background: #79c98f;
 
-  color: white;
+  color: #14532d;
 
   display: flex;
 
@@ -687,7 +687,8 @@ LOGIN
 }
 
 .login:hover {
-  background: #166534;
+  background: #5fb879;
+  color: #fff;
 
   transform: translateY(-1px);
 }

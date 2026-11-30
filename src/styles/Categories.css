@@ -98,8 +98,8 @@
     align-items:center;
     gap:10px;
     border:none;
-    background:#15803d;
-    color:#fff;
+    background:#79c98f;
+    color:#14532d;
     padding:14px 24px;
     border-radius:10px;
     cursor:pointer;
@@ -109,7 +109,8 @@
 }
 
 .category-card button:hover{
-    background:#166534;
+    background:#5fb879;
+    color:#fff;
 }
 
 .category-card button svg{
