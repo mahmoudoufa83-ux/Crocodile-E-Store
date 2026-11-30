@@ -76,9 +76,9 @@ font-weight:600;
 
 }.write-review-btn{
 
-background:#8D7B68;
+background:#79c98f;
 
-color:white;
+color:#14532d;
 
 border:none;
 
@@ -98,7 +98,7 @@ transition:.3s;
 
 .write-review-btn:hover{
 
-background:#6f6050;
+background:#5fb879;
 
 }
 
@@ -154,9 +154,9 @@ min-height:130px;
 
 .submit-review{
 
-background:#232323;
+background:#79c98f;
 
-color:white;
+color:#14532d;
 
 border:none;
 
@@ -176,6 +176,6 @@ transition:.3s;
 
 .submit-review:hover{
 
-background:#000;
+background:#5fb879;
 
 }
