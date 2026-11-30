@@ -51,6 +51,14 @@ function Home() {
       <Hero />
 
       {/* =========================
+          WHOLESALE
+      ========================== */}
+
+      <Reveal>
+        <Wholesale />
+      </Reveal>
+
+      {/* =========================
           CATEGORIES
       ========================== */}
 
@@ -90,13 +98,6 @@ function Home() {
         <Brands />
       </Reveal>
 
-      {/* =========================
-          WHOLESALE
-      ========================== */}
-
-      <Reveal>
-        <Wholesale />
-      </Reveal>
     </>
   );
 }

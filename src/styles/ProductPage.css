@@ -81,6 +81,10 @@
   width: 100%;
 }
 
+.products-grid > * {
+  min-width: 0;
+}
+
 
 /* =========================================
    NO PRODUCTS
@@ -190,7 +194,7 @@
   }
 
   .products-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .section-title h2 {

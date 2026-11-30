@@ -153,3 +153,7 @@ transition:.3s;
 background:#8D7B68;
 
 }
+
+.products-grid > * {
+  min-width: 0;
+}
