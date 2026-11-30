@@ -8,8 +8,12 @@ import { useOrders } from "../context/OrderContext";
 import { useAuth } from "../context/AuthContext";
 
 import { FREE_SHIPPING_ACTIVE } from "../config/shipping";
+import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../translations";
 
 function Checkout() {
+  const { language, isArabic } = useLanguage();
+  const t = translations[language];
   const navigate = useNavigate();
 
   const {
@@ -175,12 +179,12 @@ function Checkout() {
         <div className="checkout-form">
 
           <h2>
-            Billing Details
+            {t.checkout.billingDetails}
           </h2>
 
           <input
             type="text"
-            placeholder="Full Name"
+            placeholder={t.checkout.name}
             value={customerName}
             onChange={(e) =>
               setCustomerName(
@@ -193,7 +197,7 @@ function Checkout() {
 
           <input
             type="email"
-            placeholder="Email"
+            placeholder={t.checkout.email}
             value={email}
             onChange={(e) =>
               setEmail(
@@ -206,7 +210,7 @@ function Checkout() {
 
           <input
             type="text"
-            placeholder="Phone Number"
+            placeholder={t.checkout.phone}
             value={phone}
             onChange={(e) =>
               setPhone(
@@ -231,121 +235,121 @@ function Checkout() {
             disabled={placingOrder}
           >
             <option value="">
-              Select Governorate
+              {t.checkout.selectGovernorate}
             </option>
 
             <option value="Cairo">
-              Cairo
+              {isArabic ? "القاهرة" : "Cairo"}
             </option>
 
             <option value="Giza">
-              Giza
+              {isArabic ? "الجيزة" : "Giza"}
             </option>
 
             <option value="Alexandria">
-              Alexandria
+              {isArabic ? "الإسكندرية" : "Alexandria"}
             </option>
 
             <option value="Qalyubia">
-              Qalyubia
+              {isArabic ? "القليوبية" : "Qalyubia"}
             </option>
 
             <option value="Dakahlia">
-              Dakahlia
+              {isArabic ? "الدقهلية" : "Dakahlia"}
             </option>
 
             <option value="Sharqia">
-              Sharqia
+              {isArabic ? "الشرقية" : "Sharqia"}
             </option>
 
             <option value="Gharbia">
-              Gharbia
+              {isArabic ? "الغربية" : "Gharbia"}
             </option>
 
             <option value="Monufia">
-              Monufia
+              {isArabic ? "المنوفية" : "Monufia"}
             </option>
 
             <option value="Beheira">
-              Beheira
+              {isArabic ? "البحيرة" : "Beheira"}
             </option>
 
             <option value="KafrElSheikh">
-              Kafr El Sheikh
+              {isArabic ? "كفر الشيخ" : "Kafr El Sheikh"}
             </option>
 
             <option value="Damietta">
-              Damietta
+              {isArabic ? "دمياط" : "Damietta"}
             </option>
 
             <option value="PortSaid">
-              Port Said
+              {isArabic ? "بورسعيد" : "Port Said"}
             </option>
 
             <option value="Ismailia">
-              Ismailia
+              {isArabic ? "الإسماعيلية" : "Ismailia"}
             </option>
 
             <option value="Suez">
-              Suez
+              {isArabic ? "السويس" : "Suez"}
             </option>
 
             <option value="NorthSinai">
-              North Sinai
+              {isArabic ? "شمال سيناء" : "North Sinai"}
             </option>
 
             <option value="SouthSinai">
-              South Sinai
+              {isArabic ? "جنوب سيناء" : "South Sinai"}
             </option>
 
             <option value="Fayoum">
-              Fayoum
+              {isArabic ? "الفيوم" : "Fayoum"}
             </option>
 
             <option value="BeniSuef">
-              Beni Suef
+              {isArabic ? "بني سويف" : "Beni Suef"}
             </option>
 
             <option value="Minya">
-              Minya
+              {isArabic ? "المنيا" : "Minya"}
             </option>
 
             <option value="Assiut">
-              Assiut
+              {isArabic ? "أسيوط" : "Assiut"}
             </option>
 
             <option value="Sohag">
-              Sohag
+              {isArabic ? "سوهاج" : "Sohag"}
             </option>
 
             <option value="Qena">
-              Qena
+              {isArabic ? "قنا" : "Qena"}
             </option>
 
             <option value="Luxor">
-              Luxor
+              {isArabic ? "الأقصر" : "Luxor"}
             </option>
 
             <option value="Aswan">
-              Aswan
+              {isArabic ? "أسوان" : "Aswan"}
             </option>
 
             <option value="RedSea">
-              Red Sea
+              {isArabic ? "البحر الأحمر" : "Red Sea"}
             </option>
 
             <option value="NewValley">
-              New Valley
+              {isArabic ? "الوادي الجديد" : "New Valley"}
             </option>
 
             <option value="Matrouh">
-              Matrouh
+              {isArabic ? "مطروح" : "Matrouh"}
             </option>
           </select>
 
           <input
             type="text"
-            placeholder="Address"
+            placeholder={t.checkout.address}
             value={address}
             onChange={(e) =>
               setAddress(
@@ -370,7 +374,7 @@ function Checkout() {
             disabled={placingOrder}
           >
             <option>
-              Cash On Delivery
+              {t.checkout.cashOnDelivery}
             </option>
 
             <option>
@@ -424,11 +428,9 @@ function Checkout() {
               }}
             >
               <strong>
-                ملاحظة الشحن:
+                {t.checkout.shippingNoteTitle}
               </strong>{" "}
-              تكلفة الشحن غير مشمولة في السعر أعلاه.
-              يقوم العميل باختيار شركة الشحن المفضلة له
-              ودفع تكلفة الشحن مباشرة لشركة الشحن عند الاستلام.
+              {t.checkout.shippingNote}
             </div>
           )}
 
@@ -438,8 +440,8 @@ function Checkout() {
             disabled={placingOrder}
           >
             {placingOrder
-              ? "Placing Order..."
-              : "Place Order"}
+              ? t.checkout.placingOrder
+              : t.checkout.placeOrder}
           </button>
 
         </div>
@@ -451,7 +453,7 @@ function Checkout() {
         <div className="checkout-summary">
 
           <h2>
-            Order Summary
+            {t.checkout.orderSummary}
           </h2>
 
           {cart.map(
@@ -468,7 +470,7 @@ function Checkout() {
 
                 <span>
                   {item.quantity} ×{" "}
-                  {item.price} EGP
+                  {item.price} {t.products.egp}
                 </span>
               </div>
             )
@@ -484,12 +486,12 @@ function Checkout() {
             className="summary-total"
           >
             <h3>
-              Products
+              {t.checkout.products}
             </h3>
 
             <h3>
               {totalPrice.toLocaleString()}{" "}
-              EGP
+              {t.products.egp}
             </h3>
           </div>
 
@@ -509,13 +511,13 @@ function Checkout() {
                 fontSize: "14px",
               }}
             >
-              Shipping
+              {t.checkout.shipping}
             </h3>
 
             <span>
               {FREE_SHIPPING_ACTIVE
-                ? "Free 🚚"
-                : "Paid to courier on delivery"}
+                ? t.checkout.free
+                : t.checkout.paidToCourier}
             </span>
           </div>
 
@@ -529,12 +531,12 @@ function Checkout() {
             className="summary-total"
           >
             <h3>
-              Total
+              {t.checkout.total}
             </h3>
 
             <h3>
               {finalTotal.toLocaleString()}{" "}
-              EGP
+              {t.products.egp}
             </h3>
           </div>
 

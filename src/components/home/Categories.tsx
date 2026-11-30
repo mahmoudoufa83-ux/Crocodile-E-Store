@@ -4,8 +4,12 @@ import { FaArrowRight } from "react-icons/fa";
 
 import { useNavigate } from "react-router-dom";
 import { useFilter } from "../../context/FilterContext";
+import { useLanguage } from "../../context/LanguageContext";
+import { translations } from "../../translations";
 
 function Categories() {
+  const { language } = useLanguage();
+  const t = translations[language];
   const navigate = useNavigate();
   const { setCategory } = useFilter();
 
@@ -20,13 +24,12 @@ function Categories() {
   return (
     <section id="categories" className="categories-section">
       <div className="section-title">
-        <span>CATEGORIES</span>
+        <span>{t.home.categoriesSpan}</span>
 
-        <h2>Shop By Category</h2>
+        <h2>{t.home.shopByCategory}</h2>
 
         <p>
-          Discover our premium collection of printers,
-          toners and ink supplies from trusted brands.
+          {t.home.categoriesDescription}
         </p>
       </div>
 
@@ -53,11 +56,10 @@ function Categories() {
             <img src="/images/category-printer.svg" alt="Printers" />
           </div>
 
-          <h3>Printers</h3>
+          <h3>{t.home.printers}</h3>
 
           <p>
-            Original inkjet and laser printers for
-            home, office and business.
+            {t.home.printersDescription}
           </p>
 
           <button
@@ -67,7 +69,7 @@ function Categories() {
               goToCategory("Printers");
             }}
           >
-            Explore
+            {t.home.explore}
             <FaArrowRight />
           </button>
         </div>
@@ -93,11 +95,10 @@ function Categories() {
             <img src="/images/category-toner.svg" alt="Toners" />
           </div>
 
-          <h3>Toners</h3>
+          <h3>{t.home.toners}</h3>
 
           <p>
-            Genuine and compatible toner cartridges
-            for all major printer brands.
+            {t.home.tonersDescription}
           </p>
 
           <button
@@ -107,7 +108,7 @@ function Categories() {
               goToCategory("Toner");
             }}
           >
-            Explore
+            {t.home.explore}
             <FaArrowRight />
           </button>
         </div>
@@ -133,11 +134,10 @@ function Categories() {
             <img src="/images/category-ink.svg" alt="Ink" />
           </div>
 
-          <h3>Ink</h3>
+          <h3>{t.home.ink}</h3>
 
           <p>
-            High quality ink bottles and cartridges
-            with excellent printing performance.
+            {t.home.inkDescription}
           </p>
 
           <button
@@ -147,7 +147,7 @@ function Categories() {
               goToCategory("Ink");
             }}
           >
-            Explore
+            {t.home.explore}
             <FaArrowRight />
           </button>
         </div>

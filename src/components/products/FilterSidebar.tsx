@@ -1,8 +1,12 @@
 import "../../styles/FilterSidebar.css";
 
 import { useFilter } from "../../context/FilterContext";
+import { useLanguage } from "../../context/LanguageContext";
+import { translations } from "../../translations";
 
 function FilterSidebar() {
+  const { language } = useLanguage();
+  const t = translations[language];
   const {
     category,
     setCategory,
@@ -31,14 +35,14 @@ function FilterSidebar() {
 
       <div className="filter-header">
 
-        <h2>Filter</h2>
+        <h2>{t.products.filter}</h2>
 
         <button
           className="reset-btn"
           onClick={resetFilters}
           type="button"
         >
-          Reset
+          {t.products.reset}
         </button>
 
       </div>
@@ -50,7 +54,7 @@ function FilterSidebar() {
       <div className="filter-group">
 
         <label htmlFor="category-filter">
-          Category
+          {t.products.category}
         </label>
 
         <select
@@ -60,10 +64,10 @@ function FilterSidebar() {
             setCategory(e.target.value)
           }
         >
-          <option>All</option>
-          <option>Printers</option>
-          <option>Ink</option>
-          <option>Toner</option>
+          <option value="All">{t.products.all}</option>
+          <option value="Printers">{t.products.printers}</option>
+          <option value="Ink">{t.products.ink}</option>
+          <option value="Toner">{t.products.toner}</option>
         </select>
 
       </div>
@@ -75,7 +79,7 @@ function FilterSidebar() {
       <div className="filter-group">
 
         <label htmlFor="brand-filter">
-          Brand
+          {t.products.brand}
         </label>
 
         <select
@@ -85,11 +89,11 @@ function FilterSidebar() {
             setBrand(e.target.value)
           }
         >
-          <option>All</option>
-          <option>HP</option>
-          <option>Canon</option>
-          <option>Epson</option>
-          <option>Brother</option>
+          <option value="All">{t.products.all}</option>
+          <option value="HP">HP</option>
+          <option value="Canon">Canon</option>
+          <option value="Epson">Epson</option>
+          <option value="Brother">Brother</option>
         </select>
 
       </div>
@@ -101,7 +105,7 @@ function FilterSidebar() {
       <div className="filter-group">
 
         <label htmlFor="price-filter">
-          Maximum Price
+          {t.products.maximumPrice}
         </label>
 
         <input
@@ -119,7 +123,7 @@ function FilterSidebar() {
         />
 
         <span className="price-value">
-          {maxPrice.toLocaleString()} EGP
+          {maxPrice.toLocaleString()} {t.products.egp}
         </span>
 
       </div>
@@ -141,7 +145,7 @@ function FilterSidebar() {
           />
 
           <span>
-            Available Products Only
+            {t.products.availableOnly}
           </span>
 
         </label>
@@ -155,7 +159,7 @@ function FilterSidebar() {
       <div className="filter-group">
 
         <label htmlFor="sort-filter">
-          Sort By
+          {t.products.sortBy}
         </label>
 
         <select
@@ -165,10 +169,10 @@ function FilterSidebar() {
             setSort(e.target.value)
           }
         >
-          <option>Newest</option>
-          <option>Price Low</option>
-          <option>Price High</option>
-          <option>Rating</option>
+          <option value="Newest">{t.products.newest}</option>
+          <option value="Price Low">{t.products.priceLow}</option>
+          <option value="Price High">{t.products.priceHigh}</option>
+          <option value="Rating">{t.products.rating}</option>
         </select>
 
       </div>

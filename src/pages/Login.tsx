@@ -4,8 +4,12 @@ import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../translations";
 
 function Login() {
+  const { language } = useLanguage();
+  const t = translations[language];
   const navigate = useNavigate();
 
   const {
@@ -33,7 +37,7 @@ function Login() {
     );
 
     if (!success) {
-      setError("Invalid Email or Password");
+      setError(t.auth.invalidCredentials);
     }
   }
 
@@ -55,9 +59,9 @@ function Login() {
         className="login-form"
         onSubmit={handleSubmit}
       >
-        <h2>Welcome Back</h2>
+        <h2>{t.auth.welcomeBack}</h2>
 
-        <p>Login to your account</p>
+        <p>{t.auth.loginToAccount}</p>
 
         {error && (
           <div className="login-error">
@@ -67,7 +71,7 @@ function Login() {
 
         <input
           type="email"
-          placeholder="Email Address"
+          placeholder={t.auth.emailAddress}
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
@@ -78,7 +82,7 @@ function Login() {
 
         <input
           type="password"
-          placeholder="Password"
+          placeholder={t.auth.password}
           value={password}
           onChange={(e) => {
             setPassword(e.target.value);
@@ -88,14 +92,14 @@ function Login() {
         />
 
         <button type="submit">
-          Login
+          {t.auth.loginButton}
         </button>
 
         <span>
-          Don't have an account?
+          {t.auth.dontHaveAccount}
 
           <Link to="/register">
-            Register
+            {t.auth.register}
           </Link>
         </span>
       </form>

@@ -1,34 +1,30 @@
 import "../../styles/Offers.css";
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "../../context/LanguageContext";
+import { translations } from "../../translations";
 
 function Offers() {
   const navigate = useNavigate();
+  const { language } = useLanguage();
+  const t = translations[language];
 
   return (
-    <section
-      className="offers"
-      id="offers"
-    >
+    <section className="offers" id="offers">
       <div className="offer-overlay"></div>
 
       <div className="offer-content">
-        <span className="offer-badge">
-          🔥 LIMITED TIME OFFER
-        </span>
+        <span className="offer-badge">{t.home.offerBadge}</span>
 
         <h2>
-          Premium Printing
+          {t.home.offerTitle1}
           <br />
-          Solutions
+          {t.home.offerTitle2}
         </h2>
 
-        <p>
-          Get amazing discounts on printers, toners and ink cartridges.
-          Quality products from trusted brands with unbeatable prices.
-        </p>
+        <p>{t.home.offerDescription}</p>
 
         <button onClick={() => navigate("/products")}>
-          Shop Now
+          {t.home.shopNow}
         </button>
       </div>
     </section>

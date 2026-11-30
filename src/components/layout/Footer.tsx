@@ -11,8 +11,12 @@ import {
 } from "react-icons/fa";
 
 import { useStore } from "../../context/StoreContext";
+import { useLanguage } from "../../context/LanguageContext";
+import { translations } from "../../translations";
 
 function Footer() {
+  const { language } = useLanguage();
+  const t = translations[language];
   const { settings } = useStore();
 
   const googleMapsUrl =
@@ -45,8 +49,7 @@ function Footer() {
           <h2>{settings.storeName}</h2>
 
           <p>
-            Original printers, cartridges,
-            toners and office supplies.
+            {t.footer.tagline}
           </p>
 
           {/* =========================
@@ -90,28 +93,28 @@ function Footer() {
 
         <div className="footer-col">
 
-          <h3>Quick Links</h3>
+          <h3>{t.footer.quickLinks}</h3>
 
           <ul>
 
             <li>
-              <a href="/">Home</a>
+              <a href="/">{t.navbar.home}</a>
             </li>
 
             <li>
-              <a href="/products">Products</a>
+              <a href="/products">{t.navbar.products}</a>
             </li>
 
             <li>
-              <a href="/">Categories</a>
+              <a href="/">{t.navbar.categories}</a>
             </li>
 
             <li>
-              <a href="/">About</a>
+              <a href="/">{t.navbar.about}</a>
             </li>
 
             <li>
-              <a href="/#contact">Contact</a>
+              <a href="/#contact">{t.navbar.contact}</a>
             </li>
 
           </ul>
@@ -123,29 +126,29 @@ function Footer() {
 
         <div className="footer-col">
 
-          <h3>Customer Service</h3>
+          <h3>{t.footer.customerService}</h3>
 
           <ul>
 
             <li>
               <a href="/returns">
-                Returns & Refunds
+                {t.footer.returnsRefunds}
               </a>
             </li>
 
             <li>
               <a href="/terms">
-                Terms & Conditions
+                {t.footer.termsConditions}
               </a>
             </li>
 
             <li>
-              <a href="#">Privacy Policy</a>
+              <a href="#">{t.footer.privacyPolicy}</a>
             </li>
 
             <li>
               <a href="/returns#shipping">
-                Shipping
+                {t.footer.shipping}
               </a>
             </li>
 
@@ -158,7 +161,7 @@ function Footer() {
 
         <div className="footer-col">
 
-          <h3>Contact</h3>
+          <h3>{t.footer.contactTitle}</h3>
 
           <p>
             <FaPhoneAlt />{" "}
@@ -187,7 +190,7 @@ function Footer() {
               aria-label="Get Directions to our location"
             >
               <FaDirections />
-              <span>Get Directions</span>
+              <span>{t.footer.getDirections}</span>
             </a>
 
           </div>
@@ -209,7 +212,7 @@ function Footer() {
 
       <div className="footer-bottom">
         © {new Date().getFullYear()}{" "}
-        {settings.storeName}. All Rights Reserved.
+        {settings.storeName}. {t.footer.rights}
       </div>
 
     </footer>

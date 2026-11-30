@@ -22,8 +22,12 @@ import { useRecentlyViewed } from "../context/RecentlyViewedContext";
 
 import RelatedProducts from "../components/products/RelatedProducts";
 import RecentlyViewed from "../components/products/RecentlyViewed";
+import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../translations";
 
 function ProductDetails() {
+  const { language } = useLanguage();
+  const t = translations[language];
   const { id } = useParams();
 
   const {
@@ -418,12 +422,12 @@ function ProductDetails() {
             <div className="price">
 
               <h2>
-                {product.price ?? 0} EGP
+                {product.price ?? 0} {t.products.egp}
               </h2>
 
               {product.oldPrice && (
                 <span>
-                  {product.oldPrice} EGP
+                  {product.oldPrice} {t.products.egp}
                 </span>
               )}
 
@@ -437,16 +441,13 @@ function ProductDetails() {
               }`}
             >
               {product.stock > 0
-                ? "✔ Available"
-                : "✖ Out Of Stock"}
+                ? "✔ " + t.product.available
+                : "✖ " + t.product.unavailable}
             </div>
 
             <p className="description">
               {product.description?.trim() ||
-                `High quality original product from ${
-                  product.brand ||
-                  "our store"
-                }. Perfect for offices and home use.`}
+t.product.defaultDescription.replace("{brand}", product.brand || t.products.unknownBrand)}
             </p>
 
             {/* =========================
@@ -537,7 +538,7 @@ function ProductDetails() {
               >
                 <FaShoppingCart />
 
-                Add To Cart
+                {t.product.addToCart}
               </button>
 
               <button
@@ -561,33 +562,29 @@ function ProductDetails() {
             <div className="specs">
 
               <h3>
-                Specifications
+                {t.product.specifications}
               </h3>
 
               <ul>
 
                 <li>
-                  Brand :{" "}
-                  {product.brand ||
-                    "Unknown"}
+                  {t.product.brand} :{" "}
+                  {product.brand || t.products.unknownBrand}
                 </li>
 
                 <li>
-                  Category :{" "}
-                  {product.category ||
-                    "Unknown"}
+                  {t.product.category} :{" "}
+                  {product.category || t.products.unknownBrand}
                 </li>
 
                 <li>
-                  Rating :{" "}
+                  {t.product.rating} :{" "}
                   {product.rating ?? 0}
                 </li>
 
                 <li>
-                  Availability :{" "}
-                  {product.stock > 0
-                    ? "Available"
-                    : "Out Of Stock"}
+                  {t.product.availability} :{" "}
+                  {product.stock > 0 ? t.product.available : t.product.unavailable}
                 </li>
 
               </ul>

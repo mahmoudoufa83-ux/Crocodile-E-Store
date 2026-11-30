@@ -11,8 +11,12 @@ import { useFilter } from "../context/FilterContext";
 import { useProducts } from "../context/ProductContext";
 
 import { FREE_SHIPPING_ACTIVE } from "../config/shipping";
+import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../translations";
 
 function Products() {
+  const { language } = useLanguage();
+  const t = translations[language];
   const { search } = useSearch();
   const { products } = useProducts();
 
@@ -348,19 +352,19 @@ function Products() {
                 fontWeight: 600,
               }}
             >
-              🚚 شحن مجاني على جميع الطلبات لفترة محدودة
+              {t.products.freeShippingAll}
             </div>
           )}
 
           <div className="section-title">
-            <span>OUR STORE</span>
+            <span>{t.products.ourStore}</span>
 
-            <h2>All Products</h2>
+            <h2>{t.products.allProducts}</h2>
 
             <p>
-              Showing{" "}
+              {t.products.showing}{" "}
               {filteredProducts.length}{" "}
-              Products
+              {t.products.productsWord}
             </p>
           </div>
 
@@ -391,7 +395,7 @@ function Products() {
                   fontWeight: "600",
                 }}
               >
-                No Products Found 🔍
+                {t.products.noProducts} 🔍
               </div>
             )}
 

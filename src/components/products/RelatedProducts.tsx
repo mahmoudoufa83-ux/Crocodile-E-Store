@@ -1,24 +1,23 @@
 import "../../styles/RelatedProducts.css";
-
 import ProductCard from "../common/ProductCard";
 import { useProducts } from "../../context/ProductContext";
+import { useLanguage } from "../../context/LanguageContext";
+import { translations } from "../../translations";
 
 type Props = {
   category: string;
   currentId: string;
 };
 
-function RelatedProducts({
-  category,
-  currentId,
-}: Props) {
+function RelatedProducts({ category, currentId }: Props) {
   const { products } = useProducts();
+  const { language } = useLanguage();
+  const t = translations[language];
 
   const related = products
     .filter(
       (product) =>
-        product.category === category &&
-        product.id !== currentId
+        product.category === category && product.id !== currentId
     )
     .slice(0, 4);
 
@@ -29,22 +28,14 @@ function RelatedProducts({
   return (
     <section className="related-products">
       <div className="section-title">
-        <span>RECOMMENDED FOR YOU</span>
+        <span>{t.product.recommendedForYou}</span>
 
-        <h2>You May Also Like</h2>
-
-        <p>
-          Similar products selected based on your
-          interest.
-        </p>
+        <h2>{t.product.youMayAlsoLike}</h2>
       </div>
 
       <div className="products-grid">
         {related.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-          />
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
     </section>

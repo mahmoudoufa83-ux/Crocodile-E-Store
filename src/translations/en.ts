@@ -16,6 +16,7 @@ const en = {
 
   home: {
     shopByCategory: "Shop By Category",
+    categoriesSpan: "CATEGORIES",
     categoriesDescription:
       "Discover our premium collection of printers, toners and ink supplies from trusted brands.",
 
@@ -37,14 +38,61 @@ const en = {
     shopNow: "Shop Now",
     viewProducts: "View Products",
 
-    premiumBadge:
-      "PREMIUM PRINTER • TONER • INK",
+    premiumBadge: "PRINTERS • TONER • INK",
 
-    printersTonersInks:
-      "PRINTERS • TONERS • INKS",
+    printersTonersInks: "PRINTERS • TONERS • INKS",
+
+    heroSubtitle:
+      "ORIGINAL & COMPATIBLE • WHOLESALE PRICES FOR SHOPS & BUSINESSES",
 
     heroDescription:
-      "Original printers, cartridges, toners and inks with competitive prices, trusted brands, professional support and fast delivery across Egypt.",
+      "Original and compatible printers, inks and toners with competitive prices, electronic and tax invoices, and fast delivery to all governorates of Egypt.",
+
+    ourProducts: "OUR PRODUCTS",
+    featuredTitle: "Featured Products",
+    featuredDescription:
+      "Premium office supplies with competitive prices.",
+
+    whySpan: "WHY CHOOSE CROCODILE",
+    whyTitle: "Trusted Printing Solutions",
+    whyDescription:
+      "Everything you need for your printing work in one place.",
+    why1Title: "Fast Delivery",
+    why1Description:
+      "Fast, safe delivery to all governorates of Egypt.",
+    why2Title: "Original & Compatible, Clearly Labeled",
+    why2Description:
+      "Original products and high-quality compatible options, each clearly labeled in its name and description.",
+    why3Title: "Best Prices",
+    why3Description:
+      "Competitive prices, with special wholesale prices for shops and companies.",
+    why4Title: "Professional Support",
+    why4Description:
+      "Our team is ready to help you choose the right printer and inks for your work.",
+
+    brandsSpan: "TOP BRANDS",
+    brandsTitle: "Brands We Carry",
+    brandsDescription:
+      "We provide original and compatible products from the world's leading printing companies.",
+    brandHp: "Printers & Toners",
+    brandCanon: "Printers & Ink",
+    brandBrother: "Laser Printers",
+    brandEpson: "EcoTank Series",
+    brandXerox: "Business Printing",
+    brandPantum: "Laser Solutions",
+
+    wholesaleSpan: "FOR SHOPS & BUSINESSES",
+    wholesaleTitle: "Wholesale for Shops, Companies & Offices",
+    wholesaleDescription:
+      "If you run a shop, company or office, Crocodile provides inks, toners and printers at wholesale prices, with certified electronic and tax invoices, and shipping to all governorates. Request a quote for your quantities and we will reply quickly.",
+    wholesaleCta: "Request a Quote on WhatsApp",
+    wholesaleMessage: "Hello, I would like a wholesale quote",
+
+    offerBadge: "🔥 LIMITED TIME OFFER",
+    offerTitle1: "Premium Printing",
+    offerTitle2: "Solutions",
+    offerDescription:
+      "Get amazing discounts on printers, toners and ink cartridges. Quality products from trusted brands with unbeatable prices.",
   },
 
   products: {
@@ -62,6 +110,25 @@ const en = {
     outOfStock: "Out Of Stock",
     wishlist: "Add to wishlist",
     noProducts: "No Products Found",
+    ourStore: "OUR STORE",
+    allProducts: "All Products",
+    showing: "Showing",
+    productsWord: "Products",
+    filter: "Filter",
+    reset: "Reset",
+    category: "Category",
+    maximumPrice: "Maximum Price",
+    availableOnly: "Available Products Only",
+    sortBy: "Sort By",
+    priceLow: "Price Low",
+    priceHigh: "Price High",
+    rating: "Rating",
+    buyNow: "Buy It Now",
+    freeShipping: "Free shipping for a limited time",
+    freeShippingAll:
+      "🚚 Free shipping on all orders for a limited time",
+    egp: "EGP",
+    unknownBrand: "Unknown",
   },
 
   product: {
@@ -74,6 +141,16 @@ const en = {
     addToWishlist: "Add To Wishlist",
     relatedProducts: "Related Products",
     recentlyViewed: "Recently Viewed",
+    brand: "Brand",
+    category: "Category",
+    rating: "Rating",
+    availability: "Availability",
+    defaultDescription:
+      "High quality original product from {brand}. Perfect for offices and home use.",
+    recommendedForYou: "RECOMMENDED FOR YOU",
+    youMayAlsoLike: "You May Also Like",
+    recentlyViewedSpan: "RECENTLY VIEWED",
+    recentlyViewedTitle: "Your Recently Viewed Products",
   },
 
   cart: {
@@ -84,6 +161,12 @@ const en = {
     total: "Total",
     remove: "Remove",
     quantity: "Quantity",
+    yourCart: "Your Cart",
+    emptyTitle: "Your Cart Is Empty",
+    emptyMessage: "Add some products to start shopping.",
+    totalItems: "Total Items",
+    totalPrice: "Total Price",
+    clear: "Clear Cart",
   },
 
   wishlist: {
@@ -92,6 +175,8 @@ const en = {
     continueShopping: "Continue Shopping",
     addToCart: "Add To Cart",
     remove: "Remove",
+    favourites: "Your Favourite Products",
+    emptyTitle: "Wishlist Is Empty",
   },
 
   auth: {
@@ -105,21 +190,40 @@ const en = {
     loginButton: "Login",
     registerButton: "Create Account",
     logout: "Logout",
+    welcomeBack: "Welcome Back",
+    loginToAccount: "Login to your account",
+    createAccount: "Create Account",
+    registerNewAccount: "Register New Account",
+    emailAddress: "Email Address",
+    dontHaveAccount: "Don't have an account?",
+    haveAccount: "Already have an account?",
+    invalidCredentials: "Invalid Email or Password",
+    passwordsMismatch: "Passwords do not match",
   },
 
   checkout: {
     title: "Checkout",
-    customerInformation:
-      "Customer Information",
+    customerInformation: "Customer Information",
     name: "Full Name",
     email: "Email",
-    phone: "Phone",
+    phone: "Phone Number",
     city: "City",
     address: "Address",
     paymentMethod: "Payment Method",
     placeOrder: "Place Order",
     orderSummary: "Order Summary",
     total: "Total",
+    billingDetails: "Billing Details",
+    selectGovernorate: "Select Governorate",
+    cashOnDelivery: "Cash On Delivery",
+    shipping: "Shipping",
+    free: "Free 🚚",
+    paidToCourier: "Paid to courier on delivery",
+    placingOrder: "Placing Order...",
+    products: "Products",
+    shippingNoteTitle: "Shipping note:",
+    shippingNote:
+      "Shipping cost is not included in the price above. The customer chooses their preferred shipping company and pays the shipping cost directly to the shipping company on delivery.",
   },
 
   orders: {
@@ -129,6 +233,35 @@ const en = {
     total: "Total",
     date: "Date",
     noOrders: "No Orders Found",
+    allOrdersSpan: "ALL ORDERS",
+    history: "Order History",
+    loading: "Loading Orders...",
+    noOrdersYet: "No Orders Yet",
+    noOrdersMessage: "No customer orders have been placed yet.",
+    adminOnly: "Orders are available for admin only.",
+    adminOnlyMessage:
+      "Customers can place orders without creating an account.",
+    customer: "Customer",
+    orderNumber: "Order #",
+  },
+
+  success: {
+    title: "Order Placed Successfully! 🎉",
+    thankYou: "Thank you for shopping with Crocodile Print Solutions.",
+    received: "Your order has been received and is now being processed.",
+  },
+
+  footer: {
+    tagline: "Original printers, cartridges, toners and office supplies.",
+    quickLinks: "Quick Links",
+    customerService: "Customer Service",
+    contactTitle: "Contact",
+    returnsRefunds: "Returns & Refunds",
+    termsConditions: "Terms & Conditions",
+    privacyPolicy: "Privacy Policy",
+    shipping: "Shipping",
+    getDirections: "Get Directions",
+    rights: "All Rights Reserved.",
   },
 
   admin: {

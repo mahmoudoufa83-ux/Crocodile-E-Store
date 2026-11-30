@@ -2,8 +2,12 @@ import "../styles/MyOrders.css";
 
 import { useAuth } from "../context/AuthContext";
 import { useOrders } from "../context/OrderContext";
+import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../translations";
 
 function MyOrders() {
+  const { language } = useLanguage();
+  const t = translations[language];
   const { user } = useAuth();
 
   const {
@@ -22,12 +26,11 @@ function MyOrders() {
       <section className="orders-page">
         <div className="empty-orders">
           <h2>
-            Orders are available for admin only.
+            {t.orders.adminOnly}
           </h2>
 
           <p>
-            Customers can place orders without
-            creating an account.
+            {t.orders.adminOnlyMessage}
           </p>
         </div>
       </section>
@@ -45,7 +48,7 @@ function MyOrders() {
       <section className="orders-page">
         <div className="empty-orders">
           <h2>
-            Loading Orders...
+            {t.orders.loading}
           </h2>
         </div>
       </section>
@@ -58,11 +61,11 @@ function MyOrders() {
       <div className="section-title">
 
         <span>
-          ALL ORDERS
+          {t.orders.allOrdersSpan}
         </span>
 
         <h2>
-          Order History
+          {t.orders.history}
         </h2>
 
       </div>
@@ -71,12 +74,11 @@ function MyOrders() {
         <div className="empty-orders">
 
           <h2>
-            No Orders Yet
+            {t.orders.noOrdersYet}
           </h2>
 
           <p>
-            No customer orders have been
-            placed yet.
+            {t.orders.noOrdersMessage}
           </p>
 
         </div>
@@ -95,7 +97,7 @@ function MyOrders() {
             <div className="order-header">
 
               <h3>
-                Order #{order.id}
+                {t.orders.orderNumber}{order.id}
               </h3>
 
               <span className="status">
@@ -109,46 +111,46 @@ function MyOrders() {
             ========================== */}
 
             <p>
-              Customer :{" "}
+              {t.orders.customer} :{" "}
               {order.customerName}
             </p>
 
             <p>
-              Email :{" "}
+              {t.auth.email} :{" "}
               {order.email}
             </p>
 
             <p>
-              Phone :{" "}
+              {t.checkout.phone} :{" "}
               {order.phone}
             </p>
 
             <p>
-              City :{" "}
+              {t.checkout.city} :{" "}
               {order.city}
             </p>
 
             <p>
-              Address :{" "}
+              {t.checkout.address} :{" "}
               {order.address}
             </p>
 
             <p>
-              Payment :{" "}
+              {t.checkout.paymentMethod} :{" "}
               {order.paymentMethod}
             </p>
 
             <p>
-              Date :{" "}
+              {t.orders.date} :{" "}
               {new Date(
                 order.date
               ).toLocaleString()}
             </p>
 
             <p>
-              Total :{" "}
+              {t.orders.total} :{" "}
               {order.total.toLocaleString()}{" "}
-              EGP
+              {t.products.egp}
             </p>
 
             <hr />

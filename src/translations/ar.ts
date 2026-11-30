@@ -16,6 +16,7 @@ const ar = {
 
   home: {
     shopByCategory: "تسوق حسب القسم",
+    categoriesSpan: "الأقسام",
     categoriesDescription:
       "اكتشف مجموعتنا المميزة من الطابعات والتونر والأحبار من أفضل وأشهر العلامات التجارية.",
 
@@ -34,17 +35,58 @@ const ar = {
 
     explore: "استكشف",
 
-    shopNow: "تسوق الآن",
-    viewProducts: "عرض المنتجات",
+    shopNow: "اتسوق دلوقتي",
+    viewProducts: "شوف المنتجات",
 
-    premiumBadge:
-      "طابعات • تونر • أحبار مميزة",
+    premiumBadge: "طابعات • تونر • أحبار",
 
-    printersTonersInks:
-      "طابعات • تونر • أحبار",
+    printersTonersInks: "طابعات • تونر • أحبار",
+
+    heroSubtitle: "أصلي وكومباتبل • أسعار جملة للمحلات والشركات",
 
     heroDescription:
-      "طابعات وخراطيش وتونر وأحبار أصلية بأسعار تنافسية، وعلامات تجارية موثوقة، ودعم احترافي، وتوصيل سريع داخل مصر.",
+      "طابعات وأحبار وتونر أصلية وكومباتبل بأسعار منافسة، فواتير إلكترونية وضريبية، وشحن سريع لكل محافظات مصر.",
+
+    ourProducts: "منتجاتنا",
+    featuredTitle: "منتجات مميزة",
+    featuredDescription: "مستلزمات طباعة مميزة بأسعار تنافسية.",
+
+    whySpan: "ليه كروكودايل",
+    whyTitle: "حلول طباعة تثق فيها",
+    whyDescription: "كل اللي محتاجه لشغل الطباعة في مكان واحد.",
+    why1Title: "شحن سريع",
+    why1Description: "شحن سريع وآمن لكل محافظات مصر.",
+    why2Title: "أصلي وكومباتبل بكل صراحة",
+    why2Description:
+      "منتجات أصلية وكومباتبل عالي الجودة، ونوع كل منتج موضح بوضوح في اسمه ووصفه.",
+    why3Title: "أحسن الأسعار",
+    why3Description: "أسعار منافسة وأسعار جملة خاصة للمحلات والشركات.",
+    why4Title: "دعم محترف",
+    why4Description: "فريقنا جاهز يساعدك تختار الطابعة والأحبار المناسبة لشغلك.",
+
+    brandsSpan: "أشهر البراندات",
+    brandsTitle: "براندات بنوفرها",
+    brandsDescription:
+      "بنوفر منتجات أصلية وكومباتبل من أكبر شركات الطباعة في العالم.",
+    brandHp: "طابعات وتونر",
+    brandCanon: "طابعات وحبر",
+    brandBrother: "طابعات ليزر",
+    brandEpson: "سلسلة EcoTank",
+    brandXerox: "طباعة للشركات",
+    brandPantum: "حلول ليزر",
+
+    wholesaleSpan: "للمحلات والشركات",
+    wholesaleTitle: "جملة للمحلات والشركات والمكاتب",
+    wholesaleDescription:
+      "لو عندك محل أو شركة أو مكتب، كروكودايل للأحبار بيوفرلك أحبار وتونر وطابعات بسعر الجملة، مع فواتير إلكترونية وضريبية معتمدة، وشحن لكل المحافظات. اطلب عرض سعر لكمياتك وهنرد عليك بسرعة.",
+    wholesaleCta: "اطلب عرض سعر على واتساب",
+    wholesaleMessage: "أهلاً، عايز عرض سعر جملة",
+
+    offerBadge: "🔥 عرض لفترة محدودة",
+    offerTitle1: "حلول طباعة",
+    offerTitle2: "مميزة",
+    offerDescription:
+      "خصومات مميزة على الطابعات والتونر وخراطيش الحبر. منتجات عالية الجودة من براندات موثوقة وبأسعار لا تُنافس.",
   },
 
   products: {
@@ -62,6 +104,24 @@ const ar = {
     outOfStock: "غير متوفر",
     wishlist: "أضف للمفضلة",
     noProducts: "لا توجد منتجات",
+    ourStore: "متجرنا",
+    allProducts: "كل المنتجات",
+    showing: "عرض",
+    productsWord: "منتج",
+    filter: "فلتر",
+    reset: "مسح الفلاتر",
+    category: "القسم",
+    maximumPrice: "أقصى سعر",
+    availableOnly: "المنتجات المتاحة فقط",
+    sortBy: "ترتيب حسب",
+    priceLow: "السعر من الأقل",
+    priceHigh: "السعر من الأعلى",
+    rating: "التقييم",
+    buyNow: "اشتري الآن",
+    freeShipping: "شحن مجاني لفترة محدودة",
+    freeShippingAll: "🚚 شحن مجاني على جميع الطلبات لفترة محدودة",
+    egp: "جنيه",
+    unknownBrand: "غير معروف",
   },
 
   product: {
@@ -74,6 +134,16 @@ const ar = {
     addToWishlist: "أضف إلى المفضلة",
     relatedProducts: "منتجات ذات صلة",
     recentlyViewed: "شاهدت مؤخراً",
+    brand: "الماركة",
+    category: "القسم",
+    rating: "التقييم",
+    availability: "التوفر",
+    defaultDescription:
+      "منتج أصلي عالي الجودة من {brand}. مناسب للمكاتب والاستخدام المنزلي.",
+    recommendedForYou: "مقترح لك",
+    youMayAlsoLike: "قد يعجبك أيضاً",
+    recentlyViewedSpan: "شوهد مؤخراً",
+    recentlyViewedTitle: "المنتجات اللي شفتها مؤخراً",
   },
 
   cart: {
@@ -84,6 +154,12 @@ const ar = {
     total: "الإجمالي",
     remove: "حذف",
     quantity: "الكمية",
+    yourCart: "سلة التسوق",
+    emptyTitle: "سلتك فاضية",
+    emptyMessage: "ضيف منتجات وابدأ التسوق.",
+    totalItems: "عدد المنتجات",
+    totalPrice: "إجمالي السعر",
+    clear: "تفريغ السلة",
   },
 
   wishlist: {
@@ -92,6 +168,8 @@ const ar = {
     continueShopping: "متابعة التسوق",
     addToCart: "أضف إلى السلة",
     remove: "حذف",
+    favourites: "منتجاتك المفضلة",
+    emptyTitle: "المفضلة فاضية",
   },
 
   auth: {
@@ -105,12 +183,20 @@ const ar = {
     loginButton: "تسجيل الدخول",
     registerButton: "إنشاء حساب",
     logout: "تسجيل الخروج",
+    welcomeBack: "أهلاً بعودتك",
+    loginToAccount: "سجل الدخول لحسابك",
+    createAccount: "إنشاء حساب",
+    registerNewAccount: "سجل حساب جديد",
+    emailAddress: "البريد الإلكتروني",
+    dontHaveAccount: "ماعندكش حساب؟",
+    haveAccount: "عندك حساب بالفعل؟",
+    invalidCredentials: "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    passwordsMismatch: "كلمتا المرور غير متطابقتين",
   },
 
   checkout: {
     title: "إتمام الطلب",
-    customerInformation:
-      "بيانات العميل",
+    customerInformation: "بيانات العميل",
     name: "الاسم بالكامل",
     email: "البريد الإلكتروني",
     phone: "رقم الهاتف",
@@ -120,6 +206,17 @@ const ar = {
     placeOrder: "تأكيد الطلب",
     orderSummary: "ملخص الطلب",
     total: "الإجمالي",
+    billingDetails: "بيانات الفاتورة",
+    selectGovernorate: "اختر المحافظة",
+    cashOnDelivery: "الدفع عند الاستلام",
+    shipping: "الشحن",
+    free: "مجاني 🚚",
+    paidToCourier: "تُدفع لمندوب الشحن عند الاستلام",
+    placingOrder: "جاري تنفيذ الطلب...",
+    products: "المنتجات",
+    shippingNoteTitle: "ملاحظة الشحن:",
+    shippingNote:
+      "تكلفة الشحن غير مشمولة في السعر أعلاه. يقوم العميل باختيار شركة الشحن المفضلة له ودفع تكلفة الشحن مباشرة لشركة الشحن عند الاستلام.",
   },
 
   orders: {
@@ -129,6 +226,34 @@ const ar = {
     total: "الإجمالي",
     date: "التاريخ",
     noOrders: "لا توجد طلبات",
+    allOrdersSpan: "كل الطلبات",
+    history: "سجل الطلبات",
+    loading: "جاري تحميل الطلبات...",
+    noOrdersYet: "لا توجد طلبات بعد",
+    noOrdersMessage: "لم يتم تقديم أي طلبات من العملاء بعد.",
+    adminOnly: "الطلبات متاحة للمسؤول فقط.",
+    adminOnlyMessage: "يمكن للعملاء تقديم الطلبات بدون إنشاء حساب.",
+    customer: "العميل",
+    orderNumber: "طلب رقم ",
+  },
+
+  success: {
+    title: "تم استلام طلبك بنجاح! 🎉",
+    thankYou: "شكراً لتسوقك من كروكودايل للأحبار.",
+    received: "طلبك اتسجل وجاري تجهيزه دلوقتي.",
+  },
+
+  footer: {
+    tagline: "طابعات وخراطيش وتونر ومستلزمات مكتبية أصلية.",
+    quickLinks: "روابط سريعة",
+    customerService: "خدمة العملاء",
+    contactTitle: "تواصل معنا",
+    returnsRefunds: "الاسترجاع والاسترداد",
+    termsConditions: "الشروط والأحكام",
+    privacyPolicy: "سياسة الخصوصية",
+    shipping: "الشحن",
+    getDirections: "احصل على الاتجاهات",
+    rights: "جميع الحقوق محفوظة.",
   },
 
   admin: {

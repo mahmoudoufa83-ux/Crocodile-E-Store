@@ -8,8 +8,12 @@ import {
 } from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../translations";
 
 function Register() {
+  const { language } = useLanguage();
+  const t = translations[language];
   const navigate = useNavigate();
 
   const { register } = useAuth();
@@ -33,7 +37,7 @@ function Register() {
     setError("");
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match");
+      setError(t.auth.passwordsMismatch);
       return;
     }
 
@@ -59,9 +63,9 @@ function Register() {
         className="login-form"
         onSubmit={handleSubmit}
       >
-        <h2>Create Account</h2>
+        <h2>{t.auth.createAccount}</h2>
 
-        <p>Register New Account</p>
+        <p>{t.auth.registerNewAccount}</p>
 
         {error && (
           <div className="login-error">
@@ -71,7 +75,7 @@ function Register() {
 
         <input
           type="text"
-          placeholder="Full Name"
+          placeholder={t.auth.name}
           value={name}
           onChange={(e) =>
             setName(e.target.value)
@@ -81,7 +85,7 @@ function Register() {
 
         <input
           type="email"
-          placeholder="Email Address"
+          placeholder={t.auth.emailAddress}
           value={email}
           onChange={(e) =>
             setEmail(e.target.value)
@@ -91,7 +95,7 @@ function Register() {
 
         <input
           type="password"
-          placeholder="Password"
+          placeholder={t.auth.password}
           value={password}
           onChange={(e) =>
             setPassword(e.target.value)
@@ -101,7 +105,7 @@ function Register() {
 
         <input
           type="password"
-          placeholder="Confirm Password"
+          placeholder={t.auth.confirmPassword}
           value={confirmPassword}
           onChange={(e) =>
             setConfirmPassword(e.target.value)
@@ -110,14 +114,14 @@ function Register() {
         />
 
         <button type="submit">
-          Register
+          {t.auth.registerButton}
         </button>
 
         <span>
-          Already have an account?
+          {t.auth.haveAccount}
 
           <Link to="/login">
-            Login
+            {t.auth.login}
           </Link>
         </span>
       </form>

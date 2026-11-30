@@ -10,8 +10,12 @@ import {
 import { Link } from "react-router-dom";
 
 import { useCart } from "../context/CartContext";
+import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../translations";
 
 function Cart() {
+  const { language } = useLanguage();
+  const t = translations[language];
 
   const {
 
@@ -37,9 +41,9 @@ function Cart() {
 
       <div className="section-title">
 
-        <span>SHOPPING CART</span>
+        <span>{t.cart.title}</span>
 
-        <h2>Your Cart</h2>
+        <h2>{t.cart.yourCart}</h2>
 
       </div>
 
@@ -51,11 +55,11 @@ function Cart() {
 
             <FaShoppingCart size={55} />
 
-            <h2>Your Cart Is Empty</h2>
+            <h2>{t.cart.emptyTitle}</h2>
 
             <p>
 
-              Add some products to start shopping.
+              {t.cart.emptyMessage}
 
             </p>
 
@@ -103,7 +107,7 @@ function Cart() {
 
                       <h4>
 
-                        {item.price} EGP
+                        {item.price} {t.products.egp}
 
                       </h4>
 
@@ -149,7 +153,7 @@ function Cart() {
 
                     <div className="item-total">
 
-                      {(item.price * item.quantity).toLocaleString()} EGP
+                      {(item.price * item.quantity).toLocaleString()} {t.products.egp}
 
                     </div>
 
@@ -187,7 +191,7 @@ function Cart() {
 
               <div className="summary-row">
 
-                <span>Total Items</span>
+                <span>{t.cart.totalItems}</span>
 
                 <strong>{totalItems}</strong>
 
@@ -195,11 +199,11 @@ function Cart() {
 
               <div className="summary-row">
 
-                <span>Total Price</span>
+                <span>{t.cart.totalPrice}</span>
 
                 <strong>
 
-                  {totalPrice.toLocaleString()} EGP
+                  {totalPrice.toLocaleString()} {t.products.egp}
 
                 </strong>
 
@@ -213,7 +217,7 @@ function Cart() {
 
               >
 
-                Clear Cart
+                {t.cart.clear}
 
               </button>
 
@@ -222,7 +226,7 @@ function Cart() {
                 className="checkout-btn"
               >
 
-                Proceed To Checkout
+                {t.cart.checkout}
 
               </Link>
 

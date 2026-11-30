@@ -19,12 +19,16 @@ import { useWishlist } from "../../context/WishlistContext";
 import type { Product } from "../../types/Product";
 
 import { FREE_SHIPPING_ACTIVE } from "../../config/shipping";
+import { useLanguage } from "../../context/LanguageContext";
+import { translations } from "../../translations";
 
 function ProductCard({
   product,
 }: {
   product: Product;
 }) {
+  const { language } = useLanguage();
+  const t = translations[language];
   const navigate = useNavigate();
 
   const { addToCart } = useCart();
@@ -70,7 +74,7 @@ function ProductCard({
       id: product.id,
       name:
         product.name ||
-        "Unnamed Product",
+        t.products.title,
       price: product.price ?? 0,
       image:
         product.image ||
@@ -97,7 +101,7 @@ function ProductCard({
       id: product.id,
       name:
         product.name ||
-        "Unnamed Product",
+        t.products.title,
       price: product.price ?? 0,
       image:
         product.image ||
@@ -201,7 +205,7 @@ function ProductCard({
         type="button"
         className="wishlist-btn"
         onClick={handleWishlist}
-        aria-label="Add to wishlist"
+        aria-label={t.products.wishlist}
         whileHover={{
           scale: 1.15,
           rotate: -8,
@@ -241,7 +245,7 @@ function ProductCard({
         >
           <h3>
             {product.name ||
-              "Unnamed Product"}
+              t.products.title}
           </h3>
         </Link>
 
@@ -250,8 +254,7 @@ function ProductCard({
         ========================== */}
 
         <p className="brand">
-          {product.brand ||
-            "Unknown"}
+          {product.brand || t.products.unknownBrand}
         </p>
 
         {/* =========================
@@ -261,13 +264,13 @@ function ProductCard({
         <div className="price">
 
           <h2>
-            {product.price ?? 0} EGP
+            {product.price ?? 0} {t.products.egp}
           </h2>
 
           {(product.oldPrice ?? 0) >
             (product.price ?? 0) && (
             <span>
-              {product.oldPrice} EGP
+              {product.oldPrice} {t.products.egp}
             </span>
           )}
 
@@ -280,7 +283,7 @@ function ProductCard({
         {FREE_SHIPPING_ACTIVE && (
           <div className="free-shipping-badge">
             <FaTruck />
-            شحن مجاني لفترة محدودة
+            {t.products.freeShipping}
           </div>
         )}
 
@@ -312,8 +315,8 @@ function ProductCard({
             <FaShoppingCart />
 
             {(product.stock ?? 0) > 0
-              ? "Add To Cart"
-              : "Out Of Stock"}
+              ? t.products.addToCart
+              : t.products.outOfStock}
           </motion.button>
 
           <motion.button
@@ -337,7 +340,7 @@ function ProductCard({
           >
             <FaBolt />
 
-            Buy It Now
+            {t.products.buyNow}
           </motion.button>
 
         </div>

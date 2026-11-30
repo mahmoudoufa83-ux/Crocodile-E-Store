@@ -1,56 +1,52 @@
 import "../../styles/Brands.css";
-
-const brands = [
-  {
-    name: "HP",
-    desc: "Printers & Toners",
-  },
-  {
-    name: "Canon",
-    desc: "Printers & Ink",
-  },
-  {
-    name: "Brother",
-    desc: "Laser Printers",
-  },
-  {
-    name: "Epson",
-    desc: "EcoTank Series",
-  },
-  {
-    name: "Xerox",
-    desc: "Business Printing",
-  },
-  {
-    name: "Pantum",
-    desc: "Laser Solutions",
-  },
-];
+import { useLanguage } from "../../context/LanguageContext";
+import { translations } from "../../translations";
 
 function Brands() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
+  const brands = [
+    {
+      name: "HP",
+      desc: t.home.brandHp,
+    },
+    {
+      name: "Canon",
+      desc: t.home.brandCanon,
+    },
+    {
+      name: "Brother",
+      desc: t.home.brandBrother,
+    },
+    {
+      name: "Epson",
+      desc: t.home.brandEpson,
+    },
+    {
+      name: "Xerox",
+      desc: t.home.brandXerox,
+    },
+    {
+      name: "Pantum",
+      desc: t.home.brandPantum,
+    },
+  ];
+
   return (
-    <section
-      className="brands"
-      id="brands"
-    >
+    <section className="brands" id="brands">
       <div className="section-title">
-        <span>أشهر البراندات</span>
+        <span>{t.home.brandsSpan}</span>
 
-        <h2>براندات بنوفرها</h2>
+        <h2>{t.home.brandsTitle}</h2>
 
-        <p>
-          بنوفر منتجات أصلية وكومباتبل من أكبر شركات الطباعة في العالم.
-        </p>
+        <p>{t.home.brandsDescription}</p>
       </div>
 
       <div className="brands-grid">
         {brands.map((brand) => (
-          <div
-            className="brand-card"
-            key={brand.name}
-          >
+          <div className="brand-card" key={brand.name}>
             <h2>{brand.name}</h2>
-
             <span>{brand.desc}</span>
           </div>
         ))}

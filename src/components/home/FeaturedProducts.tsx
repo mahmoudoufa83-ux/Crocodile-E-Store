@@ -1,13 +1,15 @@
 import "../../styles/FeaturedProducts.css";
-
 import ProductCard from "../common/ProductCard";
-
 import { useProducts } from "../../context/ProductContext";
 import { useSearch } from "../../context/SearchContext";
+import { useLanguage } from "../../context/LanguageContext";
+import { translations } from "../../translations";
 
 function FeaturedProducts() {
   const { products } = useProducts();
   const { search } = useSearch();
+  const { language } = useLanguage();
+  const t = translations[language];
 
   const keyword = (search ?? "").toLowerCase();
 
@@ -28,22 +30,17 @@ function FeaturedProducts() {
   return (
     <section className="featured">
       <div className="section-title">
-        <span>OUR PRODUCTS</span>
+        <span>{t.home.ourProducts}</span>
 
-        <h2>Featured Products</h2>
+        <h2>{t.home.featuredTitle}</h2>
 
-        <p>
-          Premium office supplies with competitive prices.
-        </p>
+        <p>{t.home.featuredDescription}</p>
       </div>
 
       <div className="products-grid">
         {featuredProducts.length > 0 ? (
           featuredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-            />
+            <ProductCard key={product.id} product={product} />
           ))
         ) : (
           <h3
@@ -53,7 +50,7 @@ function FeaturedProducts() {
               padding: "40px",
             }}
           >
-            No products found
+            {t.products.noProducts}
           </h3>
         )}
       </div>

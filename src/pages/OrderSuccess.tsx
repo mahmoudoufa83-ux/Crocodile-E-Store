@@ -1,42 +1,30 @@
 import "../styles/OrderSuccess.css";
-
 import { Link } from "react-router-dom";
-
 import { FaCheckCircle } from "react-icons/fa";
+import { useLanguage } from "../context/LanguageContext";
+import { translations } from "../translations";
 
 function OrderSuccess() {
+  const { language } = useLanguage();
+  const t = translations[language];
 
   return (
-
     <section className="success-page">
-
       <FaCheckCircle className="success-icon" />
 
-      <h1>Order Placed Successfully! 🎉</h1>
+      <h1>{t.success.title}</h1>
 
       <p>
-
-        Thank you for shopping with Crocodile Print Solutions.
-
+        {t.success.thankYou}
         <br />
-
-        Your order has been received and is now being processed.
-
+        {t.success.received}
       </p>
 
-      <Link
-        to="/products"
-        className="back-shop"
-      >
-
-        Continue Shopping
-
+      <Link to="/products" className="back-shop">
+        {t.cart.continueShopping}
       </Link>
-
     </section>
-
   );
-
 }
 
 export default OrderSuccess;
