@@ -1,8 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
-import { getStorage } from "firebase/storage";
-import { getAnalytics, isSupported } from "firebase/analytics";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAtihMBJyaqePkIaANrg1O-CKHXUFEa4Lo",
@@ -20,14 +18,14 @@ export const auth = getAuth(app);
 
 export const db = getFirestore(app);
 
-export const storage = getStorage(app);
-
 if (typeof window !== "undefined") {
-  isSupported().then((supported) => {
-    if (supported) {
-      getAnalytics(app);
-    }
-  });
+  import("firebase/analytics")
+    .then(({ getAnalytics, isSupported }) =>
+      isSupported().then((supported) => {
+        if (supported) getAnalytics(app);
+      })
+    )
+    .catch(() => {});
 }
 
 export default app;

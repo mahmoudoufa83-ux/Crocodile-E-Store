@@ -12,29 +12,52 @@ import ScrollManager from "./components/common/ScrollManager";
 
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 
-import Home from "./pages/Home";
-import Products from "./pages/Products";
-import ProductDetails from "./pages/ProductDetails";
-import Cart from "./pages/Cart";
-import Wishlist from "./pages/Wishlist";
+import { lazy, Suspense } from "react";
 
-import Login from "./pages/Login";
-import Register from "./pages/Register";
+import { useLanguage } from "./context/LanguageContext";
+import { translations } from "./translations";
 
-import Checkout from "./pages/Checkout";
-import OrderSuccess from "./pages/OrderSuccess";
-import MyOrders from "./pages/MyOrders";
+const Home = lazy(() => import("./pages/Home"));
+const Products = lazy(() => import("./pages/Products"));
+const ProductDetails = lazy(() => import("./pages/ProductDetails"));
+const Cart = lazy(() => import("./pages/Cart"));
+const Wishlist = lazy(() => import("./pages/Wishlist"));
 
-import Returns from "./pages/Returns";
-import Terms from "./pages/Terms";
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
 
-import AdminDashboard from "./pages/AdminDashboard";
-import AdminProducts from "./pages/AdminProducts";
-import AdminOrders from "./pages/AdminOrders";
-import AdminReviews from "./pages/AdminReviews";
-import AdminCustomers from "./pages/AdminCustomers";
-import CustomerDetails from "./pages/CustomerDetails";
-import AdminSettings from "./pages/AdminSettings";
+const Checkout = lazy(() => import("./pages/Checkout"));
+const OrderSuccess = lazy(() => import("./pages/OrderSuccess"));
+const MyOrders = lazy(() => import("./pages/MyOrders"));
+
+const Returns = lazy(() => import("./pages/Returns"));
+const Terms = lazy(() => import("./pages/Terms"));
+
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const AdminProducts = lazy(() => import("./pages/AdminProducts"));
+const AdminOrders = lazy(() => import("./pages/AdminOrders"));
+const AdminReviews = lazy(() => import("./pages/AdminReviews"));
+const AdminCustomers = lazy(() => import("./pages/AdminCustomers"));
+const CustomerDetails = lazy(() => import("./pages/CustomerDetails"));
+const AdminSettings = lazy(() => import("./pages/AdminSettings"));
+
+function PageLoader() {
+  const { language } = useLanguage();
+  return (
+    <div
+      style={{
+        minHeight: "60vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        fontSize: "18px",
+        color: "#555555",
+      }}
+    >
+      {translations[language].common.loading}
+    </div>
+  );
+}
 
 function App() {
   return (
@@ -55,7 +78,8 @@ function App() {
           ROUTES
       ========================== */}
 
-      <Routes>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
 
         {/* =========================
             PUBLIC
@@ -246,6 +270,7 @@ function App() {
         />
 
       </Routes>
+      </Suspense>
 
       {/* =========================
           FOOTER

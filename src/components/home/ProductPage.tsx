@@ -57,7 +57,7 @@ function ProductPage() {
 
           <div className="product-item" key={product.id}>
 
-            <img src={product.image} alt={product.name} />
+            <img src={product.image} alt={product.name} loading="lazy" decoding="async" />
 
             <h3>{product.name}</h3>
 
