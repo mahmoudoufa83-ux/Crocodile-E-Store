@@ -224,6 +224,8 @@ const en = {
     shipping: "Shipping",
     free: "Free 🚚",
     paidToCourier: "Paid to courier on delivery",
+    selectForShipping: "Select a governorate to see the shipping cost",
+    fillAllDetails: "Please fill all billing details.",
     freeShipTitle: "Free shipping:",
     freeShipBody: "Your order ships free for a limited time, on Crocodile Print Solutions.",
     placingOrder: "Placing Order...",

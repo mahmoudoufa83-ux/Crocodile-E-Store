@@ -217,6 +217,8 @@ const ar = {
     shipping: "الشحن",
     free: "مجاني 🚚",
     paidToCourier: "تُدفع لمندوب الشحن عند الاستلام",
+    selectForShipping: "اختر المحافظة لمعرفة تكلفة الشحن",
+    fillAllDetails: "من فضلك املأ كل بيانات الفاتورة.",
     freeShipTitle: "شحن مجاني:",
     freeShipBody: "طلبك هيتوصلك مجانًا لفترة محدودة، على حساب Crocodile Print Solutions.",
     placingOrder: "جاري تنفيذ الطلب...",

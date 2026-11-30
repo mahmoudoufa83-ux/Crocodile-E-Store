@@ -7,13 +7,14 @@ import { useCart } from "../context/CartContext";
 import { useOrders } from "../context/OrderContext";
 import { useAuth } from "../context/AuthContext";
 
-import { FREE_SHIPPING_ACTIVE } from "../config/shipping";
+import { useStore } from "../context/StoreContext";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../translations";
 
 function Checkout() {
   const { language, isArabic } = useLanguage();
   const t = translations[language];
+  const { settings } = useStore();
   const navigate = useNavigate();
 
   const {
@@ -52,14 +53,16 @@ function Checkout() {
    * SHIPPING
    * =========================
    *
-   * الشحن بقى مسؤولية العميل بالكامل.
-   * العميل بيختار شركة الشحن اللي يفضلها
-   * ويدفعلها مباشرة وقت الاستلام.
-   *
-   * لذلك التكلفة النهائية = سعر المنتجات فقط.
+   * Cost per governorate from
+   * store settings (Admin Settings),
+   * collected with the order total.
    */
+  const shippingCost =
+    city && settings.shippingRates
+      ? ((settings.shippingRates as Record<string, number>)[city] ?? 0)
+      : 0;
 
-  const finalTotal = totalPrice;
+  const finalTotal = totalPrice + shippingCost;
 
   /*
    * =========================
@@ -71,7 +74,7 @@ function Checkout() {
     if (placingOrder) return;
 
     if (cart.length === 0) {
-      alert("Your cart is empty.");
+      alert(t.cart.empty);
       return;
     }
 
@@ -82,9 +85,7 @@ function Checkout() {
       !city.trim() ||
       !address.trim()
     ) {
-      alert(
-        "Please fill all billing details."
-      );
+      alert(t.checkout.fillAllDetails);
 
       return;
     }
@@ -120,10 +121,11 @@ function Checkout() {
           totalPrice,
 
         /*
-         * لا يوجد شحن يتم تحصيله من المتجر.
-         * الشحن مسؤولية العميل مع شركة الشحن.
+         * Shipping cost by governorate,
+         * collected with the order total.
          */
-        shippingCost: 0,
+        shippingCost:
+          shippingCost,
 
         /*
          * Final order total
@@ -382,58 +384,6 @@ function Checkout() {
             </option>
           </select>
 
-          {/* =========================
-              SHIPPING NOTICE
-          ========================== */}
-
-          {FREE_SHIPPING_ACTIVE ? (
-            <div
-              style={{
-                marginTop: "15px",
-                padding: "15px",
-                background:
-                  "#eaf7ec",
-                border:
-                  "1px solid #1e7d32",
-                borderRadius:
-                  "10px",
-                fontSize:
-                  "14px",
-                lineHeight:
-                  "1.6",
-                color:
-                  "#1e7d32",
-              }}
-            >
-              🚚 <strong>
-                {t.checkout.freeShipTitle}
-              </strong>{" "}
-              {t.checkout.freeShipBody}
-            </div>
-          ) : (
-            <div
-              style={{
-                marginTop: "15px",
-                padding: "15px",
-                background:
-                  "#fff8e6",
-                border:
-                  "1px solid #f0d98c",
-                borderRadius:
-                  "10px",
-                fontSize:
-                  "14px",
-                lineHeight:
-                  "1.6",
-              }}
-            >
-              <strong>
-                {t.checkout.shippingNoteTitle}
-              </strong>{" "}
-              {t.checkout.shippingNote}
-            </div>
-          )}
-
           <button
             className="place-order"
             onClick={placeOrder}
@@ -515,9 +465,9 @@ function Checkout() {
             </h3>
 
             <span>
-              {FREE_SHIPPING_ACTIVE
-                ? t.checkout.free
-                : t.checkout.paidToCourier}
+              {city
+                ? `${shippingCost.toLocaleString()} ${t.products.egp}`
+                : t.checkout.selectForShipping}
             </span>
           </div>
 

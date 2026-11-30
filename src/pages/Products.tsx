@@ -10,7 +10,6 @@ import { useSearch } from "../context/SearchContext";
 import { useFilter } from "../context/FilterContext";
 import { useProducts } from "../context/ProductContext";
 
-import { FREE_SHIPPING_ACTIVE } from "../config/shipping";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../translations";
 
@@ -339,22 +338,6 @@ function Products() {
               FREE SHIPPING BANNER
           ========================== */}
 
-          {FREE_SHIPPING_ACTIVE && (
-            <div
-              style={{
-                textAlign: "center",
-                padding: "14px 20px",
-                marginBottom: "20px",
-                background: "#eaf7ec",
-                color: "#1e7d32",
-                borderRadius: "10px",
-                fontSize: "15px",
-                fontWeight: 600,
-              }}
-            >
-              {t.products.freeShippingAll}
-            </div>
-          )}
 
           <div className="section-title">
             <span>{t.products.ourStore}</span>

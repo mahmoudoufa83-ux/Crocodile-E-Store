@@ -6,7 +6,6 @@ import {
   FaHeart,
   FaShoppingCart,
   FaBolt,
-  FaTruck,
 } from "react-icons/fa";
 
 import {
@@ -18,7 +17,6 @@ import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 import type { Product } from "../../types/Product";
 
-import { FREE_SHIPPING_ACTIVE } from "../../config/shipping";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../translations";
 
@@ -275,17 +273,6 @@ function ProductCard({
           )}
 
         </div>
-
-        {/* =========================
-            FREE SHIPPING BADGE
-        ========================== */}
-
-        {FREE_SHIPPING_ACTIVE && (
-          <div className="free-shipping-badge">
-            <FaTruck />
-            {t.products.freeShipping}
-          </div>
-        )}
 
         {/* =========================
             ADD TO CART / BUY NOW
