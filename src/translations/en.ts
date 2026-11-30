@@ -1,4 +1,8 @@
 const en = {
+  common: {
+    loading: "Loading...",
+  },
+
   navbar: {
     home: "Home",
     products: "Products",
@@ -167,6 +171,7 @@ const en = {
     totalItems: "Total Items",
     totalPrice: "Total Price",
     clear: "Clear Cart",
+    summary: "Cart Summary",
   },
 
   wishlist: {
@@ -219,6 +224,8 @@ const en = {
     shipping: "Shipping",
     free: "Free 🚚",
     paidToCourier: "Paid to courier on delivery",
+    freeShipTitle: "Free shipping:",
+    freeShipBody: "Your order ships free for a limited time, on Crocodile Print Solutions.",
     placingOrder: "Placing Order...",
     products: "Products",
     shippingNoteTitle: "Shipping note:",

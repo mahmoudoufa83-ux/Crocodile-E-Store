@@ -406,9 +406,9 @@ function Checkout() {
               }}
             >
               🚚 <strong>
-                شحن مجاني:
+                {t.checkout.freeShipTitle}
               </strong>{" "}
-              طلبك هيتوصلك مجانًا لفترة محدودة، على حساب Crocodile Print Solutions.
+              {t.checkout.freeShipBody}
             </div>
           ) : (
             <div

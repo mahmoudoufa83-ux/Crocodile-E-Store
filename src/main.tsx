@@ -26,11 +26,11 @@ ReactDOM.createRoot(
   <React.StrictMode>
     <BrowserRouter>
 
-      <StoreProvider>
+      <LanguageProvider>
 
-        <ThemeProvider>
+        <StoreProvider>
 
-          <LanguageProvider>
+          <ThemeProvider>
 
             <AuthProvider>
 
@@ -66,11 +66,11 @@ ReactDOM.createRoot(
 
             </AuthProvider>
 
-          </LanguageProvider>
+          </ThemeProvider>
 
-        </ThemeProvider>
+        </StoreProvider>
 
-      </StoreProvider>
+      </LanguageProvider>
 
     </BrowserRouter>
   </React.StrictMode>

@@ -1,4 +1,8 @@
 const ar = {
+  common: {
+    loading: "جاري التحميل...",
+  },
+
   navbar: {
     home: "الرئيسية",
     products: "المنتجات",
@@ -160,6 +164,7 @@ const ar = {
     totalItems: "عدد المنتجات",
     totalPrice: "إجمالي السعر",
     clear: "تفريغ السلة",
+    summary: "ملخص السلة",
   },
 
   wishlist: {
@@ -212,6 +217,8 @@ const ar = {
     shipping: "الشحن",
     free: "مجاني 🚚",
     paidToCourier: "تُدفع لمندوب الشحن عند الاستلام",
+    freeShipTitle: "شحن مجاني:",
+    freeShipBody: "طلبك هيتوصلك مجانًا لفترة محدودة، على حساب Crocodile Print Solutions.",
     placingOrder: "جاري تنفيذ الطلب...",
     products: "المنتجات",
     shippingNoteTitle: "ملاحظة الشحن:",

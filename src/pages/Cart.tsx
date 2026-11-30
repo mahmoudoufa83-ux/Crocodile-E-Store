@@ -185,7 +185,7 @@ function Cart() {
 
               <h3>
 
-                Cart Summary
+                {t.cart.summary}
 
               </h3>
 

@@ -12,6 +12,8 @@ import {
 } from "firebase/firestore";
 
 import { db } from "../firebase";
+import { useLanguage } from "./LanguageContext";
+import { translations } from "../translations";
 
 /*
  * =========================
@@ -259,6 +261,8 @@ export function StoreProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const { language } = useLanguage();
+  const t = translations[language];
   const [settings, setSettings] =
     useState<StoreSettings>(
       defaultSettings
@@ -455,7 +459,7 @@ export function StoreProvider({
               fontWeight: 700,
             }}
           >
-            Loading...
+            {t.common.loading}
           </h2>
 
           <style>

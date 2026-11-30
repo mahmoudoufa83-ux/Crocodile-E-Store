@@ -1,12 +1,16 @@
 import { Navigate, useLocation } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
+import { useLanguage } from "../../context/LanguageContext";
+import { translations } from "../../translations";
 
 function ProtectedRoute({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { language } = useLanguage();
+  const t = translations[language];
   const {
     user,
     loading,
@@ -25,7 +29,7 @@ function ProtectedRoute({
           fontSize: "18px",
         }}
       >
-        Loading...
+        {t.common.loading}
       </div>
     );
   }
