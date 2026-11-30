@@ -8,6 +8,19 @@ import {
   FaPlus,
 } from "react-icons/fa";
 
+import { FaWhatsapp } from "react-icons/fa6";
+
+import {
+  collection,
+  query,
+  where,
+  getDocs,
+  addDoc,
+  serverTimestamp,
+} from "firebase/firestore";
+
+import { db } from "../firebase";
+
 import {
   useState,
   useEffect,
@@ -45,6 +58,31 @@ function ProductDetails() {
 
   const [quantity, setQuantity] =
     useState(1);
+
+  const [reviews, setReviews] =
+    useState<
+      {
+        id: string;
+        name: string;
+        review: string;
+        rating: number;
+      }[]
+    >([]);
+
+  const [reviewName, setReviewName] =
+    useState("");
+
+  const [reviewText, setReviewText] =
+    useState("");
+
+  const [reviewRating, setReviewRating] =
+    useState(5);
+
+  const [reviewSent, setReviewSent] =
+    useState(false);
+
+  const [sendingReview, setSendingReview] =
+    useState(false);
 
   /*
    * مهم جداً:
@@ -319,6 +357,100 @@ function ProductDetails() {
   }, [product, addViewed]);
 
   /*
+   * تقييمات المنتج المعتمدة
+   */
+  useEffect(() => {
+    if (!product) return;
+
+    async function loadReviews() {
+      try {
+        const q = query(
+          collection(db, "reviews"),
+          where("productId", "==", product!.id)
+        );
+
+        const snapshot = await getDocs(q);
+
+        const list = snapshot.docs
+          .map((d) => ({
+            id: d.id,
+            ...(d.data() as {
+              name: string;
+              review: string;
+              rating: number;
+              approved?: boolean;
+            }),
+          }))
+          .filter((r) => r.approved);
+
+        setReviews(list);
+      } catch (error) {
+        console.error(
+          "Failed to load reviews",
+          error
+        );
+      }
+    }
+
+    loadReviews();
+  }, [product]);
+
+  async function submitReview() {
+    if (
+      !product ||
+      !reviewName.trim() ||
+      !reviewText.trim() ||
+      sendingReview
+    )
+      return;
+
+    try {
+      setSendingReview(true);
+
+      await addDoc(collection(db, "reviews"), {
+        name: reviewName.trim(),
+        job: "",
+        review: reviewText.trim(),
+        rating: reviewRating,
+        productId: product.id,
+        approved: false,
+        createdAt: serverTimestamp(),
+      });
+
+      setReviewSent(true);
+      setReviewName("");
+      setReviewText("");
+      setReviewRating(5);
+    } catch (error) {
+      console.error(
+        "Failed to submit review",
+        error
+      );
+    } finally {
+      setSendingReview(false);
+    }
+  }
+
+  /*
+   * رابط طلب المنتج عبر واتساب
+   */
+  const whatsappOrderUrl = product
+    ? "https://wa.me/201025864809?text=" +
+      encodeURIComponent(
+        (language === "ar"
+          ? "أهلاً، عايز أطلب المنتج ده:\n"
+          : "Hi, I want to order this product:\n") +
+          product.name +
+          "\n" +
+          product.price +
+          " " +
+          t.products.egp +
+          "\nhttps://crocodilehp.com/product/" +
+          product.id
+      )
+    : "#";
+
+  /*
    * أثناء تحميل المنتجات
    */
   if (loading) {
@@ -445,6 +577,16 @@ function ProductDetails() {
                 : "✖ " + t.product.unavailable}
             </div>
 
+            {product.stock > 0 &&
+              product.stock <= 3 && (
+                <div className="low-stock">
+                  {t.product.lowStock.replace(
+                    "{count}",
+                    String(product.stock)
+                  )}
+                </div>
+              )}
+
             <p className="description">
               {product.description?.trim() ||
 t.product.defaultDescription.replace("{brand}", product.brand || t.products.unknownBrand)}
@@ -553,6 +695,17 @@ t.product.defaultDescription.replace("{brand}", product.brand || t.products.unkn
                 <FaHeart />
               </button>
 
+              <a
+                className="whatsapp-order-btn"
+                href={whatsappOrderUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FaWhatsapp />
+
+                {t.product.orderWhatsApp}
+              </a>
+
             </div>
 
             {/* =========================
@@ -593,6 +746,121 @@ t.product.defaultDescription.replace("{brand}", product.brand || t.products.unkn
 
           </div>
 
+        </div>
+      </section>
+
+      {/* =========================
+          CUSTOMER REVIEWS
+      ========================== */}
+
+      <section className="product-reviews">
+        <div className="product-reviews-container">
+          <h2>{t.product.customerReviews}</h2>
+
+          {reviews.length === 0 ? (
+            <p className="no-reviews">
+              {t.product.noReviews}
+            </p>
+          ) : (
+            <div className="reviews-list">
+              {reviews.map((r) => (
+                <div
+                  className="review-card"
+                  key={r.id}
+                >
+                  <div className="review-head">
+                    <strong>{r.name}</strong>
+
+                    <span className="review-stars">
+                      {Array.from({
+                        length: 5,
+                      }).map((_, i) => (
+                        <FaStar
+                          key={i}
+                          color={
+                            i < r.rating
+                              ? "#f5a623"
+                              : "#dddddd"
+                          }
+                        />
+                      ))}
+                    </span>
+                  </div>
+
+                  <p>{r.review}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="review-form-box">
+            <h3>{t.product.writeReview}</h3>
+
+            {reviewSent ? (
+              <p className="review-thanks">
+                {t.product.reviewThanks}
+              </p>
+            ) : (
+              <>
+                <input
+                  type="text"
+                  placeholder={t.product.yourName}
+                  value={reviewName}
+                  onChange={(e) =>
+                    setReviewName(e.target.value)
+                  }
+                  disabled={sendingReview}
+                />
+
+                <div className="review-rate-row">
+                  {Array.from({
+                    length: 5,
+                  }).map((_, i) => (
+                    <button
+                      type="button"
+                      key={i}
+                      className="star-btn"
+                      onClick={() =>
+                        setReviewRating(i + 1)
+                      }
+                      aria-label={`${i + 1} stars`}
+                    >
+                      <FaStar
+                        color={
+                          i < reviewRating
+                            ? "#f5a623"
+                            : "#dddddd"
+                        }
+                      />
+                    </button>
+                  ))}
+                </div>
+
+                <textarea
+                  placeholder={t.product.yourReview}
+                  value={reviewText}
+                  onChange={(e) =>
+                    setReviewText(e.target.value)
+                  }
+                  disabled={sendingReview}
+                  rows={4}
+                />
+
+                <button
+                  type="button"
+                  className="submit-product-review"
+                  onClick={submitReview}
+                  disabled={
+                    sendingReview ||
+                    !reviewName.trim() ||
+                    !reviewText.trim()
+                  }
+                >
+                  {t.product.submitReview}
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </section>
 

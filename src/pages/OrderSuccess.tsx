@@ -1,12 +1,28 @@
 import "../styles/OrderSuccess.css";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FaCheckCircle } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa6";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../translations";
+
+type SuccessState = {
+  paymentMethod?: string;
+  finalTotal?: number;
+};
 
 function OrderSuccess() {
   const { language } = useLanguage();
   const t = translations[language];
+  const location = useLocation();
+  const state = (location.state || {}) as SuccessState;
+
+  const isInstapay = state.paymentMethod === "InstaPay";
+
+  const receiptText = encodeURIComponent(
+    language === "ar"
+      ? "أهلاً، أنا عايز أبعت إيصال تحويل إنستا باي بتاع الأوردر."
+      : "Hi, I want to send the InstaPay transfer receipt for my order."
+  );
 
   return (
     <section className="success-page">
@@ -19,6 +35,29 @@ function OrderSuccess() {
         <br />
         {t.success.received}
       </p>
+
+      {isInstapay && (
+        <div className="instapay-box">
+          <h2>{t.success.instapayTitle}</h2>
+
+          <p>
+            {t.success.instapayBody.replace(
+              "{total}",
+              (state.finalTotal ?? 0).toLocaleString()
+            )}
+          </p>
+
+          <a
+            className="receipt-whatsapp"
+            href={`https://wa.me/201025864809?text=${receiptText}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaWhatsapp />
+            {t.success.sendReceipt}
+          </a>
+        </div>
+      )}
 
       <Link to="/products" className="back-shop">
         {t.cart.continueShopping}

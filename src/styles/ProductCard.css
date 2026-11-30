@@ -333,3 +333,16 @@
     right: 12px;
   }
 }
+.low-stock-badge {
+  position: absolute;
+  top: 55px;
+  left: 15px;
+  background: #fff3e0;
+  color: #c62828;
+  border: 1px solid #f0b9b9;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 2;
+}

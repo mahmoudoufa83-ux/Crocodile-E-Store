@@ -174,9 +174,19 @@ function ProductCard({
 
         {(product.stock ?? 0) === 0 && (
           <span className="stock-badge">
-            Out Of Stock
+            {t.product.unavailable}
           </span>
         )}
+
+        {(product.stock ?? 0) > 0 &&
+          (product.stock ?? 0) <= 3 && (
+            <span className="low-stock-badge">
+              {t.product.lowStock.replace(
+                "{count}",
+                String(product.stock)
+              )}
+            </span>
+          )}
 
         <img
           src={

@@ -186,18 +186,28 @@ export function OrderProvider({
         Number(order.total);
 
       /*
-       * لا يوجد شحن يتم تحصيله
-       * من المتجر.
+       * Shipping cost collected
+       * with the order (per
+       * governorate, from Admin
+       * Settings).
        */
 
-      const shippingCost = 0;
+      const shippingCost =
+        Number(
+          order.shippingCost ?? 0
+        );
 
       /*
-       * Final order total.
+       * Final order total,
+       * after coupon discount.
        */
 
       const finalTotal =
-        productsTotal;
+        Number(
+          order.finalTotal ??
+            productsTotal +
+              shippingCost
+        );
 
       /*
        * =========================

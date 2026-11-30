@@ -138,6 +138,15 @@ const ar = {
     addToCart: "أضف إلى السلة",
     addToWishlist: "أضف إلى المفضلة",
     relatedProducts: "منتجات ذات صلة",
+    orderWhatsApp: "اطلب عبر واتساب",
+    lowStock: "باقي {count} بس!",
+    customerReviews: "آراء العملاء",
+    writeReview: "اكتب رأيك",
+    yourName: "اسمك",
+    yourReview: "اكتب رأيك في المنتج...",
+    submitReview: "إرسال التقييم",
+    reviewThanks: "شكراً ليك! رأيك هيظهر بعد المراجعة.",
+    noReviews: "لسه مفيش آراء على المنتج ده. كون أول واحد!",
     recentlyViewed: "شاهدت مؤخراً",
     brand: "الماركة",
     category: "القسم",
@@ -223,6 +232,14 @@ const ar = {
     freeShipTitle: "شحن مجاني:",
     freeShipBody: "طلبك هيتوصلك مجانًا لفترة محدودة، على حساب Crocodile Print Solutions.",
     placingOrder: "جاري تنفيذ الطلب...",
+    couponCode: "كود الخصم",
+    applyCoupon: "تطبيق",
+    couponApplied: "تم تطبيق الكوبون",
+    couponInvalid: "كود الخصم غير صحيح أو منتهي",
+    discount: "الخصم",
+    instapay: "تحويل إنستا باي",
+    instapayNote:
+      "حوّل إجمالي الطلب على رقم إنستا باي 01130773629، وبعدين أكّد طلبك وابعت إيصال التحويل على واتساب علشان نأكده.",
     products: "المنتجات",
     shippingNoteTitle: "ملاحظة الشحن:",
     shippingNote:
@@ -251,6 +268,10 @@ const ar = {
     title: "تم استلام طلبك بنجاح! 🎉",
     thankYou: "شكراً لتسوقك من كروكودايل للأحبار.",
     received: "طلبك اتسجل وجاري تجهيزه دلوقتي.",
+    instapayTitle: "كمّل الدفع عن طريق إنستا باي",
+    instapayBody:
+      "حوّل {total} جنيه على رقم إنستا باي 01130773629، وابعت إيصال التحويل على واتساب علشان نبدأ نجهز طلبك.",
+    sendReceipt: "ابعت الإيصال على واتساب",
   },
 
   footer: {

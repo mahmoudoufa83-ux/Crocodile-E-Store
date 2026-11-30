@@ -59,8 +59,14 @@ export interface OrderData {
   // Shipping cost
   shippingCost: number;
 
-  // Final total including shipping
+  // Final total including shipping, after discount
   finalTotal: number;
+
+  // Coupon discount (0 when no coupon applied)
+  discount?: number;
+
+  // Applied coupon code, if any
+  couponCode?: string;
 
   userId: string;
 }

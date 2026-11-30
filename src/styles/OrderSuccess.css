@@ -79,3 +79,44 @@
     transform:translateY(-2px);
 
 }
+/* InstaPay instructions */
+
+.instapay-box {
+  background: #ffffff;
+  border: 2px solid #79c98f;
+  border-radius: 12px;
+  padding: 20px 24px;
+  max-width: 480px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.instapay-box h2 {
+  font-size: 17px;
+  color: #14532d;
+  margin: 0 0 10px;
+}
+
+.instapay-box p {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.7;
+  margin: 0 0 14px;
+}
+
+.receipt-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  color: #ffffff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.receipt-whatsapp:hover {
+  background: #1eb85a;
+}

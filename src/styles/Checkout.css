@@ -147,3 +147,72 @@ grid-template-columns:1fr;
 }
 
 }
+/* Coupon */
+
+.coupon-row {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+
+.coupon-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1.5px solid #dddddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.coupon-row input:focus {
+  outline: none;
+  border-color: #79c98f;
+}
+
+.coupon-apply {
+  padding: 10px 18px;
+  background: #79c98f;
+  color: #14532d;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.coupon-apply:hover:not(:disabled) {
+  background: #5fb879;
+  color: #ffffff;
+}
+
+.coupon-apply:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.coupon-msg {
+  font-size: 13px;
+  margin: 4px 0 8px;
+}
+
+.coupon-msg.error {
+  color: #c62828;
+}
+
+.coupon-msg.success {
+  color: #15803d;
+}
+
+/* InstaPay note */
+
+.instapay-note {
+  background: #f0faf3;
+  border: 1.5px solid #79c98f;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #14532d;
+  margin-top: 10px;
+}

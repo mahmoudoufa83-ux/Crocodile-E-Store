@@ -7,6 +7,9 @@ import { useCart } from "../context/CartContext";
 import { useOrders } from "../context/OrderContext";
 import { useAuth } from "../context/AuthContext";
 
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../firebase";
+
 import { useStore } from "../context/StoreContext";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../translations";
@@ -48,6 +51,21 @@ function Checkout() {
   const [placingOrder, setPlacingOrder] =
     useState(false);
 
+  const [couponInput, setCouponInput] =
+    useState("");
+
+  const [appliedCoupon, setAppliedCoupon] =
+    useState<{
+      code: string;
+      discount: number;
+    } | null>(null);
+
+  const [couponError, setCouponError] =
+    useState(false);
+
+  const [checkingCoupon, setCheckingCoupon] =
+    useState(false);
+
   /*
    * =========================
    * SHIPPING
@@ -62,7 +80,69 @@ function Checkout() {
       ? ((settings.shippingRates as Record<string, number>)[city] ?? 0)
       : 0;
 
-  const finalTotal = totalPrice + shippingCost;
+  const discount = appliedCoupon?.discount ?? 0;
+
+  const finalTotal = Math.max(
+    0,
+    totalPrice + shippingCost - discount
+  );
+
+  /*
+   * =========================
+   * COUPON
+   * =========================
+   * Codes live in the Firestore
+   * "coupons" collection; the doc id
+   * is the uppercased code and it
+   * holds { active, type, value }.
+   */
+  async function applyCoupon() {
+    const code = couponInput
+      .trim()
+      .toUpperCase();
+
+    if (!code || checkingCoupon) return;
+
+    try {
+      setCheckingCoupon(true);
+      setCouponError(false);
+
+      const snap = await getDoc(
+        doc(db, "coupons", code)
+      );
+
+      const data = snap.data();
+
+      if (!snap.exists() || !data?.active) {
+        setAppliedCoupon(null);
+        setCouponError(true);
+        return;
+      }
+
+      const value = Number(data.value) || 0;
+
+      const amount =
+        data.type === "percent"
+          ? Math.round(
+              (totalPrice * value) / 100
+            )
+          : Math.min(value, totalPrice);
+
+      if (amount <= 0) {
+        setAppliedCoupon(null);
+        setCouponError(true);
+        return;
+      }
+
+      setAppliedCoupon({ code, discount: amount });
+    } catch (error) {
+      console.error("Coupon check failed", error);
+      setAppliedCoupon(null);
+      setCouponError(true);
+    } finally {
+      setCheckingCoupon(false);
+    }
+  }
 
   /*
    * =========================
@@ -133,6 +213,12 @@ function Checkout() {
         finalTotal:
           finalTotal,
 
+        discount:
+          discount,
+
+        couponCode:
+          appliedCoupon?.code ?? "",
+
         userId:
           user?.uid ?? "",
       });
@@ -144,9 +230,12 @@ function Checkout() {
 
       clearCart();
 
-      navigate(
-        "/order-success"
-      );
+      navigate("/order-success", {
+        state: {
+          paymentMethod,
+          finalTotal,
+        },
+      });
 
     } catch (error) {
       console.error(
@@ -375,14 +464,20 @@ function Checkout() {
             }
             disabled={placingOrder}
           >
-            <option>
+            <option value="Cash On Delivery">
               {t.checkout.cashOnDelivery}
             </option>
 
-            <option>
-              Credit Card
+            <option value="InstaPay">
+              {t.checkout.instapay}
             </option>
           </select>
+
+          {paymentMethod === "InstaPay" && (
+            <div className="instapay-note">
+              {t.checkout.instapayNote}
+            </div>
+          )}
 
           <button
             className="place-order"
@@ -424,6 +519,45 @@ function Checkout() {
                 </span>
               </div>
             )
+          )}
+
+          <div className="coupon-row">
+            <input
+              type="text"
+              placeholder={t.checkout.couponCode}
+              value={couponInput}
+              onChange={(e) => {
+                setCouponInput(e.target.value);
+                setCouponError(false);
+              }}
+              disabled={placingOrder}
+            />
+
+            <button
+              type="button"
+              className="coupon-apply"
+              onClick={applyCoupon}
+              disabled={
+                placingOrder ||
+                checkingCoupon ||
+                !couponInput.trim()
+              }
+            >
+              {t.checkout.applyCoupon}
+            </button>
+          </div>
+
+          {couponError && (
+            <p className="coupon-msg error">
+              {t.checkout.couponInvalid}
+            </p>
+          )}
+
+          {appliedCoupon && (
+            <p className="coupon-msg success">
+              {t.checkout.couponApplied}:{" "}
+              {appliedCoupon.code}
+            </p>
           )}
 
           <hr />
@@ -470,6 +604,25 @@ function Checkout() {
                 : t.checkout.selectForShipping}
             </span>
           </div>
+
+          {discount > 0 && (
+            <div
+              className="summary-total"
+              style={{
+                fontSize: "13px",
+                color: "#15803d",
+              }}
+            >
+              <h3 style={{ fontSize: "14px" }}>
+                {t.checkout.discount}
+              </h3>
+
+              <span>
+                -{discount.toLocaleString()}{" "}
+                {t.products.egp}
+              </span>
+            </div>
+          )}
 
           <hr />
 

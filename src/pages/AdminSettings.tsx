@@ -1,5 +1,16 @@
 import { useState, useEffect } from "react";
 
+import {
+  collection,
+  doc,
+  getDocs,
+  setDoc,
+  deleteDoc,
+  updateDoc,
+} from "firebase/firestore";
+
+import { db } from "../firebase";
+
 import { useStore } from "../context/StoreContext";
 import { useTheme } from "../context/ThemeContext";
 
@@ -27,6 +38,139 @@ function AdminSettings() {
 
   const [saving, setSaving] =
     useState(false);
+
+  type Coupon = {
+    code: string;
+    type: string;
+    value: number;
+    active: boolean;
+  };
+
+  const [coupons, setCoupons] =
+    useState<Coupon[]>([]);
+
+  const [couponForm, setCouponForm] =
+    useState({
+      code: "",
+      type: "percent",
+      value: "",
+    });
+
+  const [couponSaving, setCouponSaving] =
+    useState(false);
+
+  useEffect(() => {
+    async function loadCoupons() {
+      try {
+        const snap = await getDocs(
+          collection(db, "coupons")
+        );
+
+        setCoupons(
+          snap.docs.map((d) => ({
+            code: d.id,
+            ...(d.data() as {
+              type: string;
+              value: number;
+              active: boolean;
+            }),
+          }))
+        );
+      } catch (error) {
+        console.error(
+          "Failed to load coupons",
+          error
+        );
+      }
+    }
+
+    loadCoupons();
+  }, []);
+
+  async function addCoupon() {
+    const code = couponForm.code.trim();
+    const value = Number(couponForm.value);
+
+    if (!code || !value || value <= 0)
+      return;
+
+    try {
+      setCouponSaving(true);
+
+      await setDoc(doc(db, "coupons", code), {
+        type: couponForm.type,
+        value,
+        active: true,
+      });
+
+      setCoupons((prev) => [
+        ...prev.filter((c) => c.code !== code),
+        {
+          code,
+          type: couponForm.type,
+          value,
+          active: true,
+        },
+      ]);
+
+      setCouponForm({
+        code: "",
+        type: "percent",
+        value: "",
+      });
+    } catch (error) {
+      console.error(
+        "Failed to save coupon",
+        error
+      );
+    } finally {
+      setCouponSaving(false);
+    }
+  }
+
+  async function toggleCoupon(c: {
+    code: string;
+    type: string;
+    value: number;
+    active: boolean;
+  }) {
+    try {
+      await updateDoc(
+        doc(db, "coupons", c.code),
+        { active: !c.active }
+      );
+
+      setCoupons((prev) =>
+        prev.map((x) =>
+          x.code === c.code
+            ? { ...x, active: !c.active }
+            : x
+        )
+      );
+    } catch (error) {
+      console.error(
+        "Failed to update coupon",
+        error
+      );
+    }
+  }
+
+  async function removeCoupon(code: string) {
+    try {
+      await deleteDoc(
+        doc(db, "coupons", code)
+      );
+
+      setCoupons((prev) =>
+        prev.filter((c) => c.code !== code)
+      );
+    } catch (error) {
+      console.error(
+        "Failed to delete coupon",
+        error
+      );
+    }
+  }
 
   // الصورة الجديدة التي اختارها الأدمن
   const [logoFile, setLogoFile] =
@@ -864,6 +1008,148 @@ function AdminSettings() {
         >
           Save Theme
         </button>
+      </div>
+
+      {/* =========================
+          COUPONS
+      ========================== */}
+
+      <div
+        style={{
+          background: "#fff",
+          padding: "30px",
+          borderRadius: "15px",
+          marginBottom: "30px",
+        }}
+      >
+        <h2>Discount Coupons</h2>
+
+        <p style={{ color: "#666" }}>
+          Codes customers can apply at
+          checkout. Percent = % off the
+          products total, Fixed = EGP
+          off.
+        </p>
+
+        <div
+          style={{
+            display: "flex",
+            gap: "10px",
+            flexWrap: "wrap",
+            marginBottom: "20px",
+          }}
+        >
+          <input
+            type="text"
+            placeholder="Code (e.g. CROC10)"
+            value={couponForm.code}
+            onChange={(e) =>
+              setCouponForm({
+                ...couponForm,
+                code: e.target.value
+                  .toUpperCase()
+                  .replace(/\s/g, ""),
+              })
+            }
+          />
+
+          <select
+            value={couponForm.type}
+            onChange={(e) =>
+              setCouponForm({
+                ...couponForm,
+                type: e.target.value,
+              })
+            }
+            style={{ padding: "10px" }}
+          >
+            <option value="percent">
+              Percent %
+            </option>
+            <option value="fixed">
+              Fixed EGP
+            </option>
+          </select>
+
+          <input
+            type="number"
+            min="1"
+            placeholder="Value"
+            value={couponForm.value}
+            onChange={(e) =>
+              setCouponForm({
+                ...couponForm,
+                value: e.target.value,
+              })
+            }
+          />
+
+          <button
+            onClick={addCoupon}
+            disabled={couponSaving}
+          >
+            {couponSaving
+              ? "Saving..."
+              : "Add Coupon"}
+          </button>
+        </div>
+
+        {coupons.length === 0 ? (
+          <p style={{ color: "#666" }}>
+            No coupons yet.
+          </p>
+        ) : (
+          <table
+            style={{
+              width: "100%",
+              borderCollapse: "collapse",
+            }}
+          >
+            <thead>
+              <tr>
+                <th align="left">Code</th>
+                <th align="left">Type</th>
+                <th align="left">Value</th>
+                <th align="left">Active</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {coupons.map((c) => (
+                <tr key={c.code}>
+                  <td>
+                    <strong>{c.code}</strong>
+                  </td>
+                  <td>{c.type}</td>
+                  <td>{c.value}</td>
+                  <td>
+                    <input
+                      type="checkbox"
+                      checked={c.active}
+                      onChange={() =>
+                        toggleCoupon(c)
+                      }
+                    />
+                  </td>
+                  <td>
+                    <button
+                      onClick={() =>
+                        removeCoupon(c.code)
+                      }
+                      style={{
+                        background:
+                          "#E53935",
+                        color: "#fff",
+                      }}
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
 
     </section>

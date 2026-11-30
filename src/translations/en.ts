@@ -145,6 +145,15 @@ const en = {
     addToCart: "Add To Cart",
     addToWishlist: "Add To Wishlist",
     relatedProducts: "Related Products",
+    orderWhatsApp: "Order via WhatsApp",
+    lowStock: "Only {count} left!",
+    customerReviews: "Customer Reviews",
+    writeReview: "Write a review",
+    yourName: "Your name",
+    yourReview: "Write your review...",
+    submitReview: "Submit Review",
+    reviewThanks: "Thanks! Your review will appear after approval.",
+    noReviews: "No reviews yet. Be the first!",
     recentlyViewed: "Recently Viewed",
     brand: "Brand",
     category: "Category",
@@ -230,6 +239,14 @@ const en = {
     freeShipTitle: "Free shipping:",
     freeShipBody: "Your order ships free for a limited time, on Crocodile Print Solutions.",
     placingOrder: "Placing Order...",
+    couponCode: "Coupon code",
+    applyCoupon: "Apply",
+    couponApplied: "Coupon applied",
+    couponInvalid: "Invalid or expired coupon code",
+    discount: "Discount",
+    instapay: "InstaPay Transfer",
+    instapayNote:
+      "Transfer the order total to InstaPay number 01130773629, then place your order and send the transfer receipt on WhatsApp to confirm it.",
     products: "Products",
     shippingNoteTitle: "Shipping note:",
     shippingNote:
@@ -259,6 +276,10 @@ const en = {
     title: "Order Placed Successfully! 🎉",
     thankYou: "Thank you for shopping with Crocodile Print Solutions.",
     received: "Your order has been received and is now being processed.",
+    instapayTitle: "Complete your payment via InstaPay",
+    instapayBody:
+      "Transfer {total} EGP to InstaPay number 01130773629, then send the transfer receipt on WhatsApp so we can start preparing your order.",
+    sendReceipt: "Send receipt on WhatsApp",
   },
 
   footer: {
