@@ -1,7 +1,84 @@
-.whatsapp-button {
+/* =========================
+   FLOATING CONTACT STACK
+   Instagram + Facebook above WhatsApp
+========================= */
+
+.floating-contact {
   position: fixed;
   right: 24px;
   bottom: 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  z-index: 9999;
+}
+
+.floating-contact-btn {
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+
+  border-radius: 50%;
+  text-decoration: none;
+
+  font-size: 24px;
+
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    filter .25s ease;
+}
+
+.floating-contact-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  filter: brightness(1.05);
+}
+
+.floating-contact-btn:active {
+  transform: scale(.94);
+}
+
+.floating-contact-btn:focus-visible {
+  outline: 3px solid rgba(0, 0, 0, .2);
+  outline-offset: 4px;
+}
+
+.floating-contact-btn svg {
+  pointer-events: none;
+}
+
+.floating-contact-btn.instagram {
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+}
+
+.floating-contact-btn.facebook {
+  background: #1877f2;
+}
+
+/* =========================
+   WHATSAPP
+========================= */
+
+.whatsapp-button {
+  position: relative;
 
   width: 60px;
   height: 60px;
@@ -19,8 +96,6 @@
   font-size: 32px;
 
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-
-  z-index: 9999;
 
   transition:
     transform .25s ease,
@@ -110,11 +185,21 @@
 
 @media (max-width:768px) {
 
+  .floating-contact {
+    right: 18px;
+    bottom: 18px;
+    gap: 10px;
+  }
+
+  .floating-contact-btn {
+    width: 46px;
+    height: 46px;
+    font-size: 22px;
+  }
+
   .whatsapp-button {
     width:56px;
     height:56px;
-    right:18px;
-    bottom:18px;
     font-size:30px;
   }
 
@@ -125,11 +210,21 @@
 
 @media (max-width:480px){
 
+  .floating-contact{
+    right:16px;
+    bottom:16px;
+    gap:9px;
+  }
+
+  .floating-contact-btn{
+    width:44px;
+    height:44px;
+    font-size:21px;
+  }
+
   .whatsapp-button{
     width:52px;
     height:52px;
-    right:16px;
-    bottom:16px;
     font-size:28px;
   }
 
