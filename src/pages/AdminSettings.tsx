@@ -1091,46 +1091,79 @@ function AdminSettings() {
             </option>
           </select>
 
-          <input
-            type="number"
-            min="1"
-            placeholder="Value"
-            value={couponForm.value}
-            onChange={(e) =>
-              setCouponForm({
-                ...couponForm,
-                value: e.target.value,
-              })
-            }
-          />
+          <label
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "2px",
+              fontSize: "12px",
+              color: "#555",
+            }}
+          >
+            <span>Discount value</span>
+            <input
+              type="number"
+              min="1"
+              placeholder="Value"
+              value={couponForm.value}
+              onChange={(e) =>
+                setCouponForm({
+                  ...couponForm,
+                  value: e.target.value,
+                })
+              }
+            />
+          </label>
 
-          <input
-            type="number"
-            min="1"
-            placeholder="Max uses"
-            title="Max uses (1 = once only)"
-            value={couponForm.maxUses}
-            onChange={(e) =>
-              setCouponForm({
-                ...couponForm,
-                maxUses: e.target.value,
-              })
-            }
-          />
+          <label
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "2px",
+              fontSize: "12px",
+              color: "#555",
+            }}
+          >
+            <span>Max uses (1 = once only)</span>
+            <input
+              type="number"
+              min="1"
+              placeholder="Max uses"
+              title="Max uses (1 = once only)"
+              value={couponForm.maxUses}
+              onChange={(e) =>
+                setCouponForm({
+                  ...couponForm,
+                  maxUses: e.target.value,
+                })
+              }
+            />
+          </label>
 
-          <input
-            type="number"
-            min="0"
-            placeholder="Min order EGP"
-            title="Minimum products total for this code (0 = no minimum)"
-            value={couponForm.minOrder}
-            onChange={(e) =>
-              setCouponForm({
-                ...couponForm,
-                minOrder: e.target.value,
-              })
-            }
-          />
+          <label
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "2px",
+              fontSize: "12px",
+              color: "#555",
+            }}
+          >
+            <span>Min order EGP (products total)</span>
+            <input
+              type="number"
+              min="0"
+              placeholder="Min order EGP"
+              title="Minimum products total for this code (0 = no minimum)"
+              value={couponForm.minOrder}
+              onChange={(e) =>
+                setCouponForm({
+                  ...couponForm,
+                  minOrder: e.target.value,
+                })
+              }
+            />
+          </label>
 
           <button
             onClick={addCoupon}
