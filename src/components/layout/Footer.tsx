@@ -2,7 +2,6 @@ import "../../styles/Footer.css";
 
 import {
   FaFacebookF,
-  FaInstagram,
   FaLinkedinIn,
   FaPhoneAlt,
   FaEnvelope,
@@ -66,17 +65,6 @@ function Footer() {
                 aria-label="Facebook"
               >
                 <FaFacebookF />
-              </a>
-            )}
-
-            {settings.instagram && (
-              <a
-                href={settings.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-              >
-                <FaInstagram />
               </a>
             )}
 
