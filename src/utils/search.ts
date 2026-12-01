@@ -304,6 +304,23 @@ function scoreProduct(
 
   let score = inName ? 60 : 30;
 
+  /*
+   * A model number written early in the name
+   * ("EPSON EcoTank L3210 ...") is a closer match
+   * than one buried at the end of a long cartridge
+   * title, so it ranks above it.
+   */
+  const positions = tokens
+    .map((token) => name.indexOf(token))
+    .filter((index) => index >= 0);
+
+  if (positions.length) {
+    score += Math.max(
+      0,
+      24 - Math.min(...positions)
+    );
+  }
+
   if (phrase && name.includes(phrase)) {
     score += 60;
   } else if (
@@ -378,7 +395,21 @@ export function searchProducts(
       ),
     }))
     .filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score);
+    .sort((a, b) => {
+      if (b.score !== a.score) {
+        return b.score - a.score;
+      }
+
+      /*
+       * Same score: the shorter name is the closer
+       * match to a model number, so it comes first
+       * (the printer before its long cartridge names).
+       */
+      return (
+        normalize(a.product.name || "").length -
+        normalize(b.product.name || "").length
+      );
+    });
 
   /*
    * Nothing matched every word: fall back to
