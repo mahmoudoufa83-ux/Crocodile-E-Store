@@ -7,7 +7,11 @@ import { useCart } from "../context/CartContext";
 import { useOrders } from "../context/OrderContext";
 import { useAuth } from "../context/AuthContext";
 
-import { doc, getDoc } from "firebase/firestore";
+import {
+  doc,
+  getDoc,
+  runTransaction,
+} from "firebase/firestore";
 import { db } from "../firebase";
 
 import { useStore } from "../context/StoreContext";
@@ -60,6 +64,15 @@ function Checkout() {
       discount: number;
     } | null>(null);
 
+  const [couponUsedUp, setCouponUsedUp] =
+    useState(false);
+
+  const [couponBelowMin, setCouponBelowMin] =
+    useState(false);
+
+  const [couponMinOrder, setCouponMinOrder] =
+    useState(0);
+
   const [couponError, setCouponError] =
     useState(false);
 
@@ -106,6 +119,8 @@ function Checkout() {
     try {
       setCheckingCoupon(true);
       setCouponError(false);
+      setCouponUsedUp(false);
+      setCouponBelowMin(false);
 
       const snap = await getDoc(
         doc(db, "coupons", code)
@@ -115,6 +130,27 @@ function Checkout() {
 
       if (!snap.exists() || !data?.active) {
         setAppliedCoupon(null);
+        setCouponError(true);
+        return;
+      }
+
+      const minOrder = Number(data.minOrder ?? 0);
+
+      if (minOrder > 0 && totalPrice < minOrder) {
+        setAppliedCoupon(null);
+        setCouponMinOrder(minOrder);
+        setCouponBelowMin(true);
+        setCouponError(true);
+        return;
+      }
+
+      const maxUses = Number(data.maxUses ?? 0);
+
+      const uses = Number(data.uses ?? 0);
+
+      if (maxUses > 0 && uses >= maxUses) {
+        setAppliedCoupon(null);
+        setCouponUsedUp(true);
         setCouponError(true);
         return;
       }
@@ -172,6 +208,63 @@ function Checkout() {
 
     try {
       setPlacingOrder(true);
+
+      /*
+       * كل كود خصم له حد أقصى للاستخدام،
+       * وبيتسجل مرة واحدة وقت تنفيذ الطلب.
+       */
+      if (appliedCoupon) {
+        await runTransaction(
+          db,
+          async (transaction) => {
+            const couponRef = doc(
+              db,
+              "coupons",
+              appliedCoupon.code
+            );
+
+            const snap =
+              await transaction.get(couponRef);
+
+            const data = snap.data();
+
+            const maxUses = Number(
+              data?.maxUses ?? 0
+            );
+
+            const uses = Number(
+              data?.uses ?? 0
+            );
+
+            const minOrder = Number(
+              data?.minOrder ?? 0
+            );
+
+            if (
+              !snap.exists() ||
+              !data?.active ||
+              (maxUses > 0 && uses >= maxUses)
+            ) {
+              throw new Error(
+                "coupon_unavailable"
+              );
+            }
+
+            if (
+              minOrder > 0 &&
+              totalPrice < minOrder
+            ) {
+              throw new Error(
+                "coupon_min_order"
+              );
+            }
+
+            transaction.update(couponRef, {
+              uses: uses + 1,
+            });
+          }
+        );
+      }
 
       await addOrder({
         customerName:
@@ -242,6 +335,30 @@ function Checkout() {
         "Failed to place order:",
         error
       );
+
+      const usedUp =
+        error instanceof Error &&
+        error.message === "coupon_unavailable";
+
+      const belowMin =
+        error instanceof Error &&
+        error.message === "coupon_min_order";
+
+      if (belowMin) {
+        setAppliedCoupon(null);
+        setCouponBelowMin(true);
+        setCouponError(true);
+        setPlacingOrder(false);
+        return;
+      }
+
+      if (usedUp) {
+        setAppliedCoupon(null);
+        setCouponUsedUp(true);
+        setCouponError(true);
+        setPlacingOrder(false);
+        return;
+      }
 
       alert(
         "Failed to place your order. Please try again."
@@ -549,7 +666,14 @@ function Checkout() {
 
           {couponError && (
             <p className="coupon-msg error">
-              {t.checkout.couponInvalid}
+              {couponBelowMin
+                ? t.checkout.couponMinOrder.replace(
+                    "{amount}",
+                    String(couponMinOrder)
+                  )
+                : couponUsedUp
+                ? t.checkout.couponUsed
+                : t.checkout.couponInvalid}
             </p>
           )}
 

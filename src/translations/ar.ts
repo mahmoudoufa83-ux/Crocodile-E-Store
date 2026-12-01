@@ -236,6 +236,8 @@ const ar = {
     applyCoupon: "تطبيق",
     couponApplied: "تم تطبيق الكوبون",
     couponInvalid: "كود الخصم غير صحيح أو منتهي",
+    couponUsed: "الكود ده وصل للحد الأقصى من الاستخدام",
+    couponMinOrder: "الكود ده للطلبات من {amount} جنيه وطالع",
     discount: "الخصم",
     instapay: "تحويل إنستا باي",
     instapayNote:

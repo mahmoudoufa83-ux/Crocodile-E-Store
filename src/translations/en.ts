@@ -243,6 +243,8 @@ const en = {
     applyCoupon: "Apply",
     couponApplied: "Coupon applied",
     couponInvalid: "Invalid or expired coupon code",
+    couponUsed: "This code has reached its usage limit",
+    couponMinOrder: "This code applies to orders from {amount} EGP and above",
     discount: "Discount",
     instapay: "InstaPay Transfer",
     instapayNote:

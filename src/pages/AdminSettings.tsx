@@ -44,6 +44,9 @@ function AdminSettings() {
     type: string;
     value: number;
     active: boolean;
+    maxUses?: number;
+    uses?: number;
+    minOrder?: number;
   };
 
   const [coupons, setCoupons] =
@@ -54,6 +57,8 @@ function AdminSettings() {
       code: "",
       type: "percent",
       value: "",
+      maxUses: "1",
+      minOrder: "1500",
     });
 
   const [couponSaving, setCouponSaving] =
@@ -73,6 +78,9 @@ function AdminSettings() {
               type: string;
               value: number;
               active: boolean;
+              maxUses?: number;
+              uses?: number;
+              minOrder?: number;
             }),
           }))
         );
@@ -101,6 +109,11 @@ function AdminSettings() {
         type: couponForm.type,
         value,
         active: true,
+        maxUses:
+          Number(couponForm.maxUses) || 1,
+        uses: 0,
+        minOrder:
+          Number(couponForm.minOrder) || 0,
       });
 
       setCoupons((prev) => [
@@ -110,6 +123,11 @@ function AdminSettings() {
           type: couponForm.type,
           value,
           active: true,
+          maxUses:
+            Number(couponForm.maxUses) || 1,
+          uses: 0,
+          minOrder:
+            Number(couponForm.minOrder) || 0,
         },
       ]);
 
@@ -117,6 +135,8 @@ function AdminSettings() {
         code: "",
         type: "percent",
         value: "",
+        maxUses: "1",
+        minOrder: "1500",
       });
     } catch (error) {
       console.error(
@@ -1084,6 +1104,34 @@ function AdminSettings() {
             }
           />
 
+          <input
+            type="number"
+            min="1"
+            placeholder="Max uses"
+            title="Max uses (1 = once only)"
+            value={couponForm.maxUses}
+            onChange={(e) =>
+              setCouponForm({
+                ...couponForm,
+                maxUses: e.target.value,
+              })
+            }
+          />
+
+          <input
+            type="number"
+            min="0"
+            placeholder="Min order EGP"
+            title="Minimum products total for this code (0 = no minimum)"
+            value={couponForm.minOrder}
+            onChange={(e) =>
+              setCouponForm({
+                ...couponForm,
+                minOrder: e.target.value,
+              })
+            }
+          />
+
           <button
             onClick={addCoupon}
             disabled={couponSaving}
@@ -1110,6 +1158,8 @@ function AdminSettings() {
                 <th align="left">Code</th>
                 <th align="left">Type</th>
                 <th align="left">Value</th>
+                <th align="left">Used / Max</th>
+                <th align="left">Min order</th>
                 <th align="left">Active</th>
                 <th></th>
               </tr>
@@ -1122,6 +1172,17 @@ function AdminSettings() {
                   </td>
                   <td>{c.type}</td>
                   <td>{c.value}</td>
+                  <td>
+                    {c.uses ?? 0} /{" "}
+                    {(c.maxUses ?? 0) > 0
+                      ? c.maxUses
+                      : "∞"}
+                  </td>
+                  <td>
+                    {(c.minOrder ?? 0) > 0
+                      ? c.minOrder
+                      : "-"}
+                  </td>
                   <td>
                     <input
                       type="checkbox"
