@@ -283,7 +283,7 @@ const en = {
   },
 
   footer: {
-    tagline: "Original printers, cartridges, toners and office supplies.",
+    tagline: "Printers, cartridges, toners and office supplies, original and compatible.",
     quickLinks: "Quick Links",
     customerService: "Customer Service",
     contactTitle: "Contact",
