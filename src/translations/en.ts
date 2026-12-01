@@ -160,7 +160,7 @@ const en = {
     rating: "Rating",
     availability: "Availability",
     defaultDescription:
-      "High quality original product from {brand}. Perfect for offices and home use.",
+      "Product from {brand} - check the specs and compatibility listed on this page. Suitable for offices and home use.",
     recommendedForYou: "RECOMMENDED FOR YOU",
     youMayAlsoLike: "You May Also Like",
     recentlyViewedSpan: "RECENTLY VIEWED",

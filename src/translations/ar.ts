@@ -153,7 +153,7 @@ const ar = {
     rating: "التقييم",
     availability: "التوفر",
     defaultDescription:
-      "منتج أصلي عالي الجودة من {brand}. مناسب للمكاتب والاستخدام المنزلي.",
+      "منتج من {brand} - راجع المواصفات والتوافق المكتوبين في صفحة المنتج. مناسب للمكاتب والاستخدام المنزلي.",
     recommendedForYou: "مقترح لك",
     youMayAlsoLike: "قد يعجبك أيضاً",
     recentlyViewedSpan: "شوهد مؤخراً",

@@ -143,7 +143,7 @@ function Footer() {
             </li>
 
             <li>
-              <a href="#">{t.footer.privacyPolicy}</a>
+              <a href="/privacy">{t.footer.privacyPolicy}</a>
             </li>
 
             <li>

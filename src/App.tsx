@@ -32,6 +32,7 @@ const MyOrders = lazy(() => import("./pages/MyOrders"));
 
 const Returns = lazy(() => import("./pages/Returns"));
 const Terms = lazy(() => import("./pages/Terms"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 const AdminProducts = lazy(() => import("./pages/AdminProducts"));
@@ -163,6 +164,15 @@ function App() {
         <Route
           path="/terms"
           element={<Terms />}
+        />
+
+        {/* =========================
+            PRIVACY
+        ========================== */}
+
+        <Route
+          path="/privacy"
+          element={<Privacy />}
         />
 
         {/* =========================
