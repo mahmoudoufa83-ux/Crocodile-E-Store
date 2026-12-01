@@ -1,4 +1,4 @@
-import { FaWhatsapp, FaInstagram, FaFacebookF } from "react-icons/fa";
+import { FaWhatsapp, FaFacebookF } from "react-icons/fa";
 import { useStore } from "../../context/StoreContext";
 import "../../styles/WhatsAppButton.css";
 
@@ -17,26 +17,12 @@ function WhatsAppButton() {
     ? `https://wa.me/${phone}?text=${message}`
     : "";
 
-  const instagram = (settings.instagram || "").trim();
   const facebook = (settings.facebook || "").trim();
 
-  if (!whatsappUrl && !instagram && !facebook) return null;
+  if (!whatsappUrl && !facebook) return null;
 
   return (
     <div className="floating-contact">
-      {instagram && (
-        <a
-          href={instagram}
-          className="floating-contact-btn instagram"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-          title="Instagram"
-        >
-          <FaInstagram />
-        </a>
-      )}
-
       {facebook && (
         <a
           href={facebook}
