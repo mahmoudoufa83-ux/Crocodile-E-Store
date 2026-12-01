@@ -239,17 +239,39 @@ function productHaystack(
 export function modelCodes(
   name: string
 ): string[] {
-  return normalize(name)
-    .split(" ")
-    .filter(
-      (word) =>
-        word.length >= 2 &&
-        word.length <= 12 &&
-        /[a-z]/.test(word) &&
-        /\d/.test(word) &&
-        !NOISE_CODES.has(word) &&
-        !/^\d+x\d+$/.test(word)
-    );
+  const words = normalize(name).split(" ");
+
+  const codes = words.filter(
+    (word) =>
+      word.length >= 2 &&
+      word.length <= 12 &&
+      /[a-z]/.test(word) &&
+      /\d/.test(word) &&
+      !NOISE_CODES.has(word) &&
+      !/^\d+x\d+$/.test(word)
+  );
+
+  /*
+   * Some names split the model into two words
+   * ("LQ 350", "MFP 4103 dw"). Join them so they
+   * match the written form ("lq350").
+   */
+  for (let i = 0; i + 1 < words.length; i++) {
+    const first = words[i];
+    const second = words[i + 1];
+
+    const firstIsPrefix =
+      /^[a-z]{1,4}$/.test(first);
+
+    const secondIsNumber =
+      /^\d{1,4}$/.test(second);
+
+    if (firstIsPrefix && secondIsNumber) {
+      codes.push(first + second);
+    }
+  }
+
+  return Array.from(new Set(codes));
 }
 
 function scoreProduct(
