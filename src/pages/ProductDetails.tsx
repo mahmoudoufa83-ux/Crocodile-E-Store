@@ -490,11 +490,68 @@ function ProductDetails() {
   }
 
   /*
+   * متوسط التقييم من التقييمات المعتمدة فقط
+   */
+  const reviewsAverage = reviews.length
+    ? reviews.reduce(
+        (sum, r) => sum + Number(r.rating || 0),
+        0
+      ) / reviews.length
+    : 0;
+
+  /*
+   * بيانات المنتج المنظمة لمحركات البحث
+   */
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    image: product.image
+      ? [product.image]
+      : ["https://crocodilehp.com/logo.png"],
+    description:
+      product.description ||
+      product.name +
+        " - " +
+        (product.brand || "") +
+        " " +
+        (product.category || ""),
+    sku: String(product.id),
+    brand: {
+      "@type": "Brand",
+      name: product.brand || "Crocodile",
+    },
+    offers: {
+      "@type": "Offer",
+      url:
+        "https://crocodilehp.com/product/" +
+        String(product.id),
+      price: Number(product.price ?? 0),
+      priceCurrency: "EGP",
+      itemCondition: "https://schema.org/NewCondition",
+      availability:
+        Number(product.stock ?? 0) > 0
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+      seller: {
+        "@type": "Organization",
+        name: "كروكودايل للأحبار",
+      },
+    },
+  };
+
+  /*
    * لو المنتج موجود
    */
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productJsonLd),
+        }}
+      />
       <section className="product-details">
         <div className="product-details-container">
 
@@ -541,15 +598,17 @@ function ProductDetails() {
                 "Unnamed Product"}
             </h1>
 
-            <div className="rating">
+            {reviews.length > 0 && (
+              <div className="rating">
 
-              <FaStar />
+                <FaStar />
 
-              <span>
-                {product.rating ?? 0}
-              </span>
+                <span>
+                  {reviewsAverage.toFixed(1)}
+                </span>
 
-            </div>
+              </div>
+            )}
 
             <div className="price">
 
@@ -557,7 +616,8 @@ function ProductDetails() {
                 {product.price ?? 0} {t.products.egp}
               </h2>
 
-              {product.oldPrice && (
+              {Number(product.oldPrice ?? 0) >
+                Number(product.price ?? 0) && (
                 <span>
                   {product.oldPrice} {t.products.egp}
                 </span>
@@ -730,10 +790,12 @@ t.product.defaultDescription.replace("{brand}", product.brand || t.products.unkn
                   {product.category || t.products.unknownBrand}
                 </li>
 
-                <li>
-                  {t.product.rating} :{" "}
-                  {product.rating ?? 0}
-                </li>
+                {reviews.length > 0 && (
+                  <li>
+                    {t.product.rating} :{" "}
+                    {reviewsAverage.toFixed(1)}
+                  </li>
+                )}
 
                 <li>
                   {t.product.availability} :{" "}

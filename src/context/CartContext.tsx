@@ -1,3 +1,5 @@
+import { useProducts } from "./ProductContext";
+
 import {
   createContext,
   useContext,
@@ -47,6 +49,37 @@ export function CartProvider({
 
     return savedCart ? JSON.parse(savedCart) : [];
   });
+
+  const { products } = useProducts();
+
+  /*
+   * مزامنة أسعار السلة مع الأسعار الحالية من قاعدة البيانات
+   */
+  useEffect(() => {
+    if (!products.length) return;
+
+    setCart((prev) => {
+      let changed = false;
+
+      const next = prev.map((item) => {
+        const live = products.find(
+          (p) => String(p.id) === String(item.id)
+        );
+
+        const livePrice = Number(live?.price);
+
+        if (live && livePrice > 0 && livePrice !== item.price) {
+          changed = true;
+
+          return { ...item, price: livePrice };
+        }
+
+        return item;
+      });
+
+      return changed ? next : prev;
+    });
+  }, [products]);
 
   useEffect(() => {
     localStorage.setItem(
