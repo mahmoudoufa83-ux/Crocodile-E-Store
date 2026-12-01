@@ -4,6 +4,7 @@ import { useProducts } from "../../context/ProductContext";
 import { useSearch } from "../../context/SearchContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../translations";
+import { searchProducts } from "../../utils/search";
 
 function FeaturedProducts() {
   const { products } = useProducts();
@@ -11,21 +12,11 @@ function FeaturedProducts() {
   const { language } = useLanguage();
   const t = translations[language];
 
-  const keyword = (search ?? "").toLowerCase();
+  const keyword = (search ?? "").trim();
 
-  const featuredProducts = products
-    .filter((product) => {
-      const name = (product.name ?? "").toLowerCase();
-      const brand = (product.brand ?? "").toLowerCase();
-      const category = (product.category ?? "").toLowerCase();
-
-      return (
-        name.includes(keyword) ||
-        brand.includes(keyword) ||
-        category.includes(keyword)
-      );
-    })
-    .slice(0, 4);
+  const featuredProducts = keyword
+    ? searchProducts(products, keyword).slice(0, 4)
+    : products.slice(0, 4);
 
   return (
     <section className="featured">

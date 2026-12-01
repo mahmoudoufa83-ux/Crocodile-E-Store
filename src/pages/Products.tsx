@@ -1,6 +1,6 @@
 import "../styles/ProductPage.css";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import ProductCard from "../components/common/ProductCard";
 import FilterSidebar from "../components/products/FilterSidebar";
@@ -12,6 +12,7 @@ import { useProducts } from "../context/ProductContext";
 
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../translations";
+import { searchProducts } from "../utils/search";
 
 function Products() {
   const { language } = useLanguage();
@@ -29,6 +30,37 @@ function Products() {
   } = useFilter();
 
   const keyword = (search || "").trim().toLowerCase();
+
+  /*
+   * =========================
+   * SEARCH
+   * =========================
+   *
+   * بيشتغل بالعربي والانجليزي، وبيجيب
+   * كمان المنتجات اللي بتشتغل مع بعض
+   * (الطابعة وأحبارها وتونرها) عن طريق
+   * أرقام الموديلات.
+   */
+
+  const searchResults = useMemo(
+    () =>
+      keyword
+        ? searchProducts(products, search)
+        : [],
+    [products, search, keyword]
+  );
+
+  const searchRank = useMemo(() => {
+    const ranks = new Map<string, number>();
+
+    searchResults.forEach(
+      (product, index) => {
+        ranks.set(String(product.id), index);
+      }
+    );
+
+    return ranks;
+  }, [searchResults]);
 
   /*
    * =========================
@@ -222,10 +254,6 @@ function Products() {
 
   let filteredProducts = products.filter(
     (product) => {
-      const name = (
-        product.name || ""
-      ).toLowerCase();
-
       const productBrand = (
         product.brand || ""
       ).toLowerCase();
@@ -239,9 +267,7 @@ function Products() {
        */
       const matchSearch =
         keyword === "" ||
-        name.includes(keyword) ||
-        productBrand.includes(keyword) ||
-        productCategory.includes(keyword);
+        searchRank.has(String(product.id));
 
       /*
        * CATEGORY
@@ -315,6 +341,18 @@ function Products() {
 
     default:
       break;
+  }
+
+  /*
+   * ترتيب نتائج البحث: الأقرب للكلمة الأول،
+   * وبعده المنتجات المرتبطة بيها.
+   */
+  if (keyword && sort === "Newest") {
+    filteredProducts.sort(
+      (a, b) =>
+        (searchRank.get(String(a.id)) ?? 1e9) -
+        (searchRank.get(String(b.id)) ?? 1e9)
+    );
   }
 
   return (

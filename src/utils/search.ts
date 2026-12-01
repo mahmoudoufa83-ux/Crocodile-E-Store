@@ -1,0 +1,449 @@
+import type { Product } from "../types/Product";
+
+/*
+ * =========================
+ * SEARCH HELPERS
+ * =========================
+ *
+ * - Arabic queries find English product names
+ *   (برنتر -> printer, حبر -> ink, تونر -> toner ...)
+ * - Arabic-Indic digits (٠١٢٣) are treated as 0-9
+ * - Products that fit each other are linked by
+ *   their model codes (89A, W1510A, L8050 ...):
+ *   a printer search also surfaces its inks/toners,
+ *   and an ink/toner search surfaces its printer.
+ */
+
+const ARABIC_DIACRITICS =
+  /[\u064B-\u0652\u0670\u0640]/g;
+
+const ARABIC_DIGITS =
+  "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹";
+
+/**
+ * Normalize text for searching:
+ * lowercase, drop diacritics, unify Arabic letters,
+ * convert Arabic digits, strip punctuation.
+ */
+export function normalize(
+  value: string
+): string {
+  if (!value) return "";
+
+  let text = value.toLowerCase();
+
+  text = text.replace(ARABIC_DIACRITICS, "");
+
+  text = text
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي");
+
+  text = text.replace(
+    /[٠-٩۰-۹]/g,
+    (digit) =>
+      String(ARABIC_DIGITS.indexOf(digit) % 10)
+  );
+
+  text = text.replace(
+    /[^a-z0-9\u0600-\u06FF]+/g,
+    " "
+  );
+
+  return text.trim();
+}
+
+/*
+ * Arabic (and a few English) words mapped to the
+ * words actually written in the product names.
+ */
+const RAW_TERMS: [string, string[]][] = [
+  ["برنتر", ["printer"]],
+  ["برنترز", ["printer"]],
+  ["برنترات", ["printer"]],
+  ["طابعه", ["printer"]],
+  ["طابعات", ["printer"]],
+  ["ماكينه", ["printer"]],
+  ["ماكينات", ["printer"]],
+  ["مكنه", ["printer"]],
+  ["مكن", ["printer"]],
+  ["حبر", ["ink"]],
+  ["احبار", ["ink"]],
+  ["حبره", ["ink"]],
+  ["انك", ["ink"]],
+  ["تونر", ["toner"]],
+  ["تونرات", ["toner"]],
+  ["تونرز", ["toner"]],
+  ["توتر", ["toner"]],
+  ["حبر جاف", ["toner"]],
+  ["بودره", ["toner"]],
+  ["ريبون", ["ribbon"]],
+  ["شريط", ["ribbon"]],
+  ["اشرطه", ["ribbon"]],
+  ["خرطوشه", ["cartridge", "toner"]],
+  ["خراطيش", ["cartridge"]],
+  ["كارتريدج", ["cartridge"]],
+  ["كاتريدج", ["cartridge"]],
+  ["ورق", ["paper"]],
+  ["اوراق", ["paper"]],
+  ["اصلي", ["original"]],
+  ["اوريجنال", ["original"]],
+  ["متوافق", ["compatible"]],
+  ["كومباتيبل", ["compatible"]],
+  ["ملون", ["color", "colour"]],
+  ["الوان", ["color", "colour"]],
+  ["اسود", ["black"]],
+  ["اتش بي", ["hp"]],
+  ["اتشبي", ["hp"]],
+  ["كانون", ["canon"]],
+  ["برذر", ["brother"]],
+  ["برازر", ["brother"]],
+  ["ابسون", ["epson"]],
+  ["ايبسون", ["epson"]],
+  ["ليزر", ["laser"]],
+  ["سامسونج", ["samsung"]],
+  ["سامسونغ", ["samsung"]],
+  ["توشيبا", ["toshiba"]],
+  ["طبع", ["print"]],
+  ["طباعه", ["print"]],
+];
+
+const TERMS: Record<string, string[]> = {};
+
+RAW_TERMS.forEach(([word, mapped]) => {
+  TERMS[normalize(word)] = mapped;
+});
+
+const CATEGORY_WORDS = new Set([
+  "printer",
+  "ink",
+  "toner",
+  "ribbon",
+  "paper",
+  "cartridge",
+]);
+
+/* Codes that look like a model but are not one. */
+const NOISE_CODES = new Set([
+  "a3",
+  "a4",
+  "a5",
+  "b5",
+  "2in1",
+  "3in1",
+  "4in1",
+  "1in1",
+]);
+
+function stripArabicArticle(
+  word: string
+): string {
+  if (word.length > 3 && word.startsWith("ال")) {
+    return word.slice(2);
+  }
+
+  return word;
+}
+
+/**
+ * Turn a query into the words used by product names.
+ * "برنتر اتش بي" -> ["printer", "hp"]
+ */
+export function queryTokens(
+  query: string
+): string[] {
+  const normalized = normalize(query);
+
+  if (!normalized) return [];
+
+  const parts = normalized.split(" ");
+
+  const tokens: string[] = [];
+
+  for (
+    let i = 0;
+    i < parts.length;
+    i++
+  ) {
+    const part = parts[i];
+
+    const pair =
+      i + 1 < parts.length
+        ? `${part} ${parts[i + 1]}`
+        : "";
+
+    if (pair && TERMS[pair]) {
+      tokens.push(...TERMS[pair]);
+      i++;
+      continue;
+    }
+
+    const withoutArticle =
+      stripArabicArticle(part);
+
+    const mapped =
+      TERMS[part] ||
+      TERMS[withoutArticle];
+
+    if (mapped) {
+      tokens.push(...mapped);
+    } else {
+      tokens.push(part);
+
+      if (withoutArticle !== part) {
+        tokens.push(withoutArticle);
+      }
+    }
+  }
+
+  return Array.from(
+    new Set(tokens.filter(Boolean))
+  );
+}
+
+const haystackCache = new WeakMap<
+  Product,
+  string
+>();
+
+function productHaystack(
+  product: Product
+): string {
+  const cached = haystackCache.get(product);
+
+  if (cached !== undefined) return cached;
+
+  const text = normalize(
+    [
+      product.name,
+      product.brand,
+      product.category,
+      product.description,
+    ]
+      .filter(Boolean)
+      .join(" ")
+  );
+
+  haystackCache.set(product, text);
+
+  return text;
+}
+
+/**
+ * Model codes inside a product name:
+ * 89A, CF289A, W1510A, L8050, 203S ...
+ * (a letter and a digit together, not A4 / 3in1).
+ */
+export function modelCodes(
+  name: string
+): string[] {
+  return normalize(name)
+    .split(" ")
+    .filter(
+      (word) =>
+        word.length >= 2 &&
+        word.length <= 12 &&
+        /[a-z]/.test(word) &&
+        /\d/.test(word) &&
+        !NOISE_CODES.has(word) &&
+        !/^\d+x\d+$/.test(word)
+    );
+}
+
+function scoreProduct(
+  product: Product,
+  tokens: string[],
+  phrase: string
+): number {
+  if (!tokens.length) return 0;
+
+  const haystack =
+    productHaystack(product);
+
+  const name = normalize(
+    product.name || ""
+  );
+
+  const category = normalize(
+    product.category || ""
+  );
+
+  const inHaystack = tokens.every(
+    (token) => haystack.includes(token)
+  );
+
+  if (!inHaystack) return 0;
+
+  const inName = tokens.every((token) =>
+    name.includes(token)
+  );
+
+  let score = inName ? 60 : 30;
+
+  if (phrase && name.includes(phrase)) {
+    score += 60;
+  } else if (
+    phrase &&
+    haystack.includes(phrase)
+  ) {
+    score += 25;
+  }
+
+  const categoryTokens = tokens.filter(
+    (token) => CATEGORY_WORDS.has(token)
+  );
+
+  if (
+    categoryTokens.length &&
+    categoryTokens.some(
+      (token) =>
+        category === token ||
+        category === `${token}s`
+    )
+  ) {
+    score += 40;
+  }
+
+  return score;
+}
+
+/**
+ * Does this product match the query?
+ * Used by the home page product strip.
+ */
+export function matchesQuery(
+  product: Product,
+  query: string
+): boolean {
+  const tokens = queryTokens(query);
+
+  if (!tokens.length) return true;
+
+  return (
+    scoreProduct(
+      product,
+      tokens,
+      tokens.join(" ")
+    ) > 0
+  );
+}
+
+/**
+ * Full search: direct matches first, then the
+ * products that go with them (a printer's inks and
+ * toners, or an ink's printer) matched by model code.
+ */
+export function searchProducts(
+  products: Product[],
+  query: string,
+  relatedLimit = 24
+): Product[] {
+  const tokens = queryTokens(query);
+
+  if (!tokens.length) return [];
+
+  const phrase = tokens.join(" ");
+
+  const scored = products
+    .map((product) => ({
+      product,
+      score: scoreProduct(
+        product,
+        tokens,
+        phrase
+      ),
+    }))
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  /*
+   * Nothing matched every word: fall back to
+   * products that match any of them.
+   */
+  if (!scored.length) {
+    return products
+      .map((product) => {
+        const haystack =
+          productHaystack(product);
+
+        const hits = tokens.reduce(
+          (total, token) =>
+            haystack.includes(token)
+              ? total +
+                (CATEGORY_WORDS.has(token)
+                  ? 3
+                  : 1)
+              : total,
+          0
+        );
+
+        return { product, hits };
+      })
+      .filter((item) => item.hits > 0)
+      .sort((a, b) => b.hits - a.hits)
+      .map((item) => item.product);
+  }
+
+  const matched = scored.map(
+    (item) => item.product
+  );
+
+  /*
+   * A specific search (it has a model code, or it
+   * only found a few things) also shows the
+   * products that fit what was found. A broad word
+   * like "printer" stays as it is.
+   */
+  const hasModelCode = tokens.some(
+    (token) => /\d/.test(token)
+  );
+
+  if (
+    !hasModelCode &&
+    matched.length > 25
+  ) {
+    return matched;
+  }
+
+  const codes = new Set<string>();
+
+  matched.forEach((product) => {
+    modelCodes(product.name || "").forEach(
+      (code) => codes.add(code)
+    );
+  });
+
+  if (!codes.size) return matched;
+
+  const matchedIds = new Set(
+    matched.map((product) => String(product.id))
+  );
+
+  const related: Product[] = [];
+
+  for (const product of products) {
+    if (related.length >= relatedLimit) {
+      break;
+    }
+
+    if (matchedIds.has(String(product.id))) {
+      continue;
+    }
+
+    const productCodes = modelCodes(
+      product.name || ""
+    );
+
+    if (
+      productCodes.some((code) =>
+        codes.has(code)
+      )
+    ) {
+      related.push(product);
+    }
+  }
+
+  return [...matched, ...related];
+}

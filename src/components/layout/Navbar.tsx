@@ -30,6 +30,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useStore } from "../../context/StoreContext";
 import { useProducts } from "../../context/ProductContext";
 import { useLanguage } from "../../context/LanguageContext";
+import { searchProducts } from "../../utils/search";
 
 function Navbar() {
   const navigate = useNavigate();
@@ -171,38 +172,10 @@ function Navbar() {
   const searchResults =
     search.trim() === ""
       ? []
-      : products
-          .filter((product) => {
-            const keyword =
-              search
-                .trim()
-                .toLowerCase();
-
-            const name =
-              (
-                product.name ||
-                ""
-              ).toLowerCase();
-
-            const brand =
-              (
-                product.brand ||
-                ""
-              ).toLowerCase();
-
-            const category =
-              (
-                product.category ||
-                ""
-              ).toLowerCase();
-
-            return (
-              name.includes(keyword) ||
-              brand.includes(keyword) ||
-              category.includes(keyword)
-            );
-          })
-          .slice(0, 6);
+      : searchProducts(
+          products,
+          search
+        ).slice(0, 6);
 
   /*
    * =========================
