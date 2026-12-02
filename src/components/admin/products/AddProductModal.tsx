@@ -28,10 +28,14 @@ function AddProductModal({ onClose }: Props) {
     price: "",
     oldPrice: "",
     stock: "",
+    description: "",
+    specs: "",
   });
 
   function handleChange(
-    e: React.ChangeEvent<HTMLInputElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement
+    >
   ) {
     setForm((prev) => ({
       ...prev,
@@ -102,6 +106,18 @@ function AddProductModal({ onClose }: Props) {
             : Number(form.stock),
 
         rating: 5,
+
+        /*
+         * الوصف والمواصفات اختياريين:
+         * لو فاضيين مش بنحفظهم خالص.
+         */
+        description:
+          form.description.trim() || undefined,
+
+        specs: form.specs
+          .split("\n")
+          .map((line) => line.trim())
+          .filter((line) => line.length > 0),
       };
 
       await addProduct(newProduct);
@@ -114,6 +130,8 @@ function AddProductModal({ onClose }: Props) {
         price: "",
         oldPrice: "",
         stock: "",
+        description: "",
+        specs: "",
       });
 
       onClose();
@@ -266,6 +284,41 @@ function AddProductModal({ onClose }: Props) {
               placeholder="Stock Quantity"
               onChange={handleChange}
             />
+          </div>
+
+          {/* الوصف */}
+          <div className="form-group">
+            <label>
+              Description
+            </label>
+
+            <textarea
+              name="description"
+              rows={4}
+              value={form.description}
+              placeholder="وصف قصير للمنتج (اختياري)"
+              onChange={handleChange}
+            />
+          </div>
+
+          {/* المواصفات */}
+          <div className="form-group">
+            <label>
+              Specifications
+            </label>
+
+            <textarea
+              name="specs"
+              rows={6}
+              value={form.specs}
+              placeholder={"كل مواصفة في سطر لوحدها\nمثال: سرعة الطباعة: 25 ثانية لورقة A1"}
+              onChange={handleChange}
+            />
+
+            <small className="specs-hint">
+              كل مواصفة في سطر لوحدها. أول 3 سطور بتظهر
+              على طول والباقي تحت زرار "المزيد من المواصفات".
+            </small>
           </div>
 
         </div>

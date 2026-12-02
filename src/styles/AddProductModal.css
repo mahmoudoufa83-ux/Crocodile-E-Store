@@ -391,3 +391,23 @@ input[type="file"] {
     padding: 10px 15px;
   }
 }
+
+/* الوصف والمواصفات */
+.add-product-modal .form-group textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.specs-hint {
+  display: block;
+  margin-top: 6px;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.5;
+}

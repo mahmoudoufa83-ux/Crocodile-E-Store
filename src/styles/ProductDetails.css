@@ -355,6 +355,52 @@
 
 
 /* =========================
+   المواصفات التفصيلية
+========================= */
+
+.specs-extra {
+  margin-top: 6px;
+}
+
+
+.specs-extra li {
+  line-height: 1.7;
+}
+
+
+.specs-more-btn {
+  margin-top: 6px;
+
+  padding: 10px 20px;
+
+  border: 1px solid #cfe6d9;
+
+  border-radius: 10px;
+
+  background: #eef9f1;
+
+  color: #14532d;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.25s;
+}
+
+
+.specs-more-btn:hover {
+  background: #15803d;
+
+  border-color: #15803d;
+
+  color: #ffffff;
+}
+
+
+/* =========================
    TABLET
 ========================= */
 

@@ -34,10 +34,14 @@ function EditProductModal({
     price: product.price.toString(),
     oldPrice: product.oldPrice.toString(),
     stock: product.stock.toString(),
+    description: product.description || "",
+    specs: (product.specs || []).join("\n"),
   });
 
   function handleChange(
-    e: React.ChangeEvent<HTMLInputElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement
+    >
   ) {
     setForm((prev) => ({
       ...prev,
@@ -141,6 +145,18 @@ function EditProductModal({
         stock,
 
         rating: product.rating,
+
+        /*
+         * الوصف والمواصفات اختياريين:
+         * لو فاضيين بنحفظ undefined بدل سترينج فاضي.
+         */
+        description:
+          form.description.trim() || undefined,
+
+        specs: form.specs
+          .split("\n")
+          .map((line) => line.trim())
+          .filter((line) => line.length > 0),
       });
 
       onClose();
@@ -331,6 +347,43 @@ function EditProductModal({
               onChange={handleChange}
               disabled={saving}
             />
+          </div>
+
+          {/* الوصف */}
+          <div className="edit-form-group">
+            <label>
+              Description
+            </label>
+
+            <textarea
+              name="description"
+              rows={4}
+              value={form.description}
+              placeholder="وصف قصير للمنتج (اختياري)"
+              onChange={handleChange}
+              disabled={saving}
+            />
+          </div>
+
+          {/* المواصفات */}
+          <div className="edit-form-group">
+            <label>
+              Specifications
+            </label>
+
+            <textarea
+              name="specs"
+              rows={8}
+              value={form.specs}
+              placeholder={"كل مواصفة في سطر لوحدها\nمثال: عدد الصفحات: 1,500 ورقة"}
+              onChange={handleChange}
+              disabled={saving}
+            />
+
+            <small className="specs-hint">
+              كل مواصفة في سطر لوحدها. أول 3 سطور بتظهر
+              على طول والباقي تحت زرار "المزيد من المواصفات".
+            </small>
           </div>
 
         </div>

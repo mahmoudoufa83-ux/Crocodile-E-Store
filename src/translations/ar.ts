@@ -132,6 +132,8 @@ const ar = {
   product: {
     description: "الوصف",
     specifications: "المواصفات",
+    moreSpecs: "المزيد من المواصفات",
+    lessSpecs: "إخفاء المواصفات الإضافية",
     available: "متوفر بالمخزون",
     unavailable: "غير متوفر",
     quantity: "الكمية",

@@ -19,6 +19,12 @@ export type Product = {
 
   description?: string;
 
+  /*
+   * سطور المواصفات التفصيلية، كل سطر جملة
+   * كاملة زي "سرعة الطباعة: 25 ثانية لورقة A1".
+   */
+  specs?: string[];
+
   featured?: boolean;
 
   createdAt?: string;

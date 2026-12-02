@@ -139,6 +139,8 @@ const en = {
   product: {
     description: "Description",
     specifications: "Specifications",
+    moreSpecs: "More specifications",
+    lessSpecs: "Hide extra specifications",
     available: "In Stock",
     unavailable: "Out Of Stock",
     quantity: "Quantity",

@@ -81,6 +81,13 @@ function ProductDetails() {
   const [reviewSent, setReviewSent] =
     useState(false);
 
+  /*
+   * المواصفات التفصيلية: بنعرض أول 3 سطور
+   * وباقي السطور ورا زرار "المزيد من المواصفات".
+   */
+  const [showAllSpecs, setShowAllSpecs] =
+    useState(false);
+
   const [sendingReview, setSendingReview] =
     useState(false);
 
@@ -95,6 +102,14 @@ function ProductDetails() {
     (item) =>
       String(item.id) === String(id)
   );
+
+  /*
+   * سطور المواصفات التفصيلية للمنتج،
+   * من غير سطور فاضية.
+   */
+  const detailedSpecs = (product?.specs ?? [])
+    .map((line) => String(line).trim())
+    .filter((line) => line.length > 0);
 
   /*
    * =========================
@@ -647,10 +662,11 @@ function ProductDetails() {
                 </div>
               )}
 
-            <p className="description">
-              {product.description?.trim() ||
-t.product.defaultDescription.replace("{brand}", product.brand || t.products.unknownBrand)}
-            </p>
+            {product.description?.trim() && (
+              <p className="description">
+                {product.description.trim()}
+              </p>
+            )}
 
             {/* =========================
                 QUANTITY
@@ -803,6 +819,34 @@ t.product.defaultDescription.replace("{brand}", product.brand || t.products.unkn
                 </li>
 
               </ul>
+
+              {detailedSpecs.length > 0 && (
+                <>
+                  <ul className="specs-extra">
+                    {(showAllSpecs
+                      ? detailedSpecs
+                      : detailedSpecs.slice(0, 3)
+                    ).map((line, index) => (
+                      <li key={index}>{line}</li>
+                    ))}
+                  </ul>
+
+                  {detailedSpecs.length > 3 && (
+                    <button
+                      type="button"
+                      className="specs-more-btn"
+                      onClick={() =>
+                        setShowAllSpecs(!showAllSpecs)
+                      }
+                      aria-expanded={showAllSpecs}
+                    >
+                      {showAllSpecs
+                        ? t.product.lessSpecs
+                        : t.product.moreSpecs}
+                    </button>
+                  )}
+                </>
+              )}
 
             </div>
 
