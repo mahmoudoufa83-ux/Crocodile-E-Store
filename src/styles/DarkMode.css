@@ -1,0 +1,302 @@
+/* =========================================================
+   CROCODILE E-STORE
+   VISITOR DARK MODE
+   Activated by the moon button in the navbar.
+   Scoped to public pages: admin routes keep their own look
+   because <html> gets the "admin-route" class there.
+   ========================================================= */
+
+html.dark:not(.admin-route) body {
+  background: #0f1216;
+  color: #e8ecef;
+}
+
+/* =========================
+   PAGE BACKGROUNDS
+   ========================= */
+
+html.dark:not(.admin-route) .hero {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 14, 18, 0.97) 0%,
+      rgba(10, 14, 18, 0.92) 45%,
+      rgba(10, 14, 18, 0.72) 100%
+    ),
+    url("/images/hero.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+html.dark:not(.admin-route) :is(
+  .categories,
+  .testimonials,
+  .featured,
+  .products-page,
+  .cart-page,
+  .checkout-page,
+  .orders-page,
+  .policy-page,
+  .success-page,
+  .login-page,
+  .details-page,
+  .recently-viewed,
+  .offers
+) {
+  background: #0f1216;
+  color: #e8ecef;
+}
+
+html.dark:not(.admin-route) :is(.why, .brands, .related-products) {
+  background: linear-gradient(to bottom, #0f1216, #131a21);
+  color: #e8ecef;
+}
+
+/* =========================
+   CARDS AND PANELS
+   ========================= */
+
+html.dark:not(.admin-route) :is(
+  .product-card,
+  .category-card,
+  .why-card,
+  .brand-card,
+  .testimonial-card,
+  .cart-item,
+  .cart-summary,
+  .checkout-form,
+  .checkout-summary,
+  .order-card,
+  .policy-content,
+  .filter-sidebar,
+  .product-reviews,
+  .review-card,
+  .review-form-box,
+  .login-form,
+  .details-info,
+  .offer-content,
+  .instapay-box,
+  .main-image,
+  .no-products,
+  .empty-cart,
+  .empty-orders
+) {
+  background: #182028;
+  color: #e8ecef;
+  border-color: #2a333c;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================
+   TEXT INSIDE CARDS
+   ========================= */
+
+html.dark:not(.admin-route) :is(
+  .hero-content,
+  .product-card,
+  .category-card,
+  .why-card,
+  .brand-card,
+  .testimonial-card,
+  .cart-item,
+  .cart-summary,
+  .checkout-form,
+  .checkout-summary,
+  .order-card,
+  .policy-content,
+  .filter-sidebar,
+  .product-reviews,
+  .review-card,
+  .review-form-box,
+  .login-form,
+  .details-info,
+  .offer-content,
+  .instapay-box,
+  .no-products,
+  .empty-cart,
+  .empty-orders,
+  .section-title
+) :is(h1, h2, h3, h4, h5, h6, p, span, li, label, small, strong, td, th, div) {
+  color: #e8ecef;
+}
+
+/* keep the brand accents readable on dark */
+html.dark:not(.admin-route) :is(
+  .product-card,
+  .details-info,
+  .cart-summary,
+  .checkout-summary,
+  .order-card,
+  .featured
+) :is(.price, .new) {
+  color: #7fe0a3;
+}
+
+html.dark:not(.admin-route) :is(.product-card, .details-info, .featured) .old {
+  color: #8b98a3;
+}
+
+html.dark:not(.admin-route) .low-stock,
+html.dark:not(.admin-route) .coupon-msg.error {
+  color: #ff8a8a;
+}
+
+html.dark:not(.admin-route) .stock,
+html.dark:not(.admin-route) .coupon-msg.success {
+  color: #7fe0a3;
+}
+
+html.dark:not(.admin-route) .hero-title {
+  color: #f4f8fa;
+}
+
+html.dark:not(.admin-route) .hero-subtitle {
+  color: #b9c6cf;
+}
+
+html.dark:not(.admin-route) .hero-badge {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(143, 211, 171, 0.28);
+  color: #8fd3ab;
+}
+
+/* =========================
+   NAVBAR
+   ========================= */
+
+html.dark:not(.admin-route) .navbar {
+  background: #0d1a13;
+}
+
+html.dark:not(.admin-route) .search-box input,
+html.dark:not(.admin-route) .mobile-search input {
+  background: #151c22;
+  color: #e8ecef;
+  border-color: #2b333b;
+}
+
+html.dark:not(.admin-route) .search-results {
+  background: #151c22;
+  border-color: #2b333b;
+}
+
+html.dark:not(.admin-route) .search-result-item {
+  background: #151c22;
+  color: #e8ecef;
+}
+
+html.dark:not(.admin-route) .search-result-item:hover {
+  background: #1e2830;
+}
+
+html.dark:not(.admin-route) .search-result-item :is(h4, p, span, div) {
+  color: #e8ecef;
+}
+
+html.dark:not(.admin-route) .icon,
+html.dark:not(.admin-route) .nav-links a,
+html.dark:not(.admin-route) .nav-scroll-btn {
+  background: #16211b;
+  color: #8fd3ab;
+  border-color: #26402f;
+}
+
+html.dark:not(.admin-route) .icon:hover,
+html.dark:not(.admin-route) .nav-links a:hover,
+html.dark:not(.admin-route) .nav-scroll-btn:hover {
+  background: #15803d;
+  color: #ffffff;
+}
+
+html.dark:not(.admin-route) .mobile-menu {
+  background: #101820;
+}
+
+html.dark:not(.admin-route) .mobile-menu nav a,
+html.dark:not(.admin-route) .mobile-login {
+  background: #16211b;
+  color: #cfe6da;
+  border-color: #26402f;
+}
+
+html.dark:not(.admin-route) .mobile-menu nav a:hover,
+html.dark:not(.admin-route) .mobile-login:hover {
+  background: #15803d;
+  color: #ffffff;
+}
+
+/* =========================
+   FORMS
+   ========================= */
+
+html.dark:not(.admin-route) :is(
+  .checkout-form,
+  .login-form,
+  .review-form-box,
+  .review-form,
+  .filter-sidebar
+) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background: #12171d;
+  color: #e8ecef;
+  border-color: #2b333b;
+}
+
+html.dark:not(.admin-route) ::placeholder {
+  color: #7f8c97;
+}
+
+/* =========================
+   SMALL DETAILS
+   ========================= */
+
+html.dark:not(.admin-route) .coupon-row input {
+  background: #12171d;
+  color: #e8ecef;
+  border-color: #2b333b;
+}
+
+html.dark:not(.admin-route) .cart-item,
+html.dark:not(.admin-route) .summary-row,
+html.dark:not(.admin-route) .order-header,
+html.dark:not(.admin-route) .order-item {
+  border-color: #2a333c;
+}
+
+html.dark:not(.admin-route) .filter-sidebar {
+  border-color: #2a333c;
+}
+
+html.dark:not(.admin-route) .filter-option,
+html.dark:not(.admin-route) .filter-group-title {
+  color: #dbe4ea;
+}
+
+html.dark:not(.admin-route) .quantity-controller {
+  background: #12171d;
+  border-color: #2b333b;
+}
+
+html.dark:not(.admin-route) .quantity-controller span {
+  color: #e8ecef;
+}
+
+html.dark:not(.admin-route) .quantity-controller button {
+  color: #e8ecef;
+}
+
+html.dark:not(.admin-route) .placeholder-span {
+  color: #e8ecef;
+}
+
+html.dark:not(.admin-route) .thumbs img,
+html.dark:not(.admin-route) .main-image {
+  background: #10161c;
+  border-color: #2a333c;
+}
+
+html.dark:not(.admin-route) .whatsapp-tooltip {
+  background: #23292f;
+  color: #ffffff;
+}

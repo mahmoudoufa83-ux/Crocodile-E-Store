@@ -92,6 +92,17 @@
   </head>
 
   <body>
+    <!-- Visitor dark mode: applied before paint so there is no flash -->
+    <script>
+      try {
+        if (
+          localStorage.getItem("visitor-theme") === "dark"
+        ) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    </script>
+
     <div id="root"></div>
 
     <script

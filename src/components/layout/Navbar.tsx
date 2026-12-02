@@ -21,6 +21,8 @@ import {
   FaTimes,
   FaUserShield,
   FaGlobe,
+  FaMoon,
+  FaSun,
 } from "react-icons/fa";
 
 import { useCart } from "../../context/CartContext";
@@ -59,6 +61,46 @@ function Navbar() {
     toggleLanguage,
     isArabic,
   } = useLanguage();
+
+  /* =========================
+     VISITOR DARK MODE
+     Remembered per visitor in
+     localStorage and applied
+     before paint from index.html.
+  ========================== */
+
+  const [
+    isDarkMode,
+    setIsDarkMode,
+  ] = useState<boolean>(() => {
+
+    if (typeof document === "undefined")
+      return false;
+
+    return document.documentElement
+      .classList.contains("dark");
+  });
+
+  function toggleDarkMode() {
+
+    const next = !isDarkMode;
+
+    setIsDarkMode(next);
+
+    document.documentElement
+      .classList.toggle("dark", next);
+
+    try {
+
+      localStorage.setItem(
+        "visitor-theme",
+        next ? "dark" : "light"
+      );
+
+    } catch {
+      /* storage can be blocked */
+    }
+  }
 
   const [
     menuOpen,
@@ -693,6 +735,42 @@ function Navbar() {
                   : "EN"}
               </span>
             </button>
+
+            {/* DARK MODE */}
+
+            {!location.pathname.startsWith(
+              "/admin"
+            ) && (
+            <button
+              type="button"
+              className="icon theme-toggle"
+              onClick={toggleDarkMode}
+              title={
+                isDarkMode
+                  ? isArabic
+                    ? "الوضع الفاتح"
+                    : "Light mode"
+                  : isArabic
+                  ? "الوضع الليلي"
+                  : "Dark mode"
+              }
+              aria-label={
+                isDarkMode
+                  ? isArabic
+                    ? "التبديل إلى الوضع الفاتح"
+                    : "Switch to light mode"
+                  : isArabic
+                  ? "التبديل إلى الوضع الليلي"
+                  : "Switch to dark mode"
+              }
+            >
+              {isDarkMode ? (
+                <FaSun />
+              ) : (
+                <FaMoon />
+              )}
+            </button>
+            )}
 
             {/* WISHLIST */}
 

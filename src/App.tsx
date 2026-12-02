@@ -1,8 +1,10 @@
 import "./App.css";
+import "./styles/DarkMode.css";
 
 import {
   Routes,
   Route,
+  useLocation,
 } from "react-router-dom";
 
 import Navbar from "./components/layout/Navbar";
@@ -12,7 +14,7 @@ import ScrollManager from "./components/common/ScrollManager";
 
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 
 import { useLanguage } from "./context/LanguageContext";
 import { translations } from "./translations";
@@ -61,6 +63,27 @@ function PageLoader() {
 }
 
 function App() {
+
+  /*
+   * The dark mode stylesheet is written for the
+   * public pages. Admin screens keep their own
+   * colours, so the html element carries an
+   * "admin-route" marker whenever we are inside
+   * the admin panel.
+   */
+
+  const location = useLocation();
+
+  useEffect(() => {
+
+    const isAdmin =
+      location.pathname.startsWith("/admin");
+
+    document.documentElement
+      .classList.toggle("admin-route", isAdmin);
+
+  }, [location.pathname]);
+
   return (
     <>
       {/* =========================
