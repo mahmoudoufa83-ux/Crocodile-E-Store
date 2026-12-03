@@ -165,7 +165,9 @@ export default async function handler(
   let html = "";
 
   try {
-    const page = await fetch(`${origin}/index.html`);
+    const page = await fetch(`${origin}/index.html`, {
+      cache: "no-store",
+    });
 
     html = await page.text();
   } catch (error) {
@@ -255,9 +257,15 @@ export default async function handler(
     "text/html; charset=utf-8"
   );
 
+  /*
+   * مدة قصيرة عن قصد: الصفحة دي بتشاور
+   * على ملفات الموقع بأسماء متغيرة مع كل
+   * نشر، فنسخة قديمة متخزنة معناها صفحات
+   * مش بتفتح لحد ما يعمل تحديث.
+   */
   response.setHeader(
     "Cache-Control",
-    "public, s-maxage=600, stale-while-revalidate=86400"
+    "public, s-maxage=60, stale-while-revalidate=300"
   );
 
   response.status(200).send(html);
