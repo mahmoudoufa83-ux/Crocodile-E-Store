@@ -666,6 +666,35 @@ function numbersMatch(
 ): boolean {
   if (a === b) return true;
 
+  /*
+   * "4155e" مع سيرies "4100":
+   * نفس أول رقمين، والباقي رقم
+   * الموديل.
+   */
+  const modelRe =
+    /^(\d{2})\d{2}[a-z]{0,3}$/;
+
+  const aSeries =
+    /^(\d{2})00$/.exec(a);
+  const bSeries =
+    /^(\d{2})00$/.exec(b);
+
+  if (aSeries && modelRe.test(b)) {
+    return (
+      modelRe.exec(b)?.[1] ===
+      aSeries[1]
+    );
+  }
+
+  if (bSeries && modelRe.test(a)) {
+    return (
+      modelRe.exec(a)?.[1] ===
+      bSeries[1]
+    );
+  }
+
+
+
   const aLetters = /[a-z]/.test(a);
   const bLetters = /[a-z]/.test(b);
 
