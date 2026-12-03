@@ -676,9 +676,35 @@ function numbersMatch(
     const longer =
       a.length <= b.length ? b : a;
 
+    if (longer.startsWith(shorter)) {
+      if (shorter.length >= 4) {
+        return true;
+      }
+
+      /*
+       * "M28w" مع سيرies "M28".
+       */
+      if (
+        shorter.length >= 3 &&
+        /^[a-z]{1,3}$/.test(
+          longer.slice(shorter.length)
+        )
+      ) {
+        return true;
+      }
+    }
+
+    /*
+     * "107a" / "107w" مع سيرies
+     * مكتوب "Laser 107".
+     */
+    const digitsOnly = /^\d{3,4}$/;
+
     return (
-      shorter.length >= 4 &&
-      longer.startsWith(shorter)
+      digitsOnly.test(shorter) &&
+      new RegExp(
+        `^${shorter}[a-z]{1,3}$`
+      ).test(longer)
     );
   }
 
@@ -759,6 +785,16 @@ function printerMatches(
   );
 }
 
+/* أسماء البراندات زي ما الزائر بيكتبها */
+const BRAND_WORDS: Record<string, string[]> = {
+  hp: ["hp", "hewlett", "packard"],
+  canon: ["canon"],
+  epson: ["epson"],
+  brother: ["brother"],
+  samsung: ["samsung"],
+  toshiba: ["toshiba"],
+};
+
 function compatibilityCartridges(
   query: string
 ): { brand: string; code: string }[] {
@@ -767,7 +803,35 @@ function compatibilityCartridges(
     code: string;
   }[] = [];
 
+  const words = new Set(
+    normalize(query).split(" ")
+  );
+
+  /*
+   * لو الزائر كتب براند، الخرطوشة
+   * لازم تكون من نفس البراند.
+   */
+  const queryBrands = Object.keys(
+    BRAND_WORDS
+  ).filter((brand) =>
+    BRAND_WORDS[brand].some((word) =>
+      words.has(word)
+    )
+  );
+
   PRINTER_COMPATIBILITY.forEach((entry) => {
+    if (queryBrands.length) {
+      const entryBrand = normalize(
+        entry.brand
+      );
+
+      if (
+        !queryBrands.includes(entryBrand)
+      ) {
+        return;
+      }
+    }
+
     const matches = entry.printers.some(
       (printer) =>
         printerMatches(query, printer)
@@ -862,6 +926,34 @@ export function searchProducts(
     });
 
   /*
+   * لو الزائر كتب موديل طابعة بنعرفه من
+   * صفحة الشركة المصنعة، خرطوشتها تيجي
+   * الأول حتى لو اسم المنتج مش مكتوب فيه
+   * الموديل.
+   */
+  const compatible = productsForCartridges(
+    products,
+    compatibilityCartridges(query)
+  );
+
+  if (compatible.length) {
+    const compatibleIds = new Set(
+      compatible.map((product) => product.id)
+    );
+
+    const rest = scored
+      .map((item) => item.product)
+      .filter(
+        (product) => !compatibleIds.has(product.id)
+      );
+
+    return [...compatible, ...rest].slice(
+      0,
+      relatedLimit
+    );
+  }
+
+  /*
    * Nothing matched every word. Before falling
    * back to loose word matching, try the printer
    * model itself: the visitor typed a model like
@@ -870,25 +962,6 @@ export function searchProducts(
    * bare model code.
    */
   if (!scored.length) {
-    /*
-     * أول حاجة: جدول التوافق. لو الزائر
-     * كتب موديل طابعة بنعرف خرطوشتها
-     * بنعرض المنتج بتاعها على طول.
-     */
-    const byCompatibility =
-      productsForCartridges(
-        products,
-        compatibilityCartridges(query)
-      );
-
-    if (byCompatibility.length) {
-      return withModelMatches(
-        products,
-        byCompatibility,
-        relatedLimit
-      );
-    }
-
     const queryKeys = modelKeys(query);
 
     if (queryKeys.size) {

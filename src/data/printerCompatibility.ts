@@ -149,4 +149,140 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       source:
         "https://www.epson.eu/en_EU/products/ink-and-paper/ink-consumables/103-ecotank-black-ink-bottle/p/22804",
     },
+    {
+      brand: "HP",
+      code: "14A",
+      printers: [
+        "LaserJet Enterprise M712",
+        "LaserJet Enterprise M725",
+      ],
+      source:
+        "https://www.hp.com/ie-en/products/ink-toner/product-details/5286088",
+    },
+    {
+      brand: "HP",
+      code: "17A",
+      printers: [
+        "LaserJet Pro M102",
+        "LaserJet Pro M130",
+      ],
+      source:
+        "https://www.hp.com/emea_africa-en/products/ink-toner/product-details/10082980",
+    },
+    {
+      brand: "HP",
+      code: "19A",
+      printers: [
+        "LaserJet Pro M102",
+        "LaserJet Pro M130",
+      ],
+      source:
+        "https://www.hp.com/emea_africa-en/products/ink-toner/product-details/10082990",
+    },
+    {
+      brand: "HP",
+      code: "26A",
+      printers: [
+        "LaserJet Pro M402",
+        "LaserJet Pro M426",
+      ],
+      source:
+        "https://www.hp.com/ie-en/products/ink-toner/product-details/8629610",
+    },
+    {
+      brand: "HP",
+      code: "30A",
+      printers: [
+        "LaserJet Pro M203",
+        "LaserJet Pro M227",
+      ],
+      source:
+        "https://www.hp.com/za-en/products/ink-toner/product-details/10082995",
+    },
+    {
+      brand: "HP",
+      code: "44A",
+      printers: [
+        "LaserJet Pro M15",
+        "LaserJet Pro M28",
+      ],
+      source:
+        "https://www.hp.com/ie-en/products/ink-toner/product-details/16146305",
+    },
+    {
+      brand: "HP",
+      code: "59A",
+      printers: [
+        "LaserJet Enterprise M406",
+        "LaserJet Enterprise M430",
+        "LaserJet Pro M304",
+        "LaserJet Pro M404",
+        "LaserJet Pro M428",
+      ],
+      source:
+        "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/21869338",
+    },
+    {
+      brand: "HP",
+      code: "81A",
+      printers: [
+        "LaserJet Enterprise M604",
+        "LaserJet Enterprise M605",
+        "LaserJet Enterprise M606",
+        "LaserJet Enterprise M630",
+        "LaserJet Enterprise M632",
+        "OfficeJet Pro 8730",
+      ],
+      source:
+        "https://www.hp.com/ie-en/products/ink-toner/product-details/5773528",
+    },
+    {
+      brand: "HP",
+      code: "147A",
+      printers: [
+        "LaserJet Enterprise Flow M636",
+        "LaserJet Enterprise M611",
+        "LaserJet Enterprise M612",
+        "LaserJet Enterprise M635",
+        "LaserJet Enterprise M636",
+      ],
+      source:
+        "https://www.hp.com/za-en/products/ink-toner/product-details/33312466",
+    },
+    {
+      brand: "HP",
+      code: "335A",
+      printers: [
+        "LaserJet M42625",
+        "LaserJet M438",
+        "LaserJet M442",
+      ],
+      source:
+        "https://www.hp.com/sa-en/products/ink-toner/product-details/32235807",
+    },
+    {
+      brand: "HP",
+      code: "107A",
+      printers: [
+        "Laser 107",
+        "Laser 108",
+        "Laser 135",
+        "Laser 136",
+        "Laser 137",
+        "Laser 139",
+      ],
+      source:
+        "https://www.hp.com/ph-en/products/ink-toner/product-details/25101529",
+    },
+    {
+      brand: "HP",
+      code: "136A",
+      printers: [
+        "LaserJet M211",
+        "LaserJet M234",
+        "LaserJet M236",
+      ],
+      source:
+        "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/34914171",
+    },
   ];
