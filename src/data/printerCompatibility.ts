@@ -135,6 +135,8 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       brand: "EPSON",
       code: "103",
       printers: [
+        "L3110",
+        "L3150",
         "L11050",
         "L1210",
         "L1230",
