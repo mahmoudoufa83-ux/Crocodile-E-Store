@@ -150,6 +150,7 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
         "L3251",
         "L3256",
         "L3260",
+        "L3350",
       ],
       source:
         "https://www.epson.eu/en_EU/products/ink-and-paper/ink-consumables/103-ecotank-black-ink-bottle/p/22804",
