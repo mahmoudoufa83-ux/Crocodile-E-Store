@@ -712,4 +712,30 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       source:
         "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/7681549",
     },
+    {
+      brand: "HP",
+      code: "505A",
+      printers: [
+        "LaserJet P2035",
+        "LaserJet P2035n",
+        "LaserJet P2055d",
+        "LaserJet P2055dn",
+        "LaserJet P2055x",
+      ],
+      source:
+        "https://www.hp.com/us-en/shop/pdp/hp-05a-black-original-laserjet-toner-cartridge-ce505a",
+    },
+    {
+      brand: "HP",
+      code: "05A",
+      printers: [
+        "LaserJet P2035",
+        "LaserJet P2035n",
+        "LaserJet P2055d",
+        "LaserJet P2055dn",
+        "LaserJet P2055x",
+      ],
+      source:
+        "https://www.hp.com/us-en/shop/pdp/hp-05a-black-original-laserjet-toner-cartridge-ce505a",
+    },
   ];
