@@ -1,4 +1,5 @@
 import type { Product } from "../types/Product";
+import { PRINTER_COMPATIBILITY } from "../data/printerCompatibility";
 
 /*
  * =========================
@@ -602,6 +603,222 @@ function withModelMatches(
   return [...matched, ...related];
 }
 
+
+/*
+ * =========================
+ * COMPATIBILITY LOOKUP
+ * =========================
+ *
+ * الزائر كتب موديل طابعة. بنشوف
+ * الموديل ده في جدول التوافق
+ * (المبني من صفحات الشركات
+ * المصنعة) ونطلع كود الخرطوشة
+ * اللي بتشتغل عليه.
+ */
+const PRINTER_FAMILIES = new Set([
+  "deskjet",
+  "envy",
+  "officejet",
+  "laserjet",
+  "pagewide",
+  "designjet",
+  "smarttank",
+  "ecotank",
+  "workforce",
+  "pixma",
+  "maxify",
+  "imageclass",
+  "imagerunner",
+  "hl",
+  "dcp",
+  "mfc",
+]);
+
+/* أرقام/أكواد الموديل في نص */
+function modelNumbers(text: string): string[] {
+  return normalize(text)
+    .split(" ")
+    .filter(
+      (word) =>
+        /\d/.test(word) &&
+        word.length >= 3 &&
+        word.length <= 16 &&
+        !/^\d+x\d+$/.test(word)
+    );
+}
+
+function printerFamilies(
+  text: string
+): Set<string> {
+  return new Set(
+    normalize(text)
+      .split(" ")
+      .filter((word) =>
+        PRINTER_FAMILIES.has(word)
+      )
+  );
+}
+
+/* موديلين لنفس الطابعة؟ */
+function numbersMatch(
+  a: string,
+  b: string
+): boolean {
+  if (a === b) return true;
+
+  const aLetters = /[a-z]/.test(a);
+  const bLetters = /[a-z]/.test(b);
+
+  if (aLetters || bLetters) {
+    const shorter =
+      a.length <= b.length ? a : b;
+
+    const longer =
+      a.length <= b.length ? b : a;
+
+    return (
+      shorter.length >= 4 &&
+      longer.startsWith(shorter)
+    );
+  }
+
+  /*
+   * السيرies: الصفحة الرسمية بتكتب
+   * "DeskJet 2300" والسيرies دي
+   * بتشمل 2320/2345... (نفس أول
+   * رقمين).
+   */
+  const series =
+    a.length === 4 && a.endsWith("00")
+      ? a
+      : b.length === 4 && b.endsWith("00")
+        ? b
+        : "";
+
+  if (!series) return false;
+
+  const other = series === a ? b : a;
+
+  return (
+    other.length === 4 &&
+    other.slice(0, 2) ===
+      series.slice(0, 2)
+  );
+}
+
+/*
+ * الموديل اللي الزائر كتبه موجود في
+ * قائمة طابعات الخرطوشة؟
+ */
+function printerMatches(
+  query: string,
+  printer: string
+): boolean {
+  const queryNumbers = modelNumbers(query);
+  const printerNumbers =
+    modelNumbers(printer);
+
+  if (
+    !queryNumbers.length ||
+    !printerNumbers.length
+  ) {
+    return false;
+  }
+
+  const queryFamilies =
+    printerFamilies(query);
+  const families =
+    printerFamilies(printer);
+
+  /*
+   * لو الاتنين فيهم اسم عيلة
+   * (DeskJet / Envy / LaserJet...)
+   * لازم يتفقوا، عشان "6030" في
+   * Envy مش "6030" في DeskJet.
+   */
+  if (
+    queryFamilies.size &&
+    families.size
+  ) {
+    const sameFamily = [
+      ...queryFamilies,
+    ].some((family) =>
+      families.has(family)
+    );
+
+    if (!sameFamily) return false;
+  }
+
+  return queryNumbers.some((queryNumber) =>
+    printerNumbers.some((printerNumber) =>
+      numbersMatch(
+        queryNumber,
+        printerNumber
+      )
+    )
+  );
+}
+
+function compatibilityCartridges(
+  query: string
+): { brand: string; code: string }[] {
+  const found: {
+    brand: string;
+    code: string;
+  }[] = [];
+
+  PRINTER_COMPATIBILITY.forEach((entry) => {
+    const matches = entry.printers.some(
+      (printer) =>
+        printerMatches(query, printer)
+    );
+
+    if (matches) {
+      found.push({
+        brand: entry.brand,
+        code: entry.code,
+      });
+    }
+  });
+
+  return found;
+}
+
+/*
+ * المنتجات اللي كودها مطابق
+ * للخرطوشة اللي اتحددت.
+ */
+function productsForCartridges(
+  products: Product[],
+  cartridges: {
+    brand: string;
+    code: string;
+  }[]
+): Product[] {
+  if (!cartridges.length) return [];
+
+  return products.filter((product) => {
+    const brand = normalize(
+      product.brand || ""
+    );
+
+    const text = ` ${fullText(product)} `;
+
+    return cartridges.some((cartridge) => {
+      if (
+        brand !==
+        normalize(cartridge.brand)
+      ) {
+        return false;
+      }
+
+      return text.includes(
+        ` ${normalize(cartridge.code)} `
+      );
+    });
+  });
+}
+
 /**
  * Full search: direct matches first, then the
  * products that go with them (a printer's inks and
@@ -653,6 +870,25 @@ export function searchProducts(
    * bare model code.
    */
   if (!scored.length) {
+    /*
+     * أول حاجة: جدول التوافق. لو الزائر
+     * كتب موديل طابعة بنعرف خرطوشتها
+     * بنعرض المنتج بتاعها على طول.
+     */
+    const byCompatibility =
+      productsForCartridges(
+        products,
+        compatibilityCartridges(query)
+      );
+
+    if (byCompatibility.length) {
+      return withModelMatches(
+        products,
+        byCompatibility,
+        relatedLimit
+      );
+    }
+
     const queryKeys = modelKeys(query);
 
     if (queryKeys.size) {
