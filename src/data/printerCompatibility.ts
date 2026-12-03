@@ -334,6 +334,7 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       printers: [
         "OfficeJet 8010e",
         "OfficeJet 8012",
+        "OfficeJet 8013",
         "OfficeJet 8014",
         "OfficeJet 8015",
         "OfficeJet Pro 8020e",
