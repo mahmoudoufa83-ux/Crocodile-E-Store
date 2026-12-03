@@ -138,7 +138,7 @@ export default async function handler(
 
     response.setHeader(
       "Cache-Control",
-      "public, s-maxage=300, stale-while-revalidate=3600"
+      "public, s-maxage=900, stale-while-revalidate=86400"
     );
 
     response.status(200).json({
