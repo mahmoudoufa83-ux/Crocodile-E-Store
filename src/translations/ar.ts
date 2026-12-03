@@ -109,6 +109,10 @@ const ar = {
     outOfStock: "غير متوفر",
     wishlist: "أضف للمفضلة",
     noProducts: "لا توجد منتجات",
+    noProductsHint:
+      "مفيش عندنا المنتج ده؟ كلمنا واتساب ونوفرهولك.",
+    noProductsWhatsapp:
+      "كلمنا على واتساب",
     ourStore: "متجرنا",
     allProducts: "كل المنتجات",
     showing: "عرض",

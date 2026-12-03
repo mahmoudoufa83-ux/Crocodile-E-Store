@@ -115,6 +115,10 @@ const en = {
     outOfStock: "Out Of Stock",
     wishlist: "Add to wishlist",
     noProducts: "No Products Found",
+    noProductsHint:
+      "Can't find it? Message us on WhatsApp and we'll get it for you.",
+    noProductsWhatsapp:
+      "Message us on WhatsApp",
     ourStore: "OUR STORE",
     allProducts: "All Products",
     showing: "Showing",

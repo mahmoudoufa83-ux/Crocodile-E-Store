@@ -450,11 +450,47 @@ function Products() {
                   width: "100%",
                   textAlign: "center",
                   padding: "60px 20px",
-                  fontSize: "22px",
-                  fontWeight: "600",
                 }}
               >
-                {t.products.noProducts} 🔍
+                <div
+                  style={{
+                    fontSize: "22px",
+                    fontWeight: "600",
+                  }}
+                >
+                  {t.products.noProducts} 🔍
+                </div>
+
+                <p
+                  style={{
+                    margin: "12px auto 0",
+                    maxWidth: "420px",
+                    fontSize: "15px",
+                    lineHeight: 1.8,
+                    color: "#5b6b5f",
+                  }}
+                >
+                  {t.products.noProductsHint}
+                </p>
+
+                <a
+                  href="https://wa.me/201025864809"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-block",
+                    marginTop: "18px",
+                    padding: "12px 26px",
+                    borderRadius: "999px",
+                    background: "#25d366",
+                    color: "#ffffff",
+                    fontSize: "15px",
+                    fontWeight: "600",
+                    textDecoration: "none",
+                  }}
+                >
+                  {t.products.noProductsWhatsapp}
+                </a>
               </div>
             )}
 
