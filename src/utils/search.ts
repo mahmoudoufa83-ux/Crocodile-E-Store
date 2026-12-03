@@ -659,12 +659,68 @@ function printerFamilies(
   );
 }
 
+/*
+ * "m404dn" -> "404dn" و"404" -> "404":
+ * بنشيل بادئة الحروف عشان الرقم
+ * لوحده يكفي.
+ */
+function modelCore(token: string): string {
+  return token.replace(/^[a-z]+/, "");
+}
+
+function modelCoreMatch(
+  a: string,
+  b: string
+): boolean {
+  const coreA = modelCore(a);
+  const coreB = modelCore(b);
+
+  if (!coreA || !coreB) return false;
+
+  if (coreA === coreB) {
+    return coreA.length >= 3;
+  }
+
+  const shorter =
+    coreA.length <= coreB.length
+      ? coreA
+      : coreB;
+
+  const longer =
+    coreA.length <= coreB.length
+      ? coreB
+      : coreA;
+
+  if (shorter.length < 3) return false;
+
+  /*
+   * "404" مع "404dn" أيوه، لكن
+   * "404" مع "4040" لأ: الباقي
+   * لازم يكون حروف بس.
+   */
+  return (
+    longer.startsWith(shorter) &&
+    /^[a-z]{1,3}$/.test(
+      longer.slice(shorter.length)
+    )
+  );
+}
+
 /* موديلين لنفس الطابعة؟ */
 function numbersMatch(
   a: string,
   b: string
 ): boolean {
   if (a === b) return true;
+
+  /*
+   * الزائر بيكتب رقم الموديل بس:
+   * "404" لازم تلاقي M404dn،
+   * و"404dn" كمان. فبنقارن الرقم
+   * والحروف اللي بعده من غير بادئة
+   * الحروف (M / L / D ...).
+   */
+  if (modelCoreMatch(a, b)) return true;
 
   /*
    * "4155e" مع سيرies "4100":
