@@ -614,4 +614,102 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       source:
         "https://www.canon-europe.com/business/products/office-printers/multifunction/black-and-white/imagerunner-2206/specifications/",
     },
+    {
+      brand: "HP",
+      code: "12A",
+      printers: [
+        "LaserJet 1012",
+        "LaserJet 1018",
+        "LaserJet 1020",
+        "LaserJet 1022",
+        "LaserJet 1022n",
+        "LaserJet 1022nw",
+        "LaserJet 3015",
+        "LaserJet 3020",
+        "LaserJet 3030",
+        "LaserJet 3050",
+        "LaserJet 3052",
+        "LaserJet 3055",
+        "LaserJet M1319f",
+      ],
+      source:
+        "https://www.hp.com/us-en/shop/pdp/hp-12a-black-original-laserjet-toner-cartridge",
+    },
+    {
+      brand: "HP",
+      code: "35A",
+      printers: [
+        "LaserJet P1005",
+        "LaserJet P1006",
+      ],
+      source:
+        "https://www.hp.com/us-en/shop/pdp/hp-35a-black-original-laserjet-toner-cartridge-cb435a",
+    },
+    {
+      brand: "HP",
+      code: "49X",
+      printers: [
+        "LaserJet 1320",
+        "LaserJet 1320n",
+        "LaserJet 1320nw",
+        "LaserJet 1320tn",
+        "LaserJet 3390",
+      ],
+      source:
+        "https://www.hp.com/us-en/shop/pdp/hp-49x-high-yield-black-original-laserjet-toner-cartridge-q5949x",
+    },
+    {
+      brand: "HP",
+      code: "53A",
+      printers: [
+        "LaserJet P2015",
+        "LaserJet P2015d",
+        "LaserJet P2015dn",
+        "LaserJet P2015x",
+        "LaserJet M2727nf",
+      ],
+      source:
+        "https://www.hp.com/us-en/shop/pdp/hp-laserjet-53a-black-toner-cartridge-q7553a-q7553a",
+    },
+    {
+      brand: "HP",
+      code: "80X",
+      printers: [
+        "LaserJet Pro 400 M401n",
+        "LaserJet Pro 400 M401dn",
+        "LaserJet Pro 400 M401dw",
+        "LaserJet Pro 400 M401dne",
+        "LaserJet Pro 400 MFP M425dn",
+      ],
+      source:
+        "https://www.hp.com/us-en/shop/pdp/hp-80x-high-yield-black-original-laserjet-toner-cartridge-cf280x",
+    },
+    {
+      brand: "HP",
+      code: "83A",
+      printers: [
+        "LaserJet Pro MFP M127fn",
+        "LaserJet Pro MFP M127fw",
+        "LaserJet Pro M201dw",
+        "LaserJet Pro MFP M225dn",
+        "LaserJet Pro MFP M225dw",
+      ],
+      source:
+        "https://www.hp.com/us-en/shop/pdp/hp-83a-black-original-laserjet-toner-cartridge-cf283a",
+    },
+    {
+      brand: "HP",
+      code: "87A",
+      printers: [
+        "LaserJet E52545",
+        "LaserJet M506",
+        "LaserJet M527",
+        "LaserJet Enterprise M506",
+        "LaserJet Enterprise M527",
+        "LaserJet Flow E52545",
+        "LaserJet Pro M501",
+      ],
+      source:
+        "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/7681549",
+    },
   ];
