@@ -578,4 +578,30 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       source:
         "https://www.epson.eu/en_EU/products/ink-and-paper/ink-consumables/t6641-black-ink-bottle-70ml/p/11421",
     },
+    {
+      brand: "CANON",
+      code: "445",
+      printers: [
+        "PIXMA TS3640",
+        "PIXMA TS3440",
+        "PIXMA TS304",
+        "PIXMA TS204",
+        "PIXMA MG2540",
+      ],
+      source:
+        "https://www.canon-europe.com/printers/pixma-ts3640/specifications/",
+    },
+    {
+      brand: "CANON",
+      code: "446",
+      printers: [
+        "PIXMA TS3640",
+        "PIXMA TS3440",
+        "PIXMA TS304",
+        "PIXMA TS204",
+        "PIXMA MG2540",
+      ],
+      source:
+        "https://www.canon-europe.com/printers/pixma-ts3640/specifications/",
+    },
   ];
