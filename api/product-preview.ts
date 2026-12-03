@@ -121,14 +121,29 @@ export default async function handler(
         if (name) {
           title = `${name} | كروكودايل للأحبار`;
 
+          /*
+           * اسم قصير للوصف: أول جزء
+           * قبل أي "|" في اسم المنتج،
+           * عشان الوصف مايبقاش طويل.
+           */
+
+          const shortName =
+            name.split("|")[0].trim() ||
+            name;
+
           const priceLine = price
             ? `${Number(price).toLocaleString(
                 "en-US"
               )} جنيه. `
             : "";
 
-          description =
-            `${priceLine}${name}. متوفر في كروكودايل للأحبار مع توصيل لكل محافظات مصر.`;
+          const inStock =
+            text(fields, "stock") !== "" &&
+            Number(text(fields, "stock")) <= 0;
+
+          description = inStock
+            ? `${priceLine}${shortName}. متاح في كروكودايل للأحبار، كلمنا للتوفير.`
+            : `${priceLine}${shortName}. متوفر في كروكودايل للأحبار مع توصيل لكل محافظات مصر.`;
         }
 
         if (productImage) {
