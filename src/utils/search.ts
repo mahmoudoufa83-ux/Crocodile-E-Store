@@ -983,6 +983,304 @@ function productsForCartridges(
   });
 }
 
+/*
+ * =========================
+ * CARTRIDGE CODE SEARCH
+ * =========================
+ *
+ * الزائر بيكتب كود الخرطوشة لوحده
+ * ("103"، "59A"، "305"): الكود نفسه
+ * ييجي الأول، بعده الطابعات اللي
+ * بتشتغل عليه من جدول التوافق، وبعدها
+ * النسخ اللي عليها حروف زيادة (103A،
+ * 305XL). أي منتج فيه نفس الأرقام جوه
+ * رقم أطول (4103، W2112A) بيتشال،
+ * عشان مايزحمش النتيجة بكلام مالوش
+ * علاقة.
+ */
+const CODE_WORD = /^\d{2,4}[a-z]{0,2}$/;
+
+const CODE_SUFFIX =
+  /^(a|x|l|xl|xxl|xc|ac)$/;
+
+function productNameWords(
+  product: Product
+): string[] {
+  return normalize(product.name || "")
+    .split(" ")
+    .filter(Boolean);
+}
+
+/* كلمات البراند زي ما الزائر بيكتبها */
+function brandWords(): Set<string> {
+  const words = new Set<string>();
+
+  Object.keys(BRAND_WORDS).forEach(
+    (brand) =>
+      BRAND_WORDS[brand].forEach((word) =>
+        words.add(word)
+      )
+  );
+
+  return words;
+}
+
+/* البراندات اللي في البحث، بأسماء الجدول */
+function queryBrandKeys(
+  brands: string[]
+): string[] {
+  return Object.keys(BRAND_WORDS).filter(
+    (brand) =>
+      BRAND_WORDS[brand].some((word) =>
+        brands.includes(word)
+      )
+  );
+}
+
+/*
+ * البحث كود خرطوشة لوحده؟ بنشيل
+ * البراند وكلمات زي "حبر" و"تونر"
+ * وبعدها لازم يفضل كود واحد بس.
+ */
+function codeQuery(
+  tokens: string[]
+): { codes: string[]; brands: string[] } | null {
+  const brandSet = brandWords();
+
+  const brands = tokens.filter((token) =>
+    brandSet.has(token)
+  );
+
+  const rest = tokens.filter(
+    (token) =>
+      !brandSet.has(token) &&
+      !CATEGORY_WORDS.has(token)
+  );
+
+  if (rest.length !== 1) return null;
+
+  const code = rest[0];
+
+  if (!CODE_WORD.test(code)) return null;
+
+  /*
+   * "305XL" و"953XL": الكود الأصلي
+   * الأول، وبعده الكود من غير حروف
+   * السعة لو مفيش حاجة بالظبط.
+   */
+  const base = code.replace(
+    /(xxl|xl|x|l)$/,
+    ""
+  );
+
+  const codes =
+    base !== code && /^\d{2,4}$/.test(base)
+      ? [code, base]
+      : [code];
+
+  return { codes, brands };
+}
+
+function brandFits(
+  product: Product,
+  brandKeys: string[]
+): boolean {
+  if (!brandKeys.length) return true;
+
+  return brandKeys.includes(
+    normalize(product.brand || "")
+  );
+}
+
+/* المنتجات اللي اسمها فيه الكود بالظبط */
+function codeExactProducts(
+  products: Product[],
+  code: string,
+  brandKeys: string[]
+): Product[] {
+  return products.filter(
+    (product) =>
+      brandFits(product, brandKeys) &&
+      productNameWords(product).includes(code)
+  );
+}
+
+/* نفس الكود بحروف زيادة: 103A، 305XL */
+function codeVariantProducts(
+  products: Product[],
+  code: string,
+  brandKeys: string[]
+): Product[] {
+  return products.filter(
+    (product) =>
+      brandFits(product, brandKeys) &&
+      productNameWords(product).some(
+        (word) =>
+          word !== code &&
+          word.startsWith(code) &&
+          CODE_SUFFIX.test(
+            word.slice(code.length)
+          )
+      )
+  );
+}
+
+/*
+ * أرقام الموديل في اسم طابعة: كلمة فيها
+ * حروف وأرقام (l3350، m404dn)، أو رقم
+ * لوحده بعد اسم عيلة (DeskJet 2320) أو
+ * بعد بادئة قصيرة (LQ 350). الأرقام
+ * اللي في وسط كلام التسويق (8000 صفحة)
+ * مش موديلات.
+ */
+function printerModelNumbers(
+  text: string
+): string[] {
+  const words = normalize(text)
+    .split(" ")
+    .filter(Boolean);
+
+  const numbers: string[] = [];
+
+  words.forEach((word, index) => {
+    if (
+      !/\d/.test(word) ||
+      word.length < 3 ||
+      word.length > 16 ||
+      /^\d+x\d+$/.test(word)
+    ) {
+      return;
+    }
+
+    if (/[a-z]/.test(word)) {
+      numbers.push(word);
+      return;
+    }
+
+    if (!/^\d{3,5}$/.test(word)) return;
+
+    const previous = words[index - 1] || "";
+
+    if (
+      PRINTER_FAMILIES.has(previous) ||
+      /^[a-z]{1,3}$/.test(previous)
+    ) {
+      numbers.push(previous + word);
+    }
+  });
+
+  return numbers;
+}
+
+/* المنتج ده هو الطابعة دي؟ */
+function printerProductMatch(
+  productName: string,
+  printer: string
+): boolean {
+  const productNumbers =
+    printerModelNumbers(productName);
+
+  const printerNumbers =
+    printerModelNumbers(printer);
+
+  if (
+    !productNumbers.length ||
+    !printerNumbers.length
+  ) {
+    return false;
+  }
+
+  const productFamilies =
+    printerFamilies(productName);
+
+  const families = printerFamilies(printer);
+
+  if (
+    productFamilies.size &&
+    families.size
+  ) {
+    const sameFamily = [
+      ...productFamilies,
+    ].some((family) =>
+      families.has(family)
+    );
+
+    if (!sameFamily) return false;
+  }
+
+  return productNumbers.some((productNumber) =>
+    printerNumbers.some((printerNumber) =>
+      numbersMatch(
+        productNumber,
+        printerNumber
+      )
+    )
+  );
+}
+
+/*
+ * الطابعات اللي بتشتغل على الكود ده،
+ * من جدول التوافق المبني على صفحات
+ * الشركات المصنعة، لو بنبيعها.
+ */
+function printersForCode(
+  products: Product[],
+  code: string,
+  brandKeys: string[]
+): Product[] {
+  const wanted: {
+    brand: string;
+    printer: string;
+  }[] = [];
+
+  PRINTER_COMPATIBILITY.forEach((entry) => {
+    if (normalize(entry.code) !== code) {
+      return;
+    }
+
+    const brand = normalize(entry.brand);
+
+    if (
+      brandKeys.length &&
+      !brandKeys.includes(brand)
+    ) {
+      return;
+    }
+
+    entry.printers.forEach((printer) =>
+      wanted.push({ brand, printer })
+    );
+  });
+
+  if (!wanted.length) return [];
+
+  return products.filter((product) => {
+    const brand = normalize(
+      product.brand || ""
+    );
+
+    const name = normalize(
+      product.name || ""
+    );
+
+    const isPrinter =
+      normalize(product.category || "") ===
+        "printer" ||
+      /\bprinter\b/.test(name);
+
+    if (!isPrinter) return false;
+
+    return wanted.some(
+      (item) =>
+        item.brand === brand &&
+        printerProductMatch(
+          product.name || "",
+          item.printer
+        )
+    );
+  });
+}
+
 /**
  * Full search: direct matches first, then the
  * products that go with them (a printer's inks and
@@ -998,6 +1296,55 @@ export function searchProducts(
   if (!tokens.length) return [];
 
   const phrase = tokens.join(" ");
+
+  /*
+   * بحث بكود خرطوشة: الترتيب بيتحدد
+   * بالكود نفسه، مش بأي رقم فيه.
+   */
+  const codeInfo = codeQuery(tokens);
+
+  if (codeInfo) {
+    const brandKeys = queryBrandKeys(
+      codeInfo.brands
+    );
+
+    for (const code of codeInfo.codes) {
+      const exact = codeExactProducts(
+        products,
+        code,
+        brandKeys
+      );
+
+      if (!exact.length) continue;
+
+      const printers = printersForCode(
+        products,
+        code,
+        brandKeys
+      );
+
+      const seen = new Set(
+        [...exact, ...printers].map((product) =>
+          String(product.id)
+        )
+      );
+
+      const variants = codeVariantProducts(
+        products,
+        code,
+        brandKeys
+      ).filter(
+        (product) =>
+          !seen.has(String(product.id))
+      );
+
+      return [
+        ...exact,
+        ...printers,
+        ...variants,
+      ].slice(0, relatedLimit);
+    }
+  }
 
   const scored = products
     .map((product) => ({
