@@ -44,33 +44,87 @@ const ProductContext =
  */
 
 const PRODUCTS_CACHE_KEY =
+  "crocodile-products-v2";
+
+const LEGACY_CACHE_KEY =
   "crocodile-products-v1";
 
-function readProductsCache(): Product[] {
+/*
+ * الكتالوج بيتقرأ من Firestore بعدد
+ * قراءات محدود في اليوم. لو كل زائر
+ * قرأه في كل صفحة الحصة بتخلص والموقع
+ * بيبقى فاضي. عشان كده بنستخدم النسخة
+ * المحفوظة لمدة قصيرة قبل ما نطلب من
+ * الشبكة تاني.
+ */
+const CACHE_MAX_AGE = 5 * 60 * 1000;
+
+type ProductsCache = {
+  at: number;
+  items: Product[];
+};
+
+function readProductsCache(): ProductsCache {
   try {
     const raw = localStorage.getItem(
       PRODUCTS_CACHE_KEY
     );
 
-    if (!raw) return [];
+    if (raw) {
+      const parsed = JSON.parse(raw) as {
+        at?: number;
+        items?: Product[];
+      };
 
-    const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.items)) {
+        return {
+          at: Number(parsed.at) || 0,
+          items: parsed.items,
+        };
+      }
+    }
 
-    return Array.isArray(parsed)
-      ? (parsed as Product[])
-      : [];
+    /*
+     * نسخة قديمة من غير وقت: بنستخدمها
+     * كبيانات بس ومش بنعتبرها جديدة.
+     */
+    const legacy = localStorage.getItem(
+      LEGACY_CACHE_KEY
+    );
+
+    if (!legacy) return { at: 0, items: [] };
+
+    const parsed = JSON.parse(legacy);
+
+    return {
+      at: 0,
+      items: Array.isArray(parsed)
+        ? (parsed as Product[])
+        : [],
+    };
   } catch {
-    return [];
+    return { at: 0, items: [] };
   }
 }
 
 function writeProductsCache(
   products: Product[]
 ) {
+  /*
+   * عمرنا ما بنكتب قايمة فاضية فوق
+   * كتالوج موجود: الفاضي معناه إن
+   * القراءة فشلت، مش إن المنتجات
+   * اتشالت.
+   */
+  if (!products.length) return;
+
   try {
     localStorage.setItem(
       PRODUCTS_CACHE_KEY,
-      JSON.stringify(products)
+      JSON.stringify({
+        at: Date.now(),
+        items: products,
+      })
     );
   } catch {
     /* التخزين مش متاح - مش مشكلة */
@@ -82,25 +136,27 @@ export function ProductProvider({
 }: {
   children: ReactNode;
 }) {
-  const cachedProducts =
-    useState<Product[]>(() =>
-      readProductsCache()
-    )[0];
+  const initialCache = useState<ProductsCache>(
+    () => readProductsCache()
+  )[0];
 
   const [products, setProducts] =
-    useState<Product[]>(cachedProducts);
+    useState<Product[]>(initialCache.items);
 
-  const [loading, setLoading] =
-    useState(cachedProducts.length === 0);
+  const [loading, setLoading] = useState(
+    initialCache.items.length === 0
+  );
 
   const refreshProducts = useCallback(
     async () => {
       try {
         const data = await getProducts();
 
-        setProducts(data);
+        if (data.length) {
+          setProducts(data);
 
-        writeProductsCache(data);
+          writeProductsCache(data);
+        }
       } catch (error) {
         console.error(
           "Failed to load products",
@@ -119,9 +175,11 @@ export function ProductProvider({
 
           const retry = await getProducts();
 
-          setProducts(retry);
+          if (retry.length) {
+            setProducts(retry);
 
-          writeProductsCache(retry);
+            writeProductsCache(retry);
+          }
         } catch (retryError) {
           console.error(
             "Products retry failed",
@@ -136,8 +194,22 @@ export function ProductProvider({
   );
 
   useEffect(() => {
+    /*
+     * لو عندنا نسخة حديثة، منطلبش من
+     * الشبكة خالص.
+     */
+    const fresh =
+      initialCache.items.length > 0 &&
+      Date.now() - initialCache.at <
+        CACHE_MAX_AGE;
+
+    if (fresh) {
+      setLoading(false);
+      return;
+    }
+
     refreshProducts();
-  }, [refreshProducts]);
+  }, [refreshProducts, initialCache]);
 
   const addProduct = async (
     product: Product
