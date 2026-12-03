@@ -405,11 +405,11 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       brand: "HP",
       code: "201A",
       printers: [
-        "LaserJet Pro M252",
-        "LaserJet Pro M274",
+        "Color LaserJet Pro M252",
+        "Color LaserJet Pro MFP M277",
       ],
       source:
-        "https://www.hp.com/sa-en/products/ink-toner/product-details/6888240",
+        "https://h10032.www1.hp.com/ctg/Manual/c04474163.pdf",
     },
     {
       brand: "HP",
@@ -712,19 +712,6 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       ],
       source:
         "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/7681549",
-    },
-    {
-      brand: "HP",
-      code: "505A",
-      printers: [
-        "LaserJet P2035",
-        "LaserJet P2035n",
-        "LaserJet P2055d",
-        "LaserJet P2055dn",
-        "LaserJet P2055x",
-      ],
-      source:
-        "https://www.hp.com/us-en/shop/pdp/hp-05a-black-original-laserjet-toner-cartridge-ce505a",
     },
     {
       brand: "HP",
