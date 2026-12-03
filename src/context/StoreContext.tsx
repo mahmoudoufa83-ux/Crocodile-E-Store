@@ -12,6 +12,10 @@ import {
 } from "firebase/firestore";
 
 import { db } from "../firebase";
+import {
+  restGetDocument,
+  withTimeout,
+} from "../services/firestoreRest";
 import { useLanguage } from "./LanguageContext";
 import { translations } from "../translations";
 
@@ -363,7 +367,10 @@ export function StoreProvider({
         );
 
         const snapshot =
-          await getDoc(ref);
+          await withTimeout(
+            getDoc(ref),
+            7000
+          );
 
         if (snapshot.exists()) {
           const data =
@@ -422,9 +429,46 @@ export function StoreProvider({
         );
 
         /*
-         * Keep default settings
-         * if Firestore fails.
+         * قناة Firestore المباشرة فشلت،
+         * فبنجرب نقرأ الإعدادات من
+         * واجهة REST قبل ما نرجع
+         * للإعدادات الافتراضية.
          */
+
+        try {
+          const restData =
+            await restGetDocument(
+              "settings/site"
+            );
+
+          if (restData) {
+            const loadedSettings: StoreSettings =
+              {
+                ...defaultSettings,
+                ...(restData as Partial<StoreSettings>),
+
+                shippingRates: {
+                  ...defaultShippingRates,
+                  ...((restData.shippingRates as
+                    | Partial<ShippingRates>
+                    | undefined) ?? {}),
+                },
+              };
+
+            setSettings(loadedSettings);
+
+            writeSettingsCache(
+              loadedSettings
+            );
+
+            return;
+          }
+        } catch (restError) {
+          console.error(
+            "Settings REST fallback failed:",
+            restError
+          );
+        }
 
         setSettings(
           defaultSettings
