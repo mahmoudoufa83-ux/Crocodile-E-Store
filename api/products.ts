@@ -30,7 +30,7 @@ const PRODUCTS_COLLECTION =
   `${DOCS}/products?pageSize=300&key=${API_KEY}`;
 
 /* المستند بيتجدد كل 6 ساعات كحد أقصى */
-const MAX_AGE_MS = 6 * 60 * 60 * 1000;
+const MAX_AGE_MS = 30 * 60 * 1000;
 
 type Field = Record<string, unknown>;
 
@@ -272,7 +272,7 @@ export default async function handler(
   response.setHeader(
     "Cache-Control",
     source === "collection"
-      ? "public, s-maxage=21600, stale-while-revalidate=86400"
+      ? "public, s-maxage=1800, stale-while-revalidate=86400"
       : source === "snapshot"
         ? "public, s-maxage=300, stale-while-revalidate=86400"
         : "public, s-maxage=60, stale-while-revalidate=86400"
