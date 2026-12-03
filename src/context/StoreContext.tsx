@@ -138,55 +138,55 @@ const defaultShippingRates: ShippingRates = {
 
   Giza: 50,
 
-  Alexandria: 70,
+  Alexandria: 130,
 
-  Qalyubia: 60,
+  Qalyubia: 130,
 
-  Dakahlia: 75,
+  Dakahlia: 130,
 
-  Sharqia: 70,
+  Sharqia: 130,
 
-  Gharbia: 70,
+  Gharbia: 130,
 
-  Monufia: 70,
+  Monufia: 130,
 
-  Beheira: 75,
+  Beheira: 130,
 
-  KafrElSheikh: 75,
+  KafrElSheikh: 130,
 
-  Damietta: 80,
+  Damietta: 130,
 
-  PortSaid: 80,
+  PortSaid: 130,
 
-  Ismailia: 75,
+  Ismailia: 130,
 
-  Suez: 80,
+  Suez: 130,
 
-  NorthSinai: 100,
+  NorthSinai: 130,
 
-  SouthSinai: 120,
+  SouthSinai: 130,
 
-  Fayoum: 75,
+  Fayoum: 130,
 
-  BeniSuef: 80,
+  BeniSuef: 130,
 
-  Minya: 90,
+  Minya: 130,
 
-  Assiut: 95,
+  Assiut: 130,
 
-  Sohag: 100,
+  Sohag: 130,
 
-  Qena: 105,
+  Qena: 130,
 
-  Luxor: 110,
+  Luxor: 130,
 
-  Aswan: 120,
+  Aswan: 130,
 
-  RedSea: 120,
+  RedSea: 130,
 
   NewValley: 130,
 
-  Matrouh: 120,
+  Matrouh: 130,
 };
 
 /*
@@ -230,7 +230,13 @@ const defaultSettings: StoreSettings = {
     "Returns and exchanges are accepted according to our store return policy. Products must be returned in their original condition.",
 
   shippingPolicy:
-    "Shipping fees are calculated according to the customer's governorate and are displayed before placing the order.",
+    "سياسة الشحن\n" +
+    "- بنشحن لكل محافظات مصر.\n" +
+    "- مصاريف الشحن بتحسب حسب محافظتك وبتظهرلك بوضوح قبل ما تكمل الطلب، ومفيش أي رسوم مخفية.\n" +
+    "- القاهرة والجيزة: 50 جنيه. باقي المحافظات: 130 جنيه.\n" +
+    "- الدفع عند الاستلام في المحافظات: بيضيف 130 جنيه رسوم تحصيل بتاخدها شركة الشحن فوق تكلفة الشحن، وبتظهرلك في ملخص الطلب قبل التأكيد. الدفع بإنستا باي من غير رسوم تحصيل.\n" +
+    "- مدة التوصيل من يوم لـ 3 أيام عمل حسب المحافظة.\n" +
+    "- للمحلات والشركات: متاح أسعار جملة وشحن للكميات، وفواتير إلكترونية وضريبية مع كل طلب. كلمنا واتساب على 01025864809.",
 
   termsAndConditions:
     "By placing an order, the customer agrees to the store's terms and conditions.",
