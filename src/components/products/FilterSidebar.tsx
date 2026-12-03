@@ -1,4 +1,7 @@
+import { useMemo } from "react";
+
 import { useFilter } from "../../context/FilterContext";
+import { useProducts } from "../../context/ProductContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../translations";
 import "../../styles/FilterSidebar.css";
@@ -68,6 +71,43 @@ function FilterSidebar({ open, onClose }: { open: boolean; onClose: () => void }
   const { language } = useLanguage();
   const t = translations[language];
 
+  const { products } = useProducts();
+
+  /*
+   * الماركات بتتبني من المنتجات نفسها،
+   * عشان أي ماركة جديدة تنزل تظهر في
+   * الفلتر لوحدها من غير تعديل كود.
+   */
+  const brandOptions = useMemo(() => {
+    const brands = new Map<
+      string,
+      { label: string; count: number }
+    >();
+
+    products.forEach((product) => {
+      const name = (product.brand || "").trim();
+
+      if (!name) return;
+
+      const key = name.toLowerCase();
+
+      const current = brands.get(key);
+
+      if (current) {
+        current.count += 1;
+      } else {
+        brands.set(key, { label: name, count: 1 });
+      }
+    });
+
+    return [...brands.entries()]
+      .sort((a, b) => b[1].count - a[1].count)
+      .map(([key, info]) => ({
+        value: key,
+        label: info.label,
+      }));
+  }, [products]);
+
   return (
     <>
       {open && <div className="filter-backdrop" onClick={onClose} aria-hidden="true" />}
@@ -104,6 +144,7 @@ function FilterSidebar({ open, onClose }: { open: boolean; onClose: () => void }
             { value: "Printers", label: t.products.printers },
             { value: "Ink", label: t.products.ink },
             { value: "Toner", label: t.products.toner },
+            { value: "Ribbon", label: t.products.ribbon },
           ]}
         />
 
@@ -114,10 +155,7 @@ function FilterSidebar({ open, onClose }: { open: boolean; onClose: () => void }
           onChange={setBrand}
           options={[
             { value: "All", label: t.products.all },
-            { value: "HP", label: "HP" },
-            { value: "Canon", label: "Canon" },
-            { value: "Epson", label: "Epson" },
-            { value: "Brother", label: "Brother" },
+            ...brandOptions,
           ]}
         />
 

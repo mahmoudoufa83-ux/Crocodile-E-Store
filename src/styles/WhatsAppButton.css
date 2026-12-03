@@ -186,9 +186,19 @@
 @media (max-width:768px) {
 
   .floating-contact {
-    right: 18px;
-    bottom: 18px;
+    right: 14px;
+    bottom: 14px;
     gap: 10px;
+  }
+
+  /*
+   * على الموبايل بنسيب واتساب بس،
+   * لأن الزرارين كانوا بيغطوا المحتوى
+   * وزرار تأكيد الطلب في الشيك أوت.
+   */
+
+  .floating-contact-btn.facebook {
+    display: none;
   }
 
   .floating-contact-btn {

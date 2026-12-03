@@ -662,6 +662,16 @@ function ProductDetails() {
                 </div>
               )}
 
+            {/* =========================
+                TRUST LINES
+            ========================== */}
+
+            <div className="product-reassurance">
+              <span>{t.product.deliveryLine}</span>
+              <span>{t.product.returnsLine}</span>
+              <span>{t.product.paymentLine}</span>
+            </div>
+
             {product.description?.trim() && (
               <p className="description">
                 {product.description.trim()}

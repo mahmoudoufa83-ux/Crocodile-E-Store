@@ -56,6 +56,20 @@
 
 }
 
+.checkout-form .field-label{
+
+    display:block;
+
+    margin:0 0 7px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    color:#3d4f42;
+
+}
+
 .checkout-form input:focus,
 
 .checkout-form select:focus{
@@ -215,4 +229,16 @@ grid-template-columns:1fr;
   line-height: 1.7;
   color: #14532d;
   margin-top: 10px;
+}
+
+/* =========================
+   MOBILE: مساحة تحت الصفحة
+   عشان زرار واتساب العايم
+   م يغطيش زرار تأكيد الطلب
+========================= */
+
+@media (max-width: 768px) {
+  .checkout-page {
+    padding-bottom: 96px;
+  }
 }

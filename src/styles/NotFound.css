@@ -1,0 +1,153 @@
+/* =========================
+   404 PAGE
+========================= */
+
+.not-found-page {
+  min-height: 60vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 60px 20px;
+}
+
+.not-found-card {
+  max-width: 560px;
+  width: 100%;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border: 1px solid #e3efe4;
+  border-radius: 18px;
+
+  padding: 48px 32px;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+.not-found-code {
+  display: inline-block;
+
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+
+  color: #5aa860;
+
+  letter-spacing: 2px;
+}
+
+.not-found-card h1 {
+  margin: 14px 0 10px;
+
+  font-size: 26px;
+
+  color: #1f3d24;
+}
+
+.not-found-card p {
+  margin: 0 auto;
+
+  max-width: 420px;
+
+  font-size: 15px;
+  line-height: 1.9;
+
+  color: #5c6b5f;
+}
+
+.not-found-actions {
+  margin-top: 28px;
+
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.not-found-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 170px;
+
+  padding: 12px 22px;
+
+  border-radius: 12px;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+}
+
+.not-found-btn.primary {
+  background: #5aa860;
+  color: #ffffff;
+}
+
+.not-found-btn.primary:hover {
+  background: #4d9753;
+  transform: translateY(-2px);
+}
+
+.not-found-btn.ghost {
+  background: transparent;
+  color: #2f5c36;
+
+  border: 1px solid #cfe3d1;
+}
+
+.not-found-btn.ghost:hover {
+  background: #f2f8f3;
+  transform: translateY(-2px);
+}
+
+html.dark .not-found-card {
+  background: #16221a;
+  border-color: #26382a;
+}
+
+html.dark .not-found-card h1 {
+  color: #e8f3ea;
+}
+
+html.dark .not-found-card p {
+  color: #a9bbac;
+}
+
+html.dark .not-found-btn.ghost {
+  color: #cfe6d2;
+  border-color: #2f4a35;
+}
+
+html.dark .not-found-btn.ghost:hover {
+  background: #1d2c21;
+}
+
+@media (max-width: 480px) {
+  .not-found-page {
+    padding: 36px 16px;
+  }
+
+  .not-found-card {
+    padding: 34px 20px;
+  }
+
+  .not-found-code {
+    font-size: 52px;
+  }
+
+  .not-found-btn {
+    width: 100%;
+  }
+}

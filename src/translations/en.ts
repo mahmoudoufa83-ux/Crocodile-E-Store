@@ -106,6 +106,7 @@ const en = {
     printers: "Printers",
     toner: "Toner",
     ink: "Ink",
+    ribbon: "Ribbon",
     brand: "Brand",
     price: "Price",
     stock: "Stock",
@@ -165,8 +166,20 @@ const en = {
       "Product from {brand} - check the specs and compatibility listed on this page. Suitable for offices and home use.",
     recommendedForYou: "RECOMMENDED FOR YOU",
     youMayAlsoLike: "You May Also Like",
+    deliveryLine: "Delivery in 1-3 working days across Egypt",
+    returnsLine: "14-day returns from delivery",
+    paymentLine: "Cash on delivery or InstaPay transfer",
     recentlyViewedSpan: "RECENTLY VIEWED",
     recentlyViewedTitle: "Your Recently Viewed Products",
+  },
+
+  notFound: {
+    code: "404",
+    title: "Page Not Found",
+    message:
+      "The link you opened does not exist or has moved. Continue from the products page or go back home.",
+    products: "Browse Products",
+    home: "Home",
   },
 
   cart: {

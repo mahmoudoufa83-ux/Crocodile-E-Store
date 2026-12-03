@@ -865,3 +865,50 @@
   font-weight: 600;
   margin: 0;
 }
+
+/* =========================
+   TRUST LINES (تحت السعر)
+========================= */
+
+.product-reassurance {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+
+  margin: 14px 0 18px;
+}
+
+.product-reassurance span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 7px 12px;
+
+  border-radius: 999px;
+
+  background: #f1f8f2;
+  border: 1px solid #d9ecdc;
+
+  font-size: 13px;
+  color: #2f5c36;
+}
+
+.product-reassurance span::before {
+  content: "✔";
+  font-size: 11px;
+  color: #4f9a55;
+}
+
+html.dark .product-reassurance span {
+  background: #1b2a1f;
+  border-color: #2c4433;
+  color: #cfe6d2;
+}
+
+@media (max-width: 480px) {
+  .product-reassurance span {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}

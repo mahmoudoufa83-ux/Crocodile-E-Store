@@ -418,7 +418,15 @@ function Checkout() {
             {t.checkout.billingDetails}
           </h2>
 
+          <label
+            className="field-label"
+            htmlFor="checkout-name"
+          >
+            {t.checkout.name}
+          </label>
+
           <input
+            id="checkout-name"
             type="text"
             placeholder={t.checkout.name}
             value={customerName}
@@ -431,7 +439,15 @@ function Checkout() {
             autoComplete="name"
           />
 
+          <label
+            className="field-label"
+            htmlFor="checkout-email"
+          >
+            {t.checkout.email}
+          </label>
+
           <input
+            id="checkout-email"
             type="email"
             placeholder={t.checkout.email}
             value={email}
@@ -444,7 +460,15 @@ function Checkout() {
             autoComplete="email"
           />
 
+          <label
+            className="field-label"
+            htmlFor="checkout-phone"
+          >
+            {t.checkout.phone}
+          </label>
+
           <input
+            id="checkout-phone"
             type="text"
             placeholder={t.checkout.phone}
             value={phone}
@@ -461,7 +485,15 @@ function Checkout() {
               GOVERNORATE
           ========================== */}
 
+          <label
+            className="field-label"
+            htmlFor="checkout-city"
+          >
+            {t.checkout.selectGovernorate}
+          </label>
+
           <select
+            id="checkout-city"
             value={city}
             onChange={(e) =>
               setCity(
@@ -583,7 +615,15 @@ function Checkout() {
             </option>
           </select>
 
+          <label
+            className="field-label"
+            htmlFor="checkout-address"
+          >
+            {t.checkout.address}
+          </label>
+
           <input
+            id="checkout-address"
             type="text"
             placeholder={t.checkout.address}
             value={address}
@@ -600,7 +640,15 @@ function Checkout() {
               PAYMENT
           ========================== */}
 
+          <label
+            className="field-label"
+            htmlFor="checkout-payment"
+          >
+            {t.checkout.paymentMethod}
+          </label>
+
           <select
+            id="checkout-payment"
             value={paymentMethod}
             onChange={(e) =>
               setPaymentMethod(

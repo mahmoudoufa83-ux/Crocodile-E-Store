@@ -27,6 +27,7 @@ const Wishlist = lazy(() => import("./pages/Wishlist"));
 
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const Checkout = lazy(() => import("./pages/Checkout"));
 const OrderSuccess = lazy(() => import("./pages/OrderSuccess"));
@@ -301,6 +302,12 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        {/* =========================
+            404
+        ========================== */}
+
+        <Route path="*" element={<NotFound />} />
 
       </Routes>
       </Suspense>

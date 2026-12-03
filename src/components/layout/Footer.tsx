@@ -2,7 +2,7 @@ import "../../styles/Footer.css";
 
 import {
   FaFacebookF,
-  FaLinkedinIn,
+  FaInstagram,
   FaPhoneAlt,
   FaEnvelope,
   FaMapMarkerAlt,
@@ -68,9 +68,16 @@ function Footer() {
               </a>
             )}
 
-            <a href="#" aria-label="LinkedIn">
-              <FaLinkedinIn />
-            </a>
+            {settings.instagram && (
+              <a
+                href={settings.instagram}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+              >
+                <FaInstagram />
+              </a>
+            )}
 
           </div>
         </div>
@@ -94,11 +101,15 @@ function Footer() {
             </li>
 
             <li>
-              <a href="/">{t.navbar.categories}</a>
+              <a href="/#categories">
+                {t.navbar.categories}
+              </a>
             </li>
 
             <li>
-              <a href="/">{t.navbar.about}</a>
+              <a href="/#wholesale">
+                {t.navbar.about}
+              </a>
             </li>
 
             <li>
