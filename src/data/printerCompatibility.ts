@@ -78,6 +78,7 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       brand: "HP",
       code: "89A",
       printers: [
+        "LaserJet E52645",
         "LaserJet Enterprise M507dn",
         "LaserJet Enterprise M507n",
         "LaserJet Enterprise M507x",
@@ -87,25 +88,27 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
         "LaserJet Enterprise Flow MFP M528z",
       ],
       source:
-        "https://www.hp.com/us-en/shop/pdp/hp-89a-black-original-laserjet-toner-cartridge",
+        "https://www.hp.com/sa-en/products/ink-toner/product-details/21972763",
     },
 
     {
       brand: "HP",
       code: "85A",
       printers: [
+        "LaserJet Pro P1109",
         "LaserJet Pro P1102w",
         "LaserJet Pro M1212nf",
         "LaserJet Pro M1217nfw",
       ],
       source:
-        "https://www.hp.com/us-en/shop/pdp/hp-laserjet-85a-black-toner-cartridge-ce285a-ce285a",
+        "https://www.hp.com/za-en/products/ink-toner/product-details/4080236",
     },
 
     {
       brand: "HP",
       code: "410A",
       printers: [
+        "Color LaserJet Pro M377",
         "Color LaserJet Pro M452dn",
         "Color LaserJet Pro M452dw",
         "Color LaserJet Pro M452nw",
@@ -114,7 +117,7 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
         "Color LaserJet Pro MFP M477fnw",
       ],
       source:
-        "https://www.hp.com/us-en/shop/pdp/hp-410a-black-original-laserjet-toner-cartridge",
+        "https://www.hp.com/sa-en/products/ink-toner/product-details/8610926",
     },
 
     {
@@ -358,7 +361,7 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
         "OfficeJet Pro 8730",
       ],
       source:
-        "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/9764170",
+        "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/9764168",
     },
     {
       brand: "HP",
