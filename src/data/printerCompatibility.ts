@@ -285,4 +285,183 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       source:
         "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/34914171",
     },
+
+    {
+      brand: "HP",
+      code: "47",
+      printers: [
+        "DeskJet Ink Advantage 4975",
+        "DeskJet Ink Advantage 4976",
+        "DeskJet Ultra Ink Advantage 4800",
+        "DeskJet Ultra Ink Advantage 4925",
+        "DeskJet Ultra Ink Advantage 4926",
+        "DeskJet Ultra Ink Advantage 4927",
+        "DeskJet Ultra Ink Advantage 4928",
+        "DeskJet Ultra Ink Advantage 4929",
+        "DeskJet Ultra Ink Advantage 4977",
+        "DeskJet Ultra Ink Advantage 4978",
+      ],
+      source:
+        "https://www.hp.com/ph-en/products/ink-toner/product-details/2100944831",
+    },
+    {
+      brand: "HP",
+      code: "651",
+      printers: [
+        "OfficeJet 202",
+      ],
+      source:
+        "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/7919039",
+    },
+    {
+      brand: "HP",
+      code: "652",
+      printers: [
+        "DeskJet Ink Advantage 3775",
+        "DeskJet Ink Advantage 3788",
+        "DeskJet Ink Advantage 3789",
+        "DeskJet Ink Advantage 3790",
+        "DeskJet Ink Advantage 3835",
+        "DeskJet Ink Advantage 4535",
+        "DeskJet Ink Advantage 5075",
+      ],
+      source:
+        "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/7651802",
+    },
+    {
+      brand: "HP",
+      code: "912",
+      printers: [
+        "OfficeJet 8010e",
+        "OfficeJet 8012",
+        "OfficeJet 8014",
+        "OfficeJet 8015",
+        "OfficeJet Pro 8020e",
+        "OfficeJet Pro 8022",
+        "OfficeJet Pro 8023",
+        "OfficeJet Pro 8024",
+        "OfficeJet Pro 8025",
+      ],
+      source:
+        "https://www.hp.com/ie-en/products/ink-toner/product-details/22665849",
+    },
+    {
+      brand: "HP",
+      code: "953",
+      printers: [
+        "OfficeJet Pro 7720",
+        "OfficeJet Pro 7730",
+        "OfficeJet Pro 7740",
+        "OfficeJet Pro 8210",
+        "OfficeJet Pro 8720",
+        "OfficeJet Pro 8730",
+      ],
+      source:
+        "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/9764170",
+    },
+    {
+      brand: "HP",
+      code: "963",
+      printers: [
+        "OfficeJet Pro 9010",
+        "OfficeJet Pro 9012",
+        "OfficeJet Pro 9014",
+        "OfficeJet Pro 9015",
+        "OfficeJet Pro 9015e",
+        "OfficeJet Pro 9016",
+        "OfficeJet Pro 9019",
+        "OfficeJet Pro 9020",
+        "OfficeJet Pro 9022",
+        "OfficeJet Pro 9025",
+        "OfficeJet Pro 9025e",
+      ],
+      source:
+        "https://www.hp.com/ie-en/products/ink-toner/product-details/22665836",
+    },
+    {
+      brand: "HP",
+      code: "973",
+      printers: [
+        "PageWide P55250",
+        "PageWide Pro 452",
+        "PageWide Pro 477",
+      ],
+      source:
+        "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/7843832",
+    },
+    {
+      brand: "HP",
+      code: "117A",
+      printers: [
+        "Laser 150",
+        "Laser 178",
+        "Laser 179",
+      ],
+      source:
+        "https://www.hp.com/ie-en/products/ink-toner/product-details/25101546",
+    },
+    {
+      brand: "HP",
+      code: "201A",
+      printers: [
+        "LaserJet Pro M252",
+        "LaserJet Pro M274",
+      ],
+      source:
+        "https://www.hp.com/sa-en/products/ink-toner/product-details/6888240",
+    },
+    {
+      brand: "HP",
+      code: "203A",
+      printers: [
+        "LaserJet Pro M254",
+        "LaserJet Pro M280",
+        "LaserJet Pro M281",
+      ],
+      source:
+        "https://www.hp.com/ie-en/products/ink-toner/product-details/12780066",
+    },
+    {
+      brand: "HP",
+      code: "205A",
+      printers: [
+        "LaserJet Pro M180",
+        "LaserJet Pro M181",
+      ],
+      source:
+        "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/12780092",
+    },
+    {
+      brand: "HP",
+      code: "207A",
+      printers: [
+        "LaserJet Pro M255",
+        "LaserJet Pro M282",
+        "LaserJet Pro M283",
+      ],
+      source:
+        "https://www.hp.com/emea_africa-en/products/ink-toner/product-details/30356171",
+    },
+    {
+      brand: "HP",
+      code: "212A",
+      printers: [
+        "LaserJet Enterprise M554",
+        "LaserJet Enterprise M555",
+        "LaserJet Enterprise M578",
+      ],
+      source:
+        "https://www.hp.com/emea_middle_east-en/products/ink-toner/product-details/33312562",
+    },
+    {
+      brand: "HP",
+      code: "415A",
+      printers: [
+        "LaserJet Enterprise M455",
+        "LaserJet Enterprise M480",
+        "LaserJet Pro M479",
+      ],
+      source:
+        "https://www.hp.com/ie-en/products/ink-toner/product-details/21959592",
+    },
   ];

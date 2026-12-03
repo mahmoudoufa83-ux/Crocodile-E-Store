@@ -876,9 +876,24 @@ function productsForCartridges(
         return false;
       }
 
-      return text.includes(
-        ` ${normalize(cartridge.code)} `
+      const code = normalize(
+        cartridge.code
       );
+
+      /*
+       * "953" في الجدول و"953XL" في
+       * اسم المنتج: نفس الخرطوشة.
+       */
+      return text
+        .split(" ")
+        .some(
+          (word) =>
+            word === code ||
+            (word.startsWith(code) &&
+              /^(a|x|l|xl|xxl|xc|ac)$/.test(
+                word.slice(code.length)
+              ))
+        );
     });
   });
 }
