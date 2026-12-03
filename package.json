@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/build-catalog-snapshot.mjs || true && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "prebuild": "node scripts/gen-sitemap.mjs"

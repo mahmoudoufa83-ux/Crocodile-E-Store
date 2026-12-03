@@ -264,9 +264,18 @@ export default async function handler(
     return;
   }
 
+  /*
+   * قراءة المستند رخيصة، فبنسمح
+   * بتحديث سريع. إعادة البناء من
+   * المنتجات غالية، فبتتخزن 6 ساعات.
+   */
   response.setHeader(
     "Cache-Control",
-    "public, s-maxage=60, stale-while-revalidate=86400"
+    source === "collection"
+      ? "public, s-maxage=21600, stale-while-revalidate=86400"
+      : source === "snapshot"
+        ? "public, s-maxage=300, stale-while-revalidate=86400"
+        : "public, s-maxage=60, stale-while-revalidate=86400"
   );
 
   response.status(200).json({
