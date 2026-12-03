@@ -1,0 +1,94 @@
+/* =========================
+   PRODUCT SKELETON
+========================= */
+
+.product-skeleton {
+  background: #ffffff;
+
+  border: 1px solid #eef3ef;
+  border-radius: 16px;
+
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-height: 330px;
+}
+
+.skeleton-image,
+.skeleton-line,
+.skeleton-price {
+  background: linear-gradient(
+    90deg,
+    #eef2ef 25%,
+    #f7faf8 37%,
+    #eef2ef 63%
+  );
+
+  background-size: 400% 100%;
+
+  animation: skeleton-shimmer 1.4s ease infinite;
+
+  border-radius: 8px;
+}
+
+.skeleton-image {
+  height: 170px;
+}
+
+.skeleton-line {
+  height: 14px;
+}
+
+.skeleton-line.short {
+  width: 35%;
+}
+
+.skeleton-line.medium {
+  width: 65%;
+}
+
+.skeleton-price {
+  height: 20px;
+  width: 45%;
+
+  margin-top: auto;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+html.dark .product-skeleton {
+  background: #16221a;
+  border-color: #26382a;
+}
+
+html.dark .skeleton-image,
+html.dark .skeleton-line,
+html.dark .skeleton-price {
+  background: linear-gradient(
+    90deg,
+    #1d2c21 25%,
+    #24382a 37%,
+    #1d2c21 63%
+  );
+
+  background-size: 400% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-image,
+  .skeleton-line,
+  .skeleton-price {
+    animation: none;
+  }
+}

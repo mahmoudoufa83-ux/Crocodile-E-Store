@@ -22,6 +22,7 @@ import {
   isLocalCity,
 } from "../lib/shipping";
 import { translations } from "../translations";
+import { saveLocalOrder } from "../utils/localOrders";
 
 function Checkout() {
   const { language, isArabic } = useLanguage();
@@ -284,7 +285,7 @@ function Checkout() {
         );
       }
 
-      await addOrder({
+      const orderId = await addOrder({
         customerName:
           customerName.trim(),
 
@@ -347,14 +348,43 @@ function Checkout() {
        * successful order creation.
        */
 
+      /*
+       * بنحفظ ملخص الطلب على الجهاز
+       * عشان الزائر يقدر يشوف رقم
+       * الطلب بعد كده من صفحة
+       * "تتبع الطلب" من غير حساب.
+       */
+
+      const orderItems = cart.map((item) => ({
+        id: item.id,
+        name: item.name,
+        quantity: item.quantity,
+        price: item.price,
+      }));
+
+      saveLocalOrder({
+        id: orderId,
+        date: new Date().toISOString(),
+        total: finalTotal,
+        paymentMethod,
+        city,
+        items: orderItems,
+      });
+
       clearCart();
 
       navigate("/order-success", {
         state: {
+          orderId,
           paymentMethod,
           finalTotal,
           shippingCost,
           collectionFee,
+          items: orderItems.map((item) => ({
+            id: item.id,
+            name: item.name,
+            quantity: item.quantity,
+          })),
         },
       });
 

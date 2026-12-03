@@ -28,6 +28,7 @@ const Wishlist = lazy(() => import("./pages/Wishlist"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const TrackOrder = lazy(() => import("./pages/TrackOrder"));
 
 const Checkout = lazy(() => import("./pages/Checkout"));
 const OrderSuccess = lazy(() => import("./pages/OrderSuccess"));
@@ -301,6 +302,15 @@ function App() {
               <AdminSettings />
             </ProtectedRoute>
           }
+        />
+
+        {/* =========================
+            TRACK ORDER
+        ========================== */}
+
+        <Route
+          path="/track"
+          element={<TrackOrder />}
         />
 
         {/* =========================

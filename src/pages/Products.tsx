@@ -3,6 +3,7 @@ import "../styles/ProductPage.css";
 import { useEffect, useMemo, useState } from "react";
 
 import ProductCard from "../components/common/ProductCard";
+import ProductSkeleton from "../components/common/ProductSkeleton";
 import FilterSidebar from "../components/products/FilterSidebar";
 import Reveal from "../components/common/Reveal";
 
@@ -19,7 +20,7 @@ function Products() {
   const t = translations[language];
   const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useSearch();
-  const { products } = useProducts();
+  const { products, loading } = useProducts();
 
   const {
     category,
@@ -355,6 +356,29 @@ function Products() {
     );
   }
 
+  /*
+   * عرض المنتجات على دفعات عشان
+   * الصفحة متبقاش تقيلة على الموبايل
+   * (216 منتج مرة واحدة).
+   */
+
+  const [visibleCount, setVisibleCount] =
+    useState(24);
+
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [
+    category,
+    brand,
+    sort,
+    maxPrice,
+    inStock,
+    keyword,
+  ]);
+
+  const visibleProducts =
+    filteredProducts.slice(0, visibleCount);
+
   return (
     <section className="products-page">
       <div className="products-layout">
@@ -403,8 +427,10 @@ function Products() {
 
           <div className="products-grid">
 
-            {filteredProducts.length > 0 ? (
-              filteredProducts.map(
+            {loading && products.length === 0 ? (
+              <ProductSkeleton count={8} />
+            ) : filteredProducts.length > 0 ? (
+              visibleProducts.map(
                 (product, index) => (
                   <Reveal
                     key={product.id}
@@ -433,6 +459,23 @@ function Products() {
             )}
 
           </div>
+
+          {filteredProducts.length >
+            visibleCount && (
+            <div className="load-more-wrap">
+              <button
+                type="button"
+                className="load-more-btn"
+                onClick={() =>
+                  setVisibleCount(
+                    (count) => count + 24
+                  )
+                }
+              >
+                {t.products.loadMore}
+              </button>
+            </div>
+          )}
 
         </div>
 

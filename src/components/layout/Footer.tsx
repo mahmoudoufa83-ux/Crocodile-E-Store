@@ -130,6 +130,12 @@ function Footer() {
           <ul>
 
             <li>
+              <a href="/track">
+                {t.footer.trackOrder}
+              </a>
+            </li>
+
+            <li>
               <a href="/returns">
                 {t.footer.returnsRefunds}
               </a>

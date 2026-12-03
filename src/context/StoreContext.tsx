@@ -268,6 +268,65 @@ const StoreContext =
  * =========================
  */
 
+/*
+ * =========================
+ * SETTINGS CACHE
+ * =========================
+ *
+ * بنحفظ آخر نسخة من الإعدادات في
+ * المتصفح، عشان الزائر لما يرجع
+ * الموقع يفتح على طول من غير ما
+ * يستنى قراءة قاعدة البيانات.
+ */
+
+const SETTINGS_CACHE_KEY =
+  "crocodile-settings-v1";
+
+function readSettingsCache():
+  StoreSettings | null {
+  try {
+    const raw = localStorage.getItem(
+      SETTINGS_CACHE_KEY
+    );
+
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw);
+
+    if (
+      !parsed ||
+      typeof parsed !== "object"
+    ) {
+      return null;
+    }
+
+    return {
+      ...defaultSettings,
+      ...parsed,
+
+      shippingRates: {
+        ...defaultShippingRates,
+        ...(parsed.shippingRates ?? {}),
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeSettingsCache(
+  settings: StoreSettings
+) {
+  try {
+    localStorage.setItem(
+      SETTINGS_CACHE_KEY,
+      JSON.stringify(settings)
+    );
+  } catch {
+    /* التخزين مش متاح - مش مشكلة */
+  }
+}
+
 export function StoreProvider({
   children,
 }: {
@@ -275,13 +334,18 @@ export function StoreProvider({
 }) {
   const { language } = useLanguage();
   const t = translations[language];
+  const [cachedSettings] =
+    useState<StoreSettings | null>(
+      () => readSettingsCache()
+    );
+
   const [settings, setSettings] =
     useState<StoreSettings>(
-      defaultSettings
+      cachedSettings ?? defaultSettings
     );
 
   const [loading, setLoading] =
-    useState(true);
+    useState(!cachedSettings);
 
   /*
    * =========================
@@ -332,6 +396,10 @@ export function StoreProvider({
           setSettings(
             loadedSettings
           );
+
+          writeSettingsCache(
+            loadedSettings
+          );
         } else {
           /*
            * First time settings
@@ -367,6 +435,21 @@ export function StoreProvider({
     }
 
     loadSettings();
+
+    /*
+     * لو قراءة الإعدادات اتأخرت أكتر
+     * من 6 ثواني، بنفتح الموقع
+     * بالإعدادات المتاحة بدل ما
+     * الزائر يفضل على شاشة التحميل.
+     */
+
+    const timeout = window.setTimeout(
+      () => setLoading(false),
+      6000
+    );
+
+    return () =>
+      window.clearTimeout(timeout);
   }, []);
 
   /*
@@ -389,6 +472,8 @@ export function StoreProvider({
       );
 
       setSettings(data);
+
+      writeSettingsCache(data);
     } catch (error) {
       console.error(
         "Save Error:",

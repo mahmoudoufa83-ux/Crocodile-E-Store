@@ -34,7 +34,7 @@ type OrderContextType = {
 
   addOrder: (
     order: OrderData
-  ) => Promise<void>;
+  ) => Promise<string>;
 
   updateOrderStatus: (
     id: string,
@@ -182,7 +182,7 @@ export function OrderProvider({
 
   async function addOrder(
     order: OrderData
-  ): Promise<void> {
+  ): Promise<string> {
     try {
       /*
        * Products total.
@@ -230,7 +230,7 @@ export function OrderProvider({
        * =========================
        */
 
-      await addDoc(
+      const orderRef = await addDoc(
         collection(db, "orders"),
         {
           ...order,
@@ -285,6 +285,13 @@ export function OrderProvider({
        * =========================
        */
 
+      /*
+       * إشعار تليجرام للطلب الجديد.
+       * لو الإشعار فشل، الطلب نفسه
+       * يفضل محفوظ والعميل مايشوفش خطأ.
+       */
+
+      try {
       await axios.post(
         "https://crocodile-order-api-production.up.railway.app/send-order",
         {
@@ -340,6 +347,12 @@ export function OrderProvider({
             ),
         }
       );
+      } catch (notifyError) {
+        console.error(
+          "Order notification failed",
+          notifyError
+        );
+      }
 
       /*
        * =========================
@@ -356,6 +369,8 @@ export function OrderProvider({
       console.log(
         "✅ Order Saved Successfully"
       );
+
+      return orderRef.id;
     } catch (error) {
       console.error(
         "Order Error:",

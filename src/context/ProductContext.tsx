@@ -32,16 +32,66 @@ type ProductContextType = {
 const ProductContext =
   createContext<ProductContextType | null>(null);
 
+/*
+ * =========================
+ * PRODUCTS CACHE
+ * =========================
+ *
+ * آخر نسخة من المنتجات بتتحفظ في
+ * المتصفح، فالزائر بيرجع يلاقي
+ * المنتجات على طول، والنسخة
+ * الجديدة بتوصل في الخلفية.
+ */
+
+const PRODUCTS_CACHE_KEY =
+  "crocodile-products-v1";
+
+function readProductsCache(): Product[] {
+  try {
+    const raw = localStorage.getItem(
+      PRODUCTS_CACHE_KEY
+    );
+
+    if (!raw) return [];
+
+    const parsed = JSON.parse(raw);
+
+    return Array.isArray(parsed)
+      ? (parsed as Product[])
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeProductsCache(
+  products: Product[]
+) {
+  try {
+    localStorage.setItem(
+      PRODUCTS_CACHE_KEY,
+      JSON.stringify(products)
+    );
+  } catch {
+    /* التخزين مش متاح - مش مشكلة */
+  }
+}
+
 export function ProductProvider({
   children,
 }: {
   children: ReactNode;
 }) {
+  const cachedProducts =
+    useState<Product[]>(() =>
+      readProductsCache()
+    )[0];
+
   const [products, setProducts] =
-    useState<Product[]>([]);
+    useState<Product[]>(cachedProducts);
 
   const [loading, setLoading] =
-    useState(true);
+    useState(cachedProducts.length === 0);
 
   const refreshProducts = useCallback(
     async () => {
@@ -49,11 +99,35 @@ export function ProductProvider({
         const data = await getProducts();
 
         setProducts(data);
+
+        writeProductsCache(data);
       } catch (error) {
         console.error(
           "Failed to load products",
           error
         );
+
+        /*
+         * محاولة تانية بعد ثانيتين لو
+         * أول قراءة فشلت (شبكة بطيئة).
+         */
+
+        try {
+          await new Promise((resolve) =>
+            window.setTimeout(resolve, 2000)
+          );
+
+          const retry = await getProducts();
+
+          setProducts(retry);
+
+          writeProductsCache(retry);
+        } catch (retryError) {
+          console.error(
+            "Products retry failed",
+            retryError
+          );
+        }
       } finally {
         setLoading(false);
       }

@@ -6,6 +6,12 @@ import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../translations";
 
 type SuccessState = {
+  orderId?: string;
+  items?: {
+    id: string | number;
+    name: string;
+    quantity: number;
+  }[];
   paymentMethod?: string;
   finalTotal?: number;
   shippingCost?: number;
@@ -58,6 +64,39 @@ function OrderSuccess() {
             <FaWhatsapp />
             {t.success.sendReceipt}
           </a>
+        </div>
+      )}
+
+      {state.orderId && (
+        <div className="instapay-box">
+          <h2>{t.success.orderNumber}</h2>
+
+          <p className="order-id">{state.orderId}</p>
+
+          <Link
+            to="/track"
+            className="receipt-whatsapp"
+          >
+            {t.success.trackOrder}
+          </Link>
+        </div>
+      )}
+
+      {(state.items ?? []).length > 0 && (
+        <div className="instapay-box">
+          <h2>{t.success.rateTitle}</h2>
+
+          <p>{t.success.rateBody}</p>
+
+          <ul className="rate-list">
+            {(state.items ?? []).map((item) => (
+              <li key={item.id}>
+                <Link to={`/product/${item.id}`}>
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 

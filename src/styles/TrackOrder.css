@@ -1,0 +1,200 @@
+/* =========================
+   TRACK ORDER PAGE
+========================= */
+
+.track-page {
+  padding: 120px 8% 80px;
+  background: #f5f7f5;
+  min-height: 100vh;
+}
+
+.track-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.track-container h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: #1f3d24;
+}
+
+.track-subtitle {
+  margin: 0 0 28px;
+  color: #5c6b5f;
+  line-height: 1.8;
+}
+
+.track-empty {
+  background: #ffffff;
+  border: 1px solid #e6efe8;
+  border-radius: 16px;
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.track-empty p {
+  margin: 0 0 20px;
+  color: #4a5a4d;
+  line-height: 1.9;
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.track-card {
+  background: #ffffff;
+  border: 1px solid #e6efe8;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.track-card header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+
+  border-bottom: 1px dashed #e2ece4;
+}
+
+.track-label {
+  display: block;
+  font-size: 12px;
+  color: #7b8a7e;
+  margin-bottom: 4px;
+}
+
+.track-id {
+  font-size: 16px;
+  color: #1f3d24;
+  word-break: break-all;
+}
+
+.track-date {
+  font-size: 13px;
+  color: #7b8a7e;
+  white-space: nowrap;
+}
+
+.track-items {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.track-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  font-size: 14px;
+}
+
+.track-items a {
+  color: #2f7d3a;
+  text-decoration: none;
+}
+
+.track-items a:hover {
+  text-decoration: underline;
+}
+
+.track-items span {
+  color: #5c6b5f;
+  white-space: nowrap;
+}
+
+.track-totals {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-top: 12px;
+  border-top: 1px dashed #e2ece4;
+
+  font-size: 14px;
+  color: #4a5a4d;
+}
+
+.track-note {
+  margin: 14px 0;
+  font-size: 13px;
+  color: #7b8a7e;
+  line-height: 1.8;
+}
+
+.track-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 22px;
+
+  border-radius: 10px;
+
+  background: #5aa860;
+  color: #ffffff;
+
+  font-weight: 600;
+  font-size: 14px;
+
+  text-decoration: none;
+}
+
+.track-btn.whatsapp {
+  background: #25d366;
+  color: #0b3d1e;
+}
+
+.track-btn:hover {
+  filter: brightness(0.96);
+}
+
+html.dark .track-page {
+  background: #101a13;
+}
+
+html.dark .track-card,
+html.dark .track-empty {
+  background: #16221a;
+  border-color: #26382a;
+}
+
+html.dark .track-container h1,
+html.dark .track-id {
+  color: #e8f3ea;
+}
+
+html.dark .track-subtitle,
+html.dark .track-empty p,
+html.dark .track-items span,
+html.dark .track-totals {
+  color: #a9bbac;
+}
+
+@media (max-width: 768px) {
+  .track-page {
+    padding: 110px 16px 90px;
+  }
+
+  .track-card {
+    padding: 18px;
+  }
+
+  .track-totals {
+    flex-direction: column;
+    gap: 6px;
+  }
+}

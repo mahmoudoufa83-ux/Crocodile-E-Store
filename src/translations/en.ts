@@ -135,6 +135,7 @@ const en = {
       "🚚 Free shipping on all orders for a limited time",
     egp: "EGP",
     unknownBrand: "Unknown",
+    loadMore: "Load more products",
   },
 
   product: {
@@ -304,12 +305,35 @@ const en = {
     instapayBody:
       "Transfer {total} EGP to InstaPay number 01130773629, then send the transfer receipt on WhatsApp so we can start preparing your order.",
     sendReceipt: "Send receipt on WhatsApp",
+    orderNumber: "Your order number",
+    trackOrder: "Track order",
+    rateTitle: "Rate the products you ordered",
+    rateBody:
+      "Your review helps other shoppers choose. Open a product and write your review - it appears after approval.",
+  },
+
+  track: {
+    title: "Track Order",
+    subtitle:
+      "Orders placed from this device. If you have another order number, message us on WhatsApp.",
+    empty:
+      "No orders saved on this device yet. If you ordered from another device, send us the order number on WhatsApp.",
+    orderNumber: "Order number",
+    date: "Date",
+    total: "Total",
+    payment: "Payment",
+    items: "Items",
+    statusNote:
+      "Order status is confirmed on WhatsApp. Tap the button and send us your order number and we will tell you the latest update.",
+    whatsapp: "Ask about this order",
+    shop: "Browse products",
   },
 
   footer: {
     tagline: "Printers, cartridges, toners and office supplies, original and compatible.",
     quickLinks: "Quick Links",
     customerService: "Customer Service",
+    trackOrder: "Track Order",
     contactTitle: "Contact",
     returnsRefunds: "Returns & Refunds",
     termsConditions: "Terms & Conditions",
