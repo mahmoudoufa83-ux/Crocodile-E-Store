@@ -406,6 +406,7 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       code: "201A",
       printers: [
         "Color LaserJet Pro M252",
+        "Color LaserJet Pro M274",
         "Color LaserJet Pro MFP M277",
       ],
       source:
