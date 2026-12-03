@@ -4,6 +4,7 @@ import {
   getDocs,
   deleteDoc,
   doc,
+  setDoc,
   updateDoc,
 } from "firebase/firestore";
 
@@ -85,10 +86,51 @@ export async function getProducts(): Promise<Product[]> {
   }
 }
 
+
+/*
+ * =========================
+ * CATALOG SNAPSHOT
+ * =========================
+ *
+ * بنجمع كل المنتجات في مستند واحد
+ * (catalog/current) بعد أي تعديل من
+ * الأدمن، فالموقع يقرأ قراءة واحدة
+ * بدل 216 ويبقى محدث فورًا.
+ */
+async function refreshCatalogSnapshot() {
+  try {
+    const snapshot = await getDocs(productsRef);
+
+    const items = snapshot.docs.map((document) => ({
+      ...(document.data() as Omit<Product, "id">),
+      id: document.id,
+    }));
+
+    if (!items.length) return;
+
+    await setDoc(doc(db, "catalog", "current"), {
+      updatedAt: Date.now(),
+      count: items.length,
+      items,
+    });
+  } catch (error) {
+    /*
+     * لو القواعد منعت الكتابة، الموقع
+     * لسه بيقرأ من المنتجات نفسها.
+     */
+    console.warn(
+      "Products: catalog snapshot not updated",
+      error
+    );
+  }
+}
+
 export async function addProduct(product: Product) {
   const { id, ...data } = product;
 
   await addDoc(productsRef, data);
+
+  await refreshCatalogSnapshot();
 }
 
 export async function updateProduct(product: Product) {
@@ -98,10 +140,14 @@ export async function updateProduct(product: Product) {
     doc(db, "products", String(id)),
     data
   );
+
+  await refreshCatalogSnapshot();
 }
 
 export async function deleteProduct(id: string | number) {
   await deleteDoc(
     doc(db, "products", String(id))
   );
+
+  await refreshCatalogSnapshot();
 }
