@@ -208,6 +208,186 @@ const haystackCache = new WeakMap<
   string
 >();
 
+/*
+ * =========================
+ * PRINTER MODEL KEYS
+ * =========================
+ *
+ * الزائر بيكتب موديل الطابعة اللي عنده
+ * (M404dn، L3150، HL-L2350DW) وعايز
+ * يشوف الحبر أو التونر اللي يشتغل
+ * عليها، حتى لو الطابعة نفسها مش
+ * موجودة في المتجر.
+ *
+ * بنطلع من كل منتج "مفاتيح موديل" من
+ * الاسم والوصف والمواصفات، وبنقارن
+ * بيها، مع مراعاة إن نفس الموديل
+ * بيتكتب بأشكال مختلفة:
+ *   M404dn / M404 / m404 DN
+ *   HL-L2350DW / HL L2350DW / L2350
+ */
+
+const keyCache = new WeakMap<
+  Product,
+  Set<string>
+>();
+
+function modelKeyVariants(
+  word: string
+): string[] {
+  const variants: string[] = [word];
+
+  /*
+   * موديلات كتير بتنتهي بحروف زيادة
+   * (dn، dw، cdw، n) والعميل بيكتب
+   * الأساس بس.
+   */
+  const base = word.replace(
+    /[a-z]+$/,
+    ""
+  );
+
+  if (
+    base !== word &&
+    base.length >= 3 &&
+    /\d/.test(base)
+  ) {
+    variants.push(base);
+  }
+
+  return variants;
+}
+
+export function modelKeys(
+  text: string
+): Set<string> {
+  const words = normalize(text)
+    .split(" ")
+    .filter(Boolean);
+
+  const keys = new Set<string>();
+
+  words.forEach((word, index) => {
+    const hasLetter = /[a-z]/.test(word);
+    const hasDigit = /\d/.test(word);
+
+    if (
+      !hasDigit ||
+      !hasLetter ||
+      word.length < 3 ||
+      word.length > 16 ||
+      NOISE_CODES.has(word) ||
+      /^\d+x\d+$/.test(word)
+    ) {
+      return;
+    }
+
+    modelKeyVariants(word).forEach((key) =>
+      keys.add(key)
+    );
+
+    /*
+     * "hl l2350dw" -> "hll2350dw"
+     */
+    const next = words[index + 1];
+
+    if (
+      hasLetter &&
+      !hasDigit &&
+      /^[a-z]{1,4}$/.test(word) &&
+      next &&
+      /^\d{2,5}/.test(next)
+    ) {
+      modelKeyVariants(
+        word + next
+      ).forEach((key) => keys.add(key));
+    }
+  });
+
+  return keys;
+}
+
+function productKeys(
+  product: Product
+): Set<string> {
+  const cached = keyCache.get(product);
+
+  if (cached) return cached;
+
+  const text = [
+    product.name,
+    product.description,
+    Array.isArray(product.specs)
+      ? product.specs.join(" ")
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const keys = modelKeys(text);
+
+  keyCache.set(product, keys);
+
+  return keys;
+}
+
+/*
+ * هل مفتاحين بيتكلموا عن نفس الموديل؟
+ * بنقبل التطابق الكامل، أو إن واحد
+ * منهم بداية للتاني بشرط يكون طويل
+ * كفاية (4 حروف) عشان مايحصلش خلط.
+ */
+function sameModel(
+  a: string,
+  b: string
+): boolean {
+  if (a === b) return true;
+
+  const shorter =
+    a.length < b.length ? a : b;
+
+  const longer =
+    a.length < b.length ? b : a;
+
+  return (
+    shorter.length >= 4 &&
+    longer.startsWith(shorter)
+  );
+}
+
+const fullTextCache = new WeakMap<
+  Product,
+  string
+>();
+
+/*
+ * كل نص المنتج (اسم + وصف + مواصفات)
+ * للمقارنة بالموديلات والأرقام.
+ */
+function fullText(product: Product): string {
+  const cached = fullTextCache.get(product);
+
+  if (cached !== undefined) return cached;
+
+  const text = normalize(
+    [
+      product.name,
+      product.brand,
+      product.category,
+      product.description,
+      Array.isArray(product.specs)
+        ? product.specs.join(" ")
+        : "",
+    ]
+      .filter(Boolean)
+      .join(" ")
+  );
+
+  fullTextCache.set(product, text);
+
+  return text;
+}
+
 function productHaystack(
   product: Product
 ): string {
@@ -370,6 +550,59 @@ export function matchesQuery(
 }
 
 /**
+ * نتايج البحث بالموديل + المنتجات اللي
+ * تتركب معاها (الحبر أو التونر بتاعها)
+ * والطابعة نفسها لو موجودة عندنا.
+ */
+function withModelMatches(
+  products: Product[],
+  matched: Product[],
+  relatedLimit: number
+): Product[] {
+  const matchedIds = new Set(
+    matched.map((product) => String(product.id))
+  );
+
+  const keys = new Set<string>();
+
+  matched.forEach((product) => {
+    productKeys(product).forEach((key) =>
+      keys.add(key)
+    );
+  });
+
+  const related: Product[] = [];
+
+  for (const product of products) {
+    if (related.length >= relatedLimit) break;
+
+    if (matchedIds.has(String(product.id))) {
+      continue;
+    }
+
+    const productKeysList = productKeys(product);
+
+    for (const key of productKeysList) {
+      let fits = false;
+
+      for (const wanted of keys) {
+        if (sameModel(wanted, key)) {
+          fits = true;
+          break;
+        }
+      }
+
+      if (fits) {
+        related.push(product);
+        break;
+      }
+    }
+  }
+
+  return [...matched, ...related];
+}
+
+/**
  * Full search: direct matches first, then the
  * products that go with them (a printer's inks and
  * toners, or an ink's printer) matched by model code.
@@ -412,10 +645,108 @@ export function searchProducts(
     });
 
   /*
-   * Nothing matched every word: fall back to
-   * products that match any of them.
+   * Nothing matched every word. Before falling
+   * back to loose word matching, try the printer
+   * model itself: the visitor typed a model like
+   * "HP LaserJet Pro M404dn" or "L2350DW", and the
+   * cartridge that fits it may be listed with the
+   * bare model code.
    */
   if (!scored.length) {
+    const queryKeys = modelKeys(query);
+
+    if (queryKeys.size) {
+      const byModel = products.filter((product) => {
+        const keys = productKeys(product);
+
+        for (const queryKey of queryKeys) {
+          for (const key of keys) {
+            if (sameModel(queryKey, key)) {
+              return true;
+            }
+          }
+        }
+
+        return false;
+      });
+
+      if (byModel.length) {
+        return withModelMatches(
+          products,
+          byModel,
+          relatedLimit
+        );
+      }
+    }
+
+    /*
+     * الموديل ممكن يكون رقم لوحده بعد
+     * البراند: "HP DeskJet 2720"،
+     * "Canon 6030". بنقصر البحث على
+     * نفس البراند وندور على الرقم.
+     */
+    const brands = new Set(
+      products
+        .map((product) =>
+          normalize(product.brand || "")
+        )
+        .filter(Boolean)
+    );
+
+    const queryBrands = tokens.filter(
+      (token) => brands.has(token)
+    );
+
+    const queryNumbers = tokens.filter(
+      (token) => /^\d{2,5}$/.test(token)
+    );
+
+    if (
+      queryBrands.length &&
+      queryNumbers.length
+    ) {
+      const byBrand = products.filter(
+        (product) => {
+          const brand = normalize(
+            product.brand || ""
+          );
+
+          if (!queryBrands.includes(brand)) {
+            return false;
+          }
+
+          const text = fullText(product);
+
+          return queryNumbers.every(
+            (number) => text.includes(number)
+          );
+        }
+      );
+
+      if (byBrand.length) {
+        return withModelMatches(
+          products,
+          byBrand,
+          relatedLimit
+        );
+      }
+    }
+
+    /*
+     * لو البحث فيه موديل واضح (حروف
+     * وأرقام، أو براند + رقم) وملقيناش
+     * حاجة، مانعرضش نتايج عامة ملهاش
+     * علاقة بالموديل.
+     */
+    const hasModelSignal =
+      modelKeys(query).size > 0 ||
+      (queryBrands.length > 0 &&
+        queryNumbers.length > 0);
+
+    if (hasModelSignal) {
+      return [];
+    }
+
     return products
       .map((product) => {
         const haystack =
@@ -495,6 +826,31 @@ export function searchProducts(
       )
     ) {
       related.push(product);
+
+      continue;
+    }
+
+    /*
+     * الموديل ممكن يكون مكتوب في الوصف
+     * أو المواصفات مش في الاسم (زي
+     * "متوافق مع طابعة HP LaserJet M404").
+     */
+    const keys = productKeys(product);
+
+    for (const key of keys) {
+      let fits = false;
+
+      for (const code of codes) {
+        if (sameModel(code, key)) {
+          fits = true;
+          break;
+        }
+      }
+
+      if (fits) {
+        related.push(product);
+        break;
+      }
     }
   }
 
