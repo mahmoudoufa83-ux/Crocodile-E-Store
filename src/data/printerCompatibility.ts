@@ -589,6 +589,7 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       brand: "CANON",
       code: "445",
       printers: [
+        "PIXMA TS3140",
         "PIXMA TS3640",
         "PIXMA TS3440",
         "PIXMA TS304",
@@ -602,6 +603,7 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       brand: "CANON",
       code: "446",
       printers: [
+        "PIXMA TS3140",
         "PIXMA TS3640",
         "PIXMA TS3440",
         "PIXMA TS304",
