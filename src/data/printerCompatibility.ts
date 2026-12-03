@@ -604,4 +604,14 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       source:
         "https://www.canon-europe.com/printers/pixma-ts3640/specifications/",
     },
+    {
+      brand: "CANON",
+      code: "42",
+      printers: [
+        "imageRUNNER 2206",
+        "imageRUNNER 2224N",
+      ],
+      source:
+        "https://www.canon-europe.com/business/products/office-printers/multifunction/black-and-white/imagerunner-2206/specifications/",
+    },
   ];
