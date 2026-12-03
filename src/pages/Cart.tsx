@@ -209,6 +209,10 @@ function Cart() {
 
               </div>
 
+              <p className="cart-note" style={{ fontSize: "13px", opacity: 0.85 }}>
+                {t.cart.codNote}
+              </p>
+
               <button
 
                 className="clear-btn"

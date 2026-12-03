@@ -16,6 +16,11 @@ import { db } from "../firebase";
 
 import { useStore } from "../context/StoreContext";
 import { useLanguage } from "../context/LanguageContext";
+import {
+  COD_COLLECTION_FEE,
+  collectionFeeFor,
+  isLocalCity,
+} from "../lib/shipping";
 import { translations } from "../translations";
 
 function Checkout() {
@@ -93,11 +98,24 @@ function Checkout() {
       ? ((settings.shippingRates as Record<string, number>)[city] ?? 0)
       : 0;
 
+  /*
+   * Cash on delivery in a governorate
+   * adds the courier's collection fee
+   * on top of the shipping cost.
+   */
+  const collectionFee = collectionFeeFor(
+    city,
+    paymentMethod
+  );
+
   const discount = appliedCoupon?.discount ?? 0;
 
   const finalTotal = Math.max(
     0,
-    totalPrice + shippingCost - discount
+    totalPrice +
+      shippingCost +
+      collectionFee -
+      discount
   );
 
   /*
@@ -301,6 +319,14 @@ function Checkout() {
           shippingCost,
 
         /*
+         * Collection fee charged by the
+         * courier for cash on delivery
+         * in governorates.
+         */
+        collectionFee:
+          collectionFee,
+
+        /*
          * Final order total
          */
         finalTotal:
@@ -327,6 +353,8 @@ function Checkout() {
         state: {
           paymentMethod,
           finalTotal,
+          shippingCost,
+          collectionFee,
         },
       });
 
@@ -590,11 +618,32 @@ function Checkout() {
             </option>
           </select>
 
+          {paymentMethod === "Cash On Delivery" &&
+            collectionFee > 0 && (
+              <div className="instapay-note">
+                {t.checkout.collectionFeeNote.replace(
+                  "{fee}",
+                  COD_COLLECTION_FEE.toLocaleString()
+                )}
+              </div>
+            )}
+
           {paymentMethod === "InstaPay" && (
             <div className="instapay-note">
               {t.checkout.instapayNote}
             </div>
           )}
+
+          {paymentMethod === "InstaPay" &&
+            city &&
+            !isLocalCity(city) && (
+              <div className="instapay-note">
+                {t.checkout.instapaySaving.replace(
+                  "{fee}",
+                  COD_COLLECTION_FEE.toLocaleString()
+                )}
+              </div>
+            )}
 
           <button
             className="place-order"
@@ -728,6 +777,25 @@ function Checkout() {
                 : t.checkout.selectForShipping}
             </span>
           </div>
+
+          {collectionFee > 0 && (
+            <div
+              className="summary-total"
+              style={{
+                fontSize: "13px",
+                opacity: 0.85,
+              }}
+            >
+              <h3 style={{ fontSize: "14px" }}>
+                {t.checkout.collectionFee}
+              </h3>
+
+              <span>
+                {collectionFee.toLocaleString()}{" "}
+                {t.products.egp}
+              </span>
+            </div>
+          )}
 
           {discount > 0 && (
             <div

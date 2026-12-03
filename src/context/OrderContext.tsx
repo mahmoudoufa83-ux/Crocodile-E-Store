@@ -134,6 +134,12 @@ export function OrderProvider({
                     0
                 ),
 
+              collectionFee:
+                Number(
+                  firestoreData.collectionFee ??
+                    0
+                ),
+
               finalTotal:
                 Number(
                   firestoreData.finalTotal ??
@@ -198,6 +204,14 @@ export function OrderProvider({
         );
 
       /*
+       * Courier collection fee for
+       * cash on delivery in governorates.
+       */
+
+      const collectionFee =
+        Number(order.collectionFee ?? 0);
+
+      /*
        * Final order total,
        * after coupon discount.
        */
@@ -206,7 +220,8 @@ export function OrderProvider({
         Number(
           order.finalTotal ??
             productsTotal +
-              shippingCost
+              shippingCost +
+              collectionFee
         );
 
       /*
@@ -243,6 +258,13 @@ export function OrderProvider({
            */
 
           shippingCost,
+
+          /*
+           * Collection fee (cash on delivery
+           * in governorates).
+           */
+
+          collectionFee,
 
           /*
            * Final total.

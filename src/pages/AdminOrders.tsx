@@ -63,6 +63,21 @@ function AdminOrders() {
 
               </p>
 
+              {(order.collectionFee ?? 0) > 0 && (
+                <p>
+
+                  <strong>Shipping:</strong>{" "}
+                  {(order.shippingCost ?? 0).toLocaleString()} EGP
+                  {" · "}
+                  <strong>Collection fee:</strong>{" "}
+                  {(order.collectionFee ?? 0).toLocaleString()} EGP
+                  {" · "}
+                  <strong>Paid on delivery:</strong>{" "}
+                  {(order.finalTotal ?? 0).toLocaleString()} EGP
+
+                </p>
+              )}
+
               <p>
 
                 <strong>Status:</strong>{" "}

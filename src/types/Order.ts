@@ -16,6 +16,9 @@ export interface Order {
   // Shipping cost
   shippingCost: number;
 
+  // Courier collection fee for cash on delivery in governorates
+  collectionFee?: number;
+
   // Final total including shipping
   finalTotal: number;
 
@@ -58,6 +61,9 @@ export interface OrderData {
 
   // Shipping cost
   shippingCost: number;
+
+  // Courier collection fee for cash on delivery in governorates
+  collectionFee?: number;
 
   // Final total including shipping, after discount
   finalTotal: number;

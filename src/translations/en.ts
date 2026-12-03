@@ -184,6 +184,8 @@ const en = {
     totalPrice: "Total Price",
     clear: "Clear Cart",
     summary: "Cart Summary",
+    codNote:
+      "Shipping depends on your governorate. Cash on delivery in a governorate adds a 130 EGP courier collection fee; InstaPay has no collection fee.",
   },
 
   wishlist: {
@@ -248,6 +250,11 @@ const en = {
     couponUsed: "This code has reached its usage limit",
     couponMinOrder: "This code applies to orders from {amount} EGP and above",
     discount: "Discount",
+    collectionFee: "Collection fee (cash on delivery)",
+    collectionFeeNote:
+      "Paying cash in a governorate adds a {fee} EGP collection fee charged by the courier, on top of the shipping cost. Paying with InstaPay means shipping only, with no collection fee.",
+    instapaySaving:
+      "InstaPay: you pay shipping only and save the {fee} EGP collection fee.",
     instapay: "InstaPay Transfer",
     instapayNote:
       "Transfer the order total to InstaPay number 01130773629, then place your order and send the transfer receipt on WhatsApp to confirm it.",

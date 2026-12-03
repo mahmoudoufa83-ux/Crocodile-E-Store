@@ -8,6 +8,8 @@ import { translations } from "../translations";
 type SuccessState = {
   paymentMethod?: string;
   finalTotal?: number;
+  shippingCost?: number;
+  collectionFee?: number;
 };
 
 function OrderSuccess() {
@@ -56,6 +58,32 @@ function OrderSuccess() {
             <FaWhatsapp />
             {t.success.sendReceipt}
           </a>
+        </div>
+      )}
+
+      {(state.shippingCost ?? 0) > 0 && (
+        <div className="instapay-box">
+          <h2>{t.checkout.orderSummary}</h2>
+
+          <p>
+            {t.checkout.shipping}:{" "}
+            {(state.shippingCost ?? 0).toLocaleString()}{" "}
+            {t.products.egp}
+          </p>
+
+          {(state.collectionFee ?? 0) > 0 && (
+            <p>
+              {t.checkout.collectionFee}:{" "}
+              {(state.collectionFee ?? 0).toLocaleString()}{" "}
+              {t.products.egp}
+            </p>
+          )}
+
+          <p>
+            {t.checkout.total}:{" "}
+            {(state.finalTotal ?? 0).toLocaleString()}{" "}
+            {t.products.egp}
+          </p>
         </div>
       )}
 
