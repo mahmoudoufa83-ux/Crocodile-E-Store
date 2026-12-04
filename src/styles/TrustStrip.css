@@ -5,9 +5,9 @@
 .trust-strip {
   display: grid;
 
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
 
-  gap: 18px;
+  gap: 14px;
 
   width: 84%;
 
@@ -90,6 +90,44 @@
 
 .trust-text a:hover {
   text-decoration: underline;
+}
+
+/* كارت الجملة زرار، فبنشيل شكل الزرار الافتراضي */
+
+.trust-item-action {
+  font: inherit;
+
+  color: inherit;
+
+  text-align: inherit;
+
+  cursor: pointer;
+
+  border-style: solid;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.trust-item-action:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 16px 30px rgba(20, 83, 45, 0.13);
+}
+
+.trust-item-action .trust-text h3 {
+  text-decoration: underline;
+
+  text-decoration-color: rgba(21, 128, 61, 0.35);
+
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1200px) {
+  .trust-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 1100px) {

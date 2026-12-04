@@ -75,8 +75,12 @@ const en = {
       "No online card payment. Pay on delivery or by InstaPay transfer.",
     trust3Title: "Tax and e-invoices",
     trust3Description:
-      "Every order comes with a tax invoice and an e-invoice.",
-    trust4Title: "Come see us at the shop",
+      "A tax e-invoice can be issued if you need one.",
+    trust5Title: "Wholesale for shops and companies",
+    trust5Description:
+      "If you run a shop, company or office, we have wholesale prices on quantities.",
+    trust5Action: "See the wholesale section",
+    trust4Title: "We are waiting for you at the company",
     trust4Description:
       "21 Sad Zaghloul St, El Sayeda Zeinab, Cairo.",
 
