@@ -818,13 +818,19 @@ function numbersMatch(
 }
 
 /*
- * الموديل اللي الزائر كتبه موجود في
- * قائمة طابعات الخرطوشة؟
+ * جودة التطابق بين رقم كتبه الزائر
+ * وموديل في جدول التوافق:
+ * 3 = نفس الرقم، 2 = نفس الموديل
+ * بالحروف (2365 مع HL-L2365DW)،
+ * 1 = تقريب سيرies (2365 مع
+ * DeskJet 2300). التقريب بيتشال
+ * لو فيه تطابق أحسن، عشان "2365"
+ * ماتجيبش HP 305.
  */
-function printerMatches(
+function numberMatchQuality(
   query: string,
   printer: string
-): boolean {
+): number {
   const queryNumbers = modelNumbers(query);
   const printerNumbers =
     modelNumbers(printer);
@@ -833,7 +839,7 @@ function printerMatches(
     !queryNumbers.length ||
     !printerNumbers.length
   ) {
-    return false;
+    return 0;
   }
 
   const queryFamilies =
@@ -841,12 +847,6 @@ function printerMatches(
   const families =
     printerFamilies(printer);
 
-  /*
-   * لو الاتنين فيهم اسم عيلة
-   * (DeskJet / Envy / LaserJet...)
-   * لازم يتفقوا، عشان "6030" في
-   * Envy مش "6030" في DeskJet.
-   */
   if (
     queryFamilies.size &&
     families.size
@@ -857,18 +857,58 @@ function printerMatches(
       families.has(family)
     );
 
-    if (!sameFamily) return false;
+    if (!sameFamily) return 0;
   }
 
-  return queryNumbers.some((queryNumber) =>
-    printerNumbers.some((printerNumber) =>
-      numbersMatch(
-        queryNumber,
-        printerNumber
-      )
-    )
-  );
+  let quality = 0;
+
+  queryNumbers.forEach((queryNumber) => {
+    printerNumbers.forEach((printerNumber) => {
+      /*
+       * "W1510A" مش موديل Brother
+       * DCP-1510: حروف الكود لازم تكون
+       * موجودة في موديل الطابعة.
+       */
+      const queryLetters =
+        queryNumber.match(/[a-z]/g) || [];
+
+      const printerLetters = new Set(
+        printerNumber.match(/[a-z]/g) || []
+      );
+
+      if (
+        queryLetters.length &&
+        !queryLetters.every((letter) =>
+          printerLetters.has(letter)
+        )
+      ) {
+        return;
+      }
+
+      if (
+        modelCoreMatch(
+          queryNumber,
+          printerNumber
+        )
+      ) {
+        quality = Math.max(quality, 2);
+        return;
+      }
+
+      if (
+        numbersMatch(
+          queryNumber,
+          printerNumber
+        )
+      ) {
+        quality = Math.max(quality, 1);
+      }
+    });
+  });
+
+  return quality;
 }
+
 
 /* أسماء البراندات زي ما الزائر بيكتبها */
 const BRAND_WORDS: Record<string, string[]> = {
@@ -881,11 +921,13 @@ const BRAND_WORDS: Record<string, string[]> = {
 };
 
 function compatibilityCartridges(
-  query: string
+  query: string,
+  minQuality = 0
 ): { brand: string; code: string }[] {
   const found: {
     brand: string;
     code: string;
+    quality: number;
   }[] = [];
 
   const words = new Set(
@@ -917,20 +959,39 @@ function compatibilityCartridges(
       }
     }
 
-    const matches = entry.printers.some(
-      (printer) =>
-        printerMatches(query, printer)
+    const quality = entry.printers.reduce(
+      (best, printer) =>
+        Math.max(
+          best,
+          numberMatchQuality(query, printer)
+        ),
+      0
     );
 
-    if (matches) {
+    if (quality > 0) {
       found.push({
         brand: entry.brand,
         code: entry.code,
+        quality,
       });
     }
   });
 
-  return found;
+  const best = found.reduce(
+    (top, item) => Math.max(top, item.quality),
+    0
+  );
+
+  return found
+    .filter(
+      (item) =>
+        item.quality === best &&
+        item.quality >= minQuality
+    )
+    .map((item) => ({
+      brand: item.brand,
+      code: item.code,
+    }));
 }
 
 /*
@@ -1001,7 +1062,7 @@ function productsForCartridges(
 const CODE_WORD = /^\d{2,4}[a-z]{0,2}$/;
 
 const CODE_SUFFIX =
-  /^(a|x|l|xl|xxl|xc|ac)$/;
+  /^(a|x|l|xl|xxl|xc|ac|s)$/;
 
 function productNameWords(
   product: Product
@@ -1102,6 +1163,30 @@ function codeExactProducts(
     (product) =>
       brandFits(product, brandKeys) &&
       productNameWords(product).includes(code)
+  );
+}
+
+/*
+ * المنتجات اللي اسمها فيه الموديل ده
+ * بالظبط أو بحروف زيادة (4103 مع
+ * "4103dw").
+ */
+function productsWithNumberInName(
+  products: Product[],
+  code: string,
+  brandKeys: string[]
+): Product[] {
+  return products.filter(
+    (product) =>
+      brandFits(product, brandKeys) &&
+      productNameWords(product).some(
+        (word) =>
+          /\d/.test(word) &&
+          word.length >= 3 &&
+          word.length <= 16 &&
+          (word === code ||
+            modelCoreMatch(word, code))
+      )
   );
 }
 
@@ -1281,6 +1366,87 @@ function printersForCode(
   });
 }
 
+/*
+ * الطابعات نفسها اللي بتشتغل على
+ * الخرطوشة دي، لو بنبيعها.
+ */
+function printerProductsFor(
+  products: Product[],
+  cartridges: {
+    brand: string;
+    code: string;
+  }[]
+): Product[] {
+  if (!cartridges.length) return [];
+
+  const wanted: {
+    brand: string;
+    printer: string;
+  }[] = [];
+
+  PRINTER_COMPATIBILITY.forEach((entry) => {
+    const brand = normalize(entry.brand);
+    const code = normalize(entry.code);
+
+    const hit = cartridges.some(
+      (cartridge) =>
+        normalize(cartridge.brand) === brand &&
+        normalize(cartridge.code) === code
+    );
+
+    if (!hit) return;
+
+    entry.printers.forEach((printer) =>
+      wanted.push({ brand, printer })
+    );
+  });
+
+  if (!wanted.length) return [];
+
+  return products.filter((product) => {
+    const brand = normalize(
+      product.brand || ""
+    );
+
+    const name = normalize(
+      product.name || ""
+    );
+
+    const isPrinter =
+      normalize(product.category || "") ===
+        "printer" ||
+      /\bprinter\b/.test(name);
+
+    if (!isPrinter) return false;
+
+    return wanted.some(
+      (item) =>
+        item.brand === brand &&
+        printerProductMatch(
+          product.name || "",
+          item.printer
+        )
+    );
+  });
+}
+
+/* نفس المنتج مايتكررش في النتيجة */
+function dedupeProducts(
+  products: Product[]
+): Product[] {
+  const seen = new Set<string>();
+
+  return products.filter((product) => {
+    const id = String(product.id);
+
+    if (seen.has(id)) return false;
+
+    seen.add(id);
+
+    return true;
+  });
+}
+
 /**
  * Full search: direct matches first, then the
  * products that go with them (a printer's inks and
@@ -1307,6 +1473,78 @@ export function searchProducts(
     const brandKeys = queryBrandKeys(
       codeInfo.brands
     );
+
+    /*
+     * الزائر كتب رقم الموديل لوحده
+     * ("2365"، "105"، "4020"): الكود
+     * بالظبط الأول، وبعده الخراطيش اللي
+     * بتشتغل على الطابعة اللي رقمها كده
+     * (من جدول التوافق)، وبعدها الطابعة
+     * نفسها لو بنبيعها، وبعدها الكود
+     * بحروف زيادة (105s). أي تطابق
+     * بأرقام جوه رقم أطول (L11050 مع
+     * "105") بيتشال.
+     */
+    if (
+      tokens.length === 1 &&
+      /^\d{3,5}$/.test(tokens[0])
+    ) {
+      const code = codeInfo.codes[0];
+
+      const exact = codeExactProducts(
+        products,
+        code,
+        brandKeys
+      );
+
+      const named = productsWithNumberInName(
+        products,
+        code,
+        brandKeys
+      );
+
+      /*
+       * لو فيه منتج كوده هو الرقم ده
+       * بالظبط، أو موديل بالرقم ده،
+       * التطابق التقريبي (سيرies)
+       * بيتشال، عشان "1000" تجيب
+       * TN 1000 مش HP 12A، و"4103"
+       * تجيب طابعة 4103dw مش HP 305.
+       */
+      const cartridges =
+        compatibilityCartridges(
+          query,
+          exact.length || named.length
+            ? 2
+            : 0
+        );
+
+      const strong = dedupeProducts([
+        ...exact,
+        ...productsForCartridges(
+          products,
+          cartridges
+        ),
+        ...named,
+        ...printerProductsFor(
+          products,
+          cartridges
+        ),
+        ...codeVariantProducts(
+          products,
+          code,
+          brandKeys
+        ),
+      ]);
+
+      if (strong.length) {
+        return withModelMatches(
+          products,
+          strong,
+          relatedLimit
+        );
+      }
+    }
 
     for (const code of codeInfo.codes) {
       const exact = codeExactProducts(
