@@ -18,6 +18,14 @@ const ar = {
     language: "English",
   },
 
+  mobileBar: {
+    home: "الرئيسية",
+    products: "المنتجات",
+    search: "بحث",
+    cart: "السلة",
+    whatsapp: "واتساب",
+  },
+
   home: {
     shopByCategory: "تسوق حسب القسم",
     categoriesSpan: "الأقسام",
@@ -40,6 +48,8 @@ const ar = {
     explore: "استكشف",
 
     shopNow: "اتسوق دلوقتي",
+    heroSearchPlaceholder: "اكتب رقم طابعتك",
+    heroSearchAction: "ابحث",
     viewProducts: "شوف المنتجات",
 
     premiumBadge: "طابعات • تونر • أحبار",

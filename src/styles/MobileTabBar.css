@@ -1,0 +1,123 @@
+/* ===========================
+   MOBILE BOTTOM TAB BAR
+=========================== */
+
+.mobile-tabbar {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .mobile-tabbar {
+        position: fixed;
+
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        z-index: 10001;
+
+        display: grid;
+
+        grid-template-columns: repeat(5, 1fr);
+
+        padding: 6px 4px
+            calc(6px + env(safe-area-inset-bottom));
+
+        background: #ffffff;
+
+        border-top: 1px solid #dcebe2;
+
+        box-shadow:
+            0 -10px 26px rgba(20, 83, 45, 0.1);
+    }
+
+    .mobile-tabbar a,
+    .mobile-tabbar button {
+        position: relative;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: center;
+
+        gap: 3px;
+
+        padding: 7px 2px;
+
+        border: 0;
+
+        background: none;
+
+        color: #5c8570;
+
+        font-family: inherit;
+
+        font-size: 11px;
+
+        font-weight: 700;
+
+        text-decoration: none;
+
+        cursor: pointer;
+
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mobile-tabbar a.active,
+    .mobile-tabbar button.active {
+        color: #15803d;
+    }
+
+    .mobile-tabbar svg {
+        font-size: 19px;
+    }
+
+    .mobile-tabbar .tab-badge {
+        position: absolute;
+
+        top: 2px;
+
+        inset-inline-end: 16%;
+
+        min-width: 16px;
+
+        height: 16px;
+
+        padding: 0 4px;
+
+        border-radius: 999px;
+
+        background: #dc2626;
+
+        color: #ffffff;
+
+        font-size: 9px;
+
+        font-style: normal;
+
+        font-weight: 700;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+    }
+
+    .mobile-tabbar .tab-empty {
+        display: block;
+    }
+
+    /* المحتوى مايتغطاش بالشريط */
+
+    body {
+        padding-bottom: 74px;
+    }
+
+    body .floating-contact {
+        bottom: 88px;
+    }
+}

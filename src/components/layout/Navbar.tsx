@@ -113,6 +113,37 @@ function Navbar() {
   ] = useState(false);
 
   /*
+   * زرار "بحث" في الشريط السفلي
+   * بيفتح بحث الموبايل ويركز عليه.
+   */
+
+  useEffect(() => {
+    function openSearch() {
+      setMenuOpen(true);
+
+      setTimeout(() => {
+        const input =
+          mobileSearchRef.current?.querySelector(
+            "input"
+          );
+
+        input?.focus();
+      }, 250);
+    }
+
+    window.addEventListener(
+      "crocodile:open-search",
+      openSearch
+    );
+
+    return () =>
+      window.removeEventListener(
+        "crocodile:open-search",
+        openSearch
+      );
+  }, []);
+
+  /*
    * =========================
    * SCROLLED NAVBAR (PILL SHAPE)
    * =========================

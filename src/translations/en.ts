@@ -18,6 +18,14 @@ const en = {
     language: "العربية",
   },
 
+  mobileBar: {
+    home: "Home",
+    products: "Products",
+    search: "Search",
+    cart: "Cart",
+    whatsapp: "WhatsApp",
+  },
+
   home: {
     shopByCategory: "Shop By Category",
     categoriesSpan: "CATEGORIES",
@@ -40,6 +48,8 @@ const en = {
     explore: "Explore",
 
     shopNow: "Shop Now",
+    heroSearchPlaceholder: "Type your printer number",
+    heroSearchAction: "Search",
     viewProducts: "View Products",
 
     premiumBadge: "PRINTERS • TONER • INK",

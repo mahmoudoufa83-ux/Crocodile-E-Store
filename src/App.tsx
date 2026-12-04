@@ -10,6 +10,7 @@ import {
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import WhatsAppButton from "./components/common/WhatsAppButton";
+import MobileTabBar from "./components/layout/MobileTabBar";
 import ScrollManager from "./components/common/ScrollManager";
 
 import ProtectedRoute from "./components/auth/ProtectedRoute";
@@ -333,6 +334,12 @@ function App() {
       ========================== */}
 
       <WhatsAppButton />
+
+      {/* =========================
+          MOBILE BOTTOM BAR
+      ========================== */}
+
+      <MobileTabBar />
     </>
   );
 }

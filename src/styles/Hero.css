@@ -1,10 +1,6 @@
 /* ===========================
-CROCODILE HERO
-Premium Green Style
-=========================== */
-
-/* ===========================
-HERO
+   CROCODILE HERO
+   منتجات حقيقية + بحث بالرقم
 =========================== */
 
 .hero {
@@ -12,56 +8,23 @@ HERO
 
     width: 100%;
 
-    height: 68vh;
-
-    min-height: 540px;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(223, 243, 230, 0.98) 0%,
-            rgba(223, 243, 230, 0.94) 45%,
-            rgba(223, 243, 230, 0.78) 100%
-        ),
-        url("/images/hero.jpg");
-
-    background-size: cover;
-
-    background-position: center;
-
-    background-attachment: fixed;
-
-    display: flex;
-
-    align-items: center;
-
-    overflow: hidden;
-}
-
-/* ===========================
-GREEN LIGHT EFFECT
-=========================== */
-
-.hero::before {
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
+    padding: 150px 0 70px;
 
     background:
         radial-gradient(
-            circle at 75% 35%,
-            rgba(21, 128, 61, 0.14),
-            transparent 42%
+            circle at 84% 16%,
+            rgba(21, 128, 61, 0.13),
+            transparent 46%
+        ),
+        linear-gradient(
+            160deg,
+            #e9f7ef 0%,
+            #f8fdfa 52%,
+            #e2f2e9 100%
         );
 
-    pointer-events: none;
+    overflow: hidden;
 }
-
-/* ===========================
-SECOND SOFT EFFECT
-=========================== */
 
 .hero::after {
     content: "";
@@ -71,51 +34,59 @@ SECOND SOFT EFFECT
     inset: 0;
 
     background:
-        linear-gradient(
-            90deg,
-            rgba(223, 243, 230, 0.18),
-            transparent 65%
+        radial-gradient(
+            circle at 8% 90%,
+            rgba(21, 128, 61, 0.08),
+            transparent 40%
         );
 
     pointer-events: none;
 }
 
-/* ===========================
-HERO CONTENT
-=========================== */
-
-.hero-content {
+.hero-inner {
     position: relative;
 
-    z-index: 5;
+    z-index: 2;
 
-    width: 90%;
+    width: 92%;
 
-    max-width: 1400px;
+    max-width: 1300px;
 
-    margin: auto;
+    margin: 0 auto;
 
-    color: #14532d;
+    display: grid;
 
-    animation: fadeUp 0.9s ease;
+    grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(0, 0.95fr);
+
+    gap: 46px;
+
+    align-items: center;
 }
 
 /* ===========================
-BADGE
+   TEXT COLUMN
 =========================== */
+
+.hero-content {
+    max-width: 620px;
+
+    color: #14532d;
+
+    animation: fadeUp 0.7s ease;
+}
 
 .hero-badge {
     display: inline-block;
 
-    padding: 10px 22px;
+    padding: 8px 18px;
 
-    border-radius: 50px;
+    border-radius: 999px;
 
-    background: rgba(255, 255, 255, 0.55);
+    background: #ffffff;
 
-    border: 1px solid rgba(21, 128, 61, 0.18);
-
-    backdrop-filter: blur(10px);
+    border: 1px solid rgba(21, 128, 61, 0.2);
 
     color: #166534;
 
@@ -123,495 +94,368 @@ BADGE
 
     font-weight: 700;
 
-    letter-spacing: 2px;
-
-    margin-bottom: 22px;
+    letter-spacing: 0.4px;
 }
 
-/* ===========================
-TITLE
-=========================== */
-
 .hero-title {
-    font-size: 68px;
+    margin: 18px 0 10px;
 
-    line-height: 1;
+    font-size: clamp(30px, 3.6vw, 50px);
+
+    line-height: 1.12;
 
     font-weight: 800;
 
-    letter-spacing: 3px;
+    color: #0f3d23;
+}
 
-    margin-bottom: 12px;
+.hero-subtitle {
+    margin: 0 0 12px;
+
+    font-size: clamp(15px, 1.5vw, 19px);
+
+    font-weight: 700;
+
+    color: #15803d;
+}
+
+.hero-description {
+    margin: 0 0 24px;
+
+    font-size: 16px;
+
+    line-height: 1.85;
+
+    color: #3c5b4a;
+}
+
+/* ===========================
+   SEARCH BY MODEL NUMBER
+=========================== */
+
+.hero-search {
+    display: flex;
+
+    align-items: stretch;
+
+    gap: 6px;
+
+    width: 100%;
+
+    max-width: 560px;
+
+    padding: 6px;
+
+    background: #ffffff;
+
+    border: 2px solid #15803d;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 16px 34px rgba(21, 128, 61, 0.14);
+}
+
+.hero-search input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 13px 16px;
+
+    border: 0;
+
+    outline: none;
+
+    background: transparent;
 
     color: #14532d;
 
-    text-shadow:
-        0 2px 10px rgba(255, 255, 255, 0.35);
+    font-family: inherit;
+
+    font-size: 17px;
+
+    font-weight: 600;
 }
 
-/* ===========================
-SUBTITLE
-=========================== */
-
-.hero-subtitle {
-    color: #166534;
-
-    font-size: 27px;
-
-    letter-spacing: 3px;
-
-    margin-bottom: 22px;
-
-    font-weight: 800;
-}
-
-/* ===========================
-DESCRIPTION
-=========================== */
-
-.hero p {
-    max-width: 680px;
-
-    color: #355c45;
-
-    line-height: 1.8;
-
-    font-size: 18px;
+.hero-search input::placeholder {
+    color: #7d9c8a;
 
     font-weight: 500;
 }
 
-/* ===========================
-BUTTONS
-=========================== */
+.hero-search button {
+    display: inline-flex;
 
-.hero-buttons {
-    display: flex;
+    align-items: center;
 
-    gap: 18px;
+    justify-content: center;
 
-    margin-top: 35px;
-}
+    gap: 8px;
 
-/* ===========================
-PRIMARY BUTTON
-=========================== */
+    padding: 0 22px;
 
-.primary-btn {
-    background: #79c98f;
+    border: 0;
 
-    color: #14532d;
+    border-radius: 11px;
 
-    border: 1px solid #79c98f;
-
-    padding: 15px 34px;
-
-    border-radius: 10px;
-
-    cursor: pointer;
-
-    font-size: 16px;
-
-    font-weight: 700;
-
-    transition: 0.35s;
-}
-
-.primary-btn:hover {
-    background: #5fb879;
-
-    border-color: #5fb879;
+    background: #15803d;
 
     color: #ffffff;
 
-    transform: translateY(-4px);
+    font-family: inherit;
 
-    box-shadow:
-        0 15px 35px rgba(21, 128, 61, 0.20);
-}
-
-/* ===========================
-SECONDARY BUTTON
-=========================== */
-
-.secondary-btn {
-    background: rgba(234, 247, 238, 0.78);
-
-    border: 2px solid #79c98f;
-
-    color: #2f7d4a;
-
-    padding: 15px 34px;
-
-    border-radius: 10px;
-
-    cursor: pointer;
-
-    font-size: 16px;
+    font-size: 15px;
 
     font-weight: 700;
 
-    transition: 0.35s;
+    cursor: pointer;
 
-    backdrop-filter: blur(5px);
+    transition: background 0.25s ease;
 }
 
-.secondary-btn:hover {
-    background: #79c98f;
-
-    border-color: #79c98f;
-
-    color: #14532d;
+.hero-search button:hover {
+    background: #166534;
 }
 
 /* ===========================
-SCROLL
+   ONE CLEAR BUY BUTTON
 =========================== */
 
-.hero-scroll {
-    position: absolute;
+.hero-cta {
+    margin-top: 16px;
 
-    bottom: 20px;
+    display: inline-flex;
 
-    left: 50%;
+    align-items: center;
 
-    transform: translateX(-50%);
+    justify-content: center;
 
+    padding: 16px 36px;
+
+    border: 0;
+
+    border-radius: 13px;
+
+    background: #14532d;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 16px 28px rgba(20, 83, 45, 0.22);
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.hero-cta:hover {
+    background: #0f3d23;
+
+    transform: translateY(-2px);
+}
+
+/* ===========================
+   REAL PRODUCT PHOTOS
+=========================== */
+
+.hero-showcase {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    grid-template-rows: 1fr 1fr;
+
+    gap: 16px;
+
+    min-height: 400px;
+}
+
+.hero-card {
     display: flex;
 
     flex-direction: column;
 
-    align-items: center;
+    gap: 8px;
 
-    color: #166534;
+    padding: 14px;
 
+    border: 0;
+
+    border-radius: 18px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 18px 36px rgba(20, 83, 45, 0.12);
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.hero-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 24px 44px rgba(20, 83, 45, 0.18);
+}
+
+.hero-card img {
+    width: 100%;
+
+    flex: 1;
+
+    min-height: 0;
+
+    object-fit: contain;
+
+    object-position: center;
+}
+
+.hero-card span {
     font-size: 13px;
 
-    letter-spacing: 2px;
+    line-height: 1.35;
 
     font-weight: 600;
 
-    z-index: 10;
+    color: #1f3d2c;
+
+    display: -webkit-box;
+
+    -webkit-line-clamp: 2;
+
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
 }
 
-.scroll-line {
-    width: 2px;
-
-    height: 38px;
-
-    background: #15803d;
-
-    margin-top: 8px;
-
-    animation: scrollMove 1.5s infinite;
-}
-
-/* ===========================
-SCROLL ANIMATION
-=========================== */
-
-@keyframes scrollMove {
-
-    0% {
-        transform: scaleY(0.2);
-
-        opacity: 0.3;
-    }
-
-    50% {
-        transform: scaleY(1);
-
-        opacity: 1;
-    }
-
-    100% {
-        transform: scaleY(0.2);
-
-        opacity: 0.3;
-    }
+.hero-card-1 {
+    grid-row: span 2;
 }
 
 /* ===========================
-FADE ANIMATION
+   RESPONSIVE
 =========================== */
 
-@keyframes fadeUp {
-
-    from {
-        opacity: 0;
-
-        transform: translateY(35px);
+@media (max-width: 1050px) {
+    .hero-inner {
+        gap: 28px;
     }
 
-    to {
-        opacity: 1;
-
-        transform: translateY(0);
+    .hero-showcase {
+        min-height: 340px;
     }
 }
-
-/* ===========================
-TABLET
-=========================== */
-
-@media (max-width: 1100px) {
-
-    .hero {
-        height: 65vh;
-
-        min-height: 500px;
-    }
-
-    .hero-title {
-        font-size: 58px;
-    }
-
-    .hero-subtitle {
-        font-size: 24px;
-    }
-
-    .hero p {
-        font-size: 17px;
-
-        max-width: 600px;
-    }
-}
-
-/* ===========================
-MOBILE
-=========================== */
 
 @media (max-width: 900px) {
-
     .hero {
-        height: auto;
+        padding: 88px 0 40px;
+    }
 
-        min-height: 0;
+    .hero-inner {
+        grid-template-columns: 1fr;
 
-        padding: 55px 0 45px;
+        gap: 24px;
 
-        background-attachment: scroll;
-
-        /*
-        نحرك الصورة ناحية اليمين
-        لإبعاد التمساح عن منطقة النص
-        */
-        background-position: 85% center;
-
-        background-size: cover;
-
-        /*
-        طبقة فاتحة أقوى ناحية النص
-        */
-        background-image:
-            linear-gradient(
-                90deg,
-                rgba(223, 243, 230, 0.99) 0%,
-                rgba(223, 243, 230, 0.97) 55%,
-                rgba(223, 243, 230, 0.85) 100%
-            ),
-            url("/images/hero.jpg");
+        width: 92%;
     }
 
     .hero-content {
-        width: 88%;
-
-        max-width: 600px;
+        max-width: none;
     }
 
-    /* ===========================
-    BADGE
-    =========================== */
-
-    .hero-badge {
-        font-size: 11px;
-
-        padding: 8px 15px;
-
-        letter-spacing: 1.5px;
-
-        margin-bottom: 16px;
-    }
-
-    /* ===========================
-    TITLE
-    =========================== */
-
-    .hero-title {
-        font-size: 42px;
-
-        letter-spacing: 2px;
-
-        margin-bottom: 8px;
-    }
-
-    /* ===========================
-    SUBTITLE
-    =========================== */
-
-    .hero-subtitle {
-        font-size: 20px;
-
-        letter-spacing: 1.5px;
-
-        margin-bottom: 15px;
-    }
-
-    /* ===========================
-    DESCRIPTION
-    =========================== */
-
-    .hero p {
+    .hero-description {
         font-size: 15px;
 
-        line-height: 1.6;
+        line-height: 1.75;
 
-        max-width: 520px;
+        margin-bottom: 18px;
     }
 
-    /* ===========================
-    BUTTONS
-    =========================== */
-
-    .hero-buttons {
-        flex-direction: column;
-
-        gap: 10px;
-
-        margin-top: 24px;
-
-        max-width: 100%;
+    .hero-search {
+        max-width: none;
     }
 
-    .primary-btn,
-    .secondary-btn {
+    .hero-search input {
+        font-size: 16px;
+
+        padding: 12px 12px;
+    }
+
+    .hero-search button {
+        padding: 0 16px;
+
+        font-size: 14px;
+    }
+
+    .hero-search button span {
+        display: none;
+    }
+
+    .hero-cta {
         width: 100%;
 
-        padding: 13px 22px;
+        padding: 15px 20px;
+
+        font-size: 16px;
     }
 
-    /* ===========================
-    HIDE SCROLL
-    =========================== */
+    /* صورة منتج واحدة بس على الموبايل */
 
-    .hero-scroll {
+    .hero-showcase {
+        grid-template-columns: 1fr;
+
+        grid-template-rows: none;
+
+        min-height: 0;
+    }
+
+    .hero-card-1 {
+        grid-row: auto;
+
+        height: 190px;
+
+        padding: 12px;
+    }
+
+    .hero-card-2,
+    .hero-card-3 {
         display: none;
     }
 }
 
-/* ===========================
-SMALL PHONES
-=========================== */
-
-@media (max-width: 600px) {
-
+@media (max-width: 480px) {
     .hero {
-        padding: 45px 0 38px;
-
-        /*
-        زيادة إبعاد الرسمة عن الكلام
-        */
-        background-position: 90% center;
-    }
-
-    .hero-content {
-        width: 88%;
-    }
-
-    .hero-badge {
-        font-size: 10px;
-
-        padding: 8px 13px;
-
-        letter-spacing: 1.3px;
-
-        margin-bottom: 14px;
+        padding: 78px 0 32px;
     }
 
     .hero-title {
-        font-size: 38px;
-
-        letter-spacing: 1.5px;
-
-        margin-bottom: 7px;
-    }
-
-    .hero-subtitle {
-        font-size: 18px;
-
-        letter-spacing: 1.5px;
-
-        margin-bottom: 14px;
-    }
-
-    .hero p {
-        font-size: 15px;
-
-        line-height: 1.6;
-    }
-
-    .hero-buttons {
-        gap: 10px;
-
-        margin-top: 22px;
-    }
-
-    .primary-btn,
-    .secondary-btn {
-        padding: 13px 20px;
-
-        border-radius: 10px;
-    }
-}
-
-/* ===========================
-VERY SMALL PHONES
-=========================== */
-
-@media (max-width: 380px) {
-
-    .hero {
-        padding: 40px 0 35px;
-
-        background-position: 92% center;
-    }
-
-    .hero-title {
-        font-size: 34px;
-
-        letter-spacing: 1px;
-    }
-
-    .hero-subtitle {
-        font-size: 16px;
-
-        letter-spacing: 1.2px;
-
-        margin-bottom: 12px;
-    }
-
-    .hero p {
-        font-size: 14px;
-
-        line-height: 1.55;
+        font-size: 26px;
     }
 
     .hero-badge {
-        font-size: 9px;
+        font-size: 11px;
 
-        padding: 7px 11px;
-
-        letter-spacing: 1.1px;
+        padding: 6px 14px;
     }
 
-    .hero-buttons {
-        margin-top: 20px;
-    }
-
-    .primary-btn,
-    .secondary-btn {
-        padding: 12px 18px;
-
-        font-size: 15px;
+    .hero-card-1 {
+        height: 160px;
     }
 }
