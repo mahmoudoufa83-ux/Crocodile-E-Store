@@ -8,7 +8,7 @@
 
     width: 100%;
 
-    padding: 150px 0 70px;
+    padding: 26px 0 70px;
 
     background:
         radial-gradient(
@@ -365,7 +365,7 @@
 
 @media (max-width: 900px) {
     .hero {
-        padding: 88px 0 40px;
+        padding: 14px 0 40px;
     }
 
     .hero-inner {
@@ -442,7 +442,7 @@
 
 @media (max-width: 480px) {
     .hero {
-        padding: 78px 0 32px;
+        padding: 10px 0 32px;
     }
 
     .hero-title {

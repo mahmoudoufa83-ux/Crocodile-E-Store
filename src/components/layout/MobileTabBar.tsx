@@ -3,6 +3,7 @@ import "../../styles/MobileTabBar.css";
 import {
   Link,
   useLocation,
+  useNavigate,
 } from "react-router-dom";
 
 import {
@@ -28,6 +29,8 @@ import { translations } from "../../translations";
 
 function MobileTabBar() {
   const location = useLocation();
+
+  const navigate = useNavigate();
 
   const { cart } = useCart();
 
@@ -62,10 +65,34 @@ function MobileTabBar() {
     return location.pathname.startsWith(path);
   }
 
+  /*
+   * البحث بيروح لخانة البحث الكبيرة
+   * اللي في الهيرو، ولو إحنا مش في
+   * الرئيسية بنرجعها الأول.
+   */
+
   function openSearch() {
-    window.dispatchEvent(
-      new Event("crocodile:open-search")
-    );
+    const input =
+      document.querySelector<HTMLInputElement>(
+        "#hero-search-input"
+      );
+
+    if (input) {
+      input.scrollIntoView({
+        block: "center",
+        behavior: "smooth",
+      });
+
+      input.focus();
+
+      if (document.activeElement === input) {
+        return;
+      }
+    }
+
+    navigate("/", {
+      state: { focusSearch: true },
+    });
   }
 
   return (

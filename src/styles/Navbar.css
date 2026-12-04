@@ -2089,4 +2089,10 @@ LOGO RESPONSIVE FINAL
   .navbar .search-box {
     display: none !important;
   }
+
+  /* ارتفاع الهيدر الجديد أصغر، فنقلل المسافة اللي فوق المحتوى */
+
+  #root {
+    padding-top: 64px;
+  }
 }

@@ -1,9 +1,9 @@
 import "../../styles/Hero.css";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { FaSearch } from "react-icons/fa";
 
@@ -21,6 +21,61 @@ import { translations } from "../../translations";
 
 function Hero() {
   const navigate = useNavigate();
+
+  const location = useLocation();
+
+  const searchRef =
+    useRef<HTMLInputElement>(null);
+
+  const focusRequested =
+    (
+      location.state as {
+        focusSearch?: boolean;
+      } | null
+    )?.focusSearch === true;
+
+  /*
+   * لما حد يدوس زرار البحث في
+   * الشريط السفلي، بنجيب الهيرو
+   * ونركز على خانة البحث.
+   */
+
+  useEffect(() => {
+    if (!focusRequested) return;
+
+    let tries = 0;
+
+    const tick = () => {
+      const input = searchRef.current;
+
+      if (input) {
+        input.scrollIntoView({
+          block: "center",
+          behavior: "smooth",
+        });
+
+        input.focus();
+
+        if (document.activeElement === input) {
+          navigate(location.pathname, {
+            replace: true,
+            state: null,
+          });
+
+          return;
+        }
+      }
+
+      if (tries < 10) {
+        tries += 1;
+
+        setTimeout(tick, 120);
+      }
+    };
+
+    tick();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusRequested]);
 
   const { settings, loading } = useStore();
 
@@ -120,6 +175,8 @@ function Hero() {
             role="search"
           >
             <input
+              id="hero-search-input"
+              ref={searchRef}
               type="text"
               value={term}
               onChange={(event) =>
