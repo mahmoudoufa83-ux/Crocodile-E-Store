@@ -60,7 +60,7 @@ const en = {
       "ORIGINAL & COMPATIBLE • WHOLESALE PRICES FOR SHOPS & BUSINESSES",
 
     heroDescription:
-      "Original and compatible printers, inks and toners with competitive prices, electronic and tax invoices, and fast delivery to all governorates of Egypt.",
+      "Original and compatible printers, inks and toners with competitive prices, a tax e-invoice if you need one, and fast delivery to all governorates of Egypt.",
 
     ourProducts: "OUR PRODUCTS",
     featuredTitle: "Featured Products",
@@ -120,7 +120,7 @@ const en = {
     wholesaleSpan: "FOR SHOPS & BUSINESSES",
     wholesaleTitle: "Wholesale for Shops, Companies & Offices",
     wholesaleDescription:
-      "If you run a shop, company or office, Crocodile provides inks, toners and printers at wholesale prices, with certified electronic and tax invoices, and shipping to all governorates. Request a quote for your quantities and we will reply quickly.",
+      "If you run a shop, company or office, Crocodile provides inks, toners and printers at wholesale prices, with a tax e-invoice issued on request, and shipping to all governorates. Request a quote for your quantities and we will reply quickly.",
     wholesaleCta: "Request a Quote on WhatsApp",
     wholesaleMessage: "Hello, I would like a wholesale quote",
 
