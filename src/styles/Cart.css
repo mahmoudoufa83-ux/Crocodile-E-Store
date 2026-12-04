@@ -46,7 +46,9 @@
 
     height:120px;
 
-    object-fit:cover;
+    background:#fff;
+
+    object-fit:contain;
 
     border-radius:12px;
 

@@ -85,7 +85,9 @@
 
   border-radius: 10px;
 
-  object-fit: cover;
+  background: #fff;
+
+  object-fit: contain;
 
   cursor: pointer;
 
