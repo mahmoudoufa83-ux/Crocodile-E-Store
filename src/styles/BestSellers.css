@@ -1,0 +1,55 @@
+/* =========================================================
+الأكثر مبيعًا
+========================================================= */
+
+.bestsellers {
+  padding: 90px 8%;
+
+  background: #ffffff;
+}
+
+.bestsellers .section-title {
+  margin-bottom: 45px;
+}
+
+/* 4 منتجات في الصف على الديسكتوب */
+
+.bestsellers .products-grid {
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 26px;
+}
+
+@media (max-width: 1200px) {
+  .bestsellers .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .bestsellers {
+    padding: 55px 6%;
+  }
+
+  .bestsellers .section-title {
+    margin-bottom: 28px;
+  }
+
+  .bestsellers .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .bestsellers .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* على الموبايل بنعرض أول 4 بس */
+
+  .bestsellers .products-grid > *:nth-child(n + 5) {
+    display: none;
+  }
+}

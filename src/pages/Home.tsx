@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import Reveal from "../components/common/Reveal";
 
 import Hero from "../components/home/Hero";
+import TrustStrip from "../components/home/TrustStrip";
+import BestSellers from "../components/home/BestSellers";
 import Categories from "../components/home/Categories";
 import FeaturedProducts from "../components/home/FeaturedProducts";
 import Offers from "../components/home/Offers";
@@ -49,6 +51,20 @@ function Home() {
       ========================== */}
 
       <Hero />
+
+      {/* =========================
+          TRUST STRIP
+      ========================== */}
+
+      <TrustStrip />
+
+      {/* =========================
+          BEST SELLERS
+      ========================== */}
+
+      <Reveal>
+        <BestSellers />
+      </Reveal>
 
       {/* =========================
           WHOLESALE

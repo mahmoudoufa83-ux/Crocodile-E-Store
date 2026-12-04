@@ -67,6 +67,24 @@ const en = {
     featuredDescription:
       "Premium office supplies with competitive prices.",
 
+    trust1Title: "Shipping to every governorate",
+    trust1Description:
+      "We ship across Egypt through shipping companies.",
+    trust2Title: "Cash on delivery or InstaPay",
+    trust2Description:
+      "No online card payment. Pay on delivery or by InstaPay transfer.",
+    trust3Title: "Tax and e-invoices",
+    trust3Description:
+      "Every order comes with a tax invoice and an e-invoice.",
+    trust4Title: "Come see us at the shop",
+    trust4Description:
+      "21 Sad Zaghloul St, El Sayeda Zeinab, Cairo.",
+
+    bestSellersSpan: "Best sellers",
+    bestSellersTitle: "Best sellers",
+    bestSellersDescription:
+      "The products our customers order the most.",
+
     whySpan: "WHY CHOOSE CROCODILE",
     whyTitle: "Trusted Printing Solutions",
     whyDescription:

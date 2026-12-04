@@ -65,6 +65,24 @@ const ar = {
     featuredTitle: "منتجات مميزة",
     featuredDescription: "مستلزمات طباعة مميزة بأسعار تنافسية.",
 
+    trust1Title: "شحن لكل محافظات مصر",
+    trust1Description:
+      "بنشحن لكل محافظات مصر عن طريق شركات الشحن.",
+    trust2Title: "الدفع عند الاستلام أو InstaPay",
+    trust2Description:
+      "مفيش دفع أونلاين بالكارت. الدفع عند الاستلام أو تحويل InstaPay.",
+    trust3Title: "فواتير ضريبية وإلكترونية",
+    trust3Description:
+      "بنصدر فاتورة ضريبية وفاتورة إلكترونية مع كل أوردر.",
+    trust4Title: "تعالى لنا في المحل",
+    trust4Description:
+      "٢١ ضريح سعد زغلول، السيدة زينب، القاهرة.",
+
+    bestSellersSpan: "الأكثر مبيعًا",
+    bestSellersTitle: "الأكثر مبيعًا",
+    bestSellersDescription:
+      "أكتر المنتجات اللي بيطلبها عملاؤنا من عندنا.",
+
     whySpan: "ليه كروكودايل",
     whyTitle: "حلول طباعة تثق فيها",
     whyDescription: "كل اللي محتاجه لشغل الطباعة في مكان واحد.",
