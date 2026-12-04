@@ -987,4 +987,15 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       source:
         "https://support.hp.com/us-en/document/c05616138",
     },
+      {
+      brand: "BROTHER",
+      code: "1000",
+      printers: [
+        "HL-1110",
+        "DCP-1510",
+        "MFC-1810",
+      ],
+      source:
+        "https://support.brother.com/g/b/colist.aspx?c=as_ot&cao=tn&lang=en&pfs=1&prod=hl1110_us_eu_as",
+    },
   ];
