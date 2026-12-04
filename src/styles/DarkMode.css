@@ -396,10 +396,18 @@ html.dark:not(.admin-route) .bestsellers {
 
 /* شارة "باقي X بس" في الوضع الليلي */
 
-html.dark:not(.admin-route) .low-stock-badge {
-  background: rgba(198, 40, 40, 0.18);
+html.dark:not(.admin-route) .product-card .low-stock-badge {
+  background: #7f1d1d;
 
-  color: #ffb3b3;
+  color: #ffd7d7;
 
-  border-color: rgba(255, 138, 138, 0.45);
+  border-color: #b91c1c;
+}
+
+html.dark:not(.admin-route) .details-info .low-stock {
+  background: #7f1d1d;
+
+  color: #ffd7d7;
+
+  border-color: #b91c1c;
 }
