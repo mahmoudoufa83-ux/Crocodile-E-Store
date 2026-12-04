@@ -239,6 +239,6 @@ grid-template-columns:1fr;
 
 @media (max-width: 768px) {
   .checkout-page {
-    padding-bottom: 96px;
+    padding-bottom: 150px;
   }
 }

@@ -192,19 +192,17 @@
   }
 
   /*
-   * على الموبايل بنسيب واتساب بس،
-   * لأن الزرارين كانوا بيغطوا المحتوى
-   * وزرار تأكيد الطلب في الشيك أوت.
+   * الفيس والواتس الاتنين ظاهرين على
+   * الموبايل كمان، بس أصغر شوية عشان
+   * م يغطوش المحتوى، ومساحة تحت صفحة
+   * الشيك أوت اتظبطت في Checkout.css
+   * عشان م يغطوش زرار تأكيد الطلب.
    */
 
-  .floating-contact-btn.facebook {
-    display: none;
-  }
-
   .floating-contact-btn {
-    width: 46px;
-    height: 46px;
-    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
   }
 
   .whatsapp-button {
