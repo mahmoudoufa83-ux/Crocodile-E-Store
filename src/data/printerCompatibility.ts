@@ -735,4 +735,256 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       source:
         "https://www.hp.com/us-en/shop/pdp/hp-05a-black-original-laserjet-toner-cartridge-ce505a",
     },
+      {
+      brand: "BROTHER",
+      code: "3607",
+      printers: [
+        "DCP-L5510DN",
+        "DCP-L5510DW",
+        "HL-L5210DN",
+        "HL-L5210DW",
+        "HL-L6210DW",
+        "HL-L6410DN",
+        "MFC-L5710DW",
+        "MFC-L6710DW",
+        "MFC-L6910DN",
+      ],
+      source:
+        "https://www.brother.ae/en/supplies/supplies-detail/tn3607",
+    },
+    {
+      brand: "BROTHER",
+      code: "3437",
+      printers: [
+        "DCP-L5500D",
+        "HL-L5000D",
+        "HL-L5200DW",
+        "HL-L6200DW",
+        "HL-L6400DW",
+        "MFC-L5755DW",
+        "MFC-L5900DW",
+        "MFC-L6900DW",
+      ],
+      source:
+        "https://www.brother.ae/en/supplies/supplies-detail/tn3437",
+    },
+    {
+      brand: "BROTHER",
+      code: "3417",
+      printers: [
+        "DCP-L5500D",
+        "HL-L5000D",
+        "HL-L5200DW",
+        "HL-L6200DW",
+        "HL-L6400DW",
+        "MFC-L5755DW",
+        "MFC-L5900DW",
+        "MFC-L6900DW",
+      ],
+      source:
+        "https://www.brother.ae/en/supplies/supplies-detail/tn3417",
+    },
+    {
+      brand: "BROTHER",
+      code: "2455",
+      printers: [
+        "DCP-L2535D",
+        "DCP-L2550DW",
+        "HL-L2335D",
+        "HL-L2370DN",
+        "HL-L2375DW",
+        "MFC-L2715DW",
+        "MFC-L2750DW",
+      ],
+      source:
+        "https://www.brother.ae/en/supplies/supplies-detail/tn2455",
+    },
+    {
+      brand: "BROTHER",
+      code: "2405",
+      printers: [
+        "DCP-L2535D",
+        "DCP-L2550DW",
+        "HL-L2335D",
+        "HL-L2370DN",
+        "HL-L2375DW",
+        "MFC-L2715DW",
+        "MFC-L2750DW",
+      ],
+      source:
+        "https://www.brother.ae/en/supplies/supplies-detail/tn2405",
+    },
+    {
+      brand: "BROTHER",
+      code: "2305",
+      printers: [
+        "DCP-L2540DW",
+        "HL-L2320D",
+        "HL-L2365DW",
+        "MFC-L2700D",
+        "MFC-L2700DW",
+        "MFC-L2740DW",
+      ],
+      source:
+        "https://www.brother.ae/en/supplies/supplies-detail/tn2305",
+    },
+    {
+      brand: "BROTHER",
+      code: "3405",
+      printers: [
+        "DCP-L5500D",
+        "HL-L5000D",
+        "HL-L5200DW",
+        "HL-L6200DW",
+        "HL-L6400DW",
+        "MFC-L5755DW",
+        "MFC-L5900DW",
+        "MFC-L6900DW",
+      ],
+      source:
+        "https://www.brother.ae/en/supplies/supplies-detail/dr3405",
+    },
+    {
+      brand: "BROTHER",
+      code: "2260",
+      printers: [
+        "MFC-7470D",
+      ],
+      source:
+        "https://www.brother.ae/en/supplies/supplies-detail/tn2260",
+    },
+    {
+      brand: "BROTHER",
+      code: "D60BK",
+      printers: [
+        "DCP-T220",
+        "DCP-T420W",
+        "DCP-T520W",
+        "DCP-T720DW",
+        "DCP-T820DW",
+        "HL-T4000DW",
+        "MFC-T4500DW",
+        "MFC-T920DW",
+      ],
+      source:
+        "https://www.brother.ae/en/supplies/supplies-detail/btd60bk",
+    },
+    {
+      brand: "SAMSUNG",
+      code: "101S",
+      printers: [
+        "ML-2165W",
+        "SCX-3405",
+        "SCX-3405FW",
+        "SCX-3405W",
+        "SF-760P",
+      ],
+      source:
+        "https://support.hp.com/us-en/document/c05868396",
+    },
+    {
+      brand: "SAMSUNG",
+      code: "104S",
+      printers: [
+        "ML-1665",
+        "ML-1865",
+        "ML-1865W",
+        "SCX-3205W",
+      ],
+      source:
+        "https://support.hp.com/us-en/document/c05868396",
+    },
+    {
+      brand: "SAMSUNG",
+      code: "105S",
+      printers: [
+        "ML-1910",
+        "ML-1915",
+        "ML-2525",
+        "ML-2525W",
+        "ML-2540",
+        "ML-2540R",
+        "ML-2545",
+        "ML-2547",
+        "ML-2580N",
+        "SCX-4600",
+        "SCX-4600L",
+        "SCX-4623F",
+        "SCX-4623FH",
+        "SCX-4623FL",
+        "SCX-4623FN",
+        "SCX-4623FW",
+        "SF-650",
+        "SF-650P",
+      ],
+      source:
+        "https://support.hp.com/us-en/document/c05868396",
+    },
+    {
+      brand: "SAMSUNG",
+      code: "108S",
+      printers: [
+        "ML-1640",
+        "ML-2240",
+      ],
+      source:
+        "https://support.hp.com/us-en/document/c05868396",
+    },
+    {
+      brand: "SAMSUNG",
+      code: "119S",
+      printers: [
+        "SCX-4521FG",
+      ],
+      source:
+        "https://support.hp.com/us-en/document/c05868396",
+    },
+    {
+      brand: "SAMSUNG",
+      code: "111S",
+      printers: [
+        "SL-M2020",
+        "SL-M2026",
+        "SL-M2070",
+        "SL-M2071",
+      ],
+      source:
+        "https://support.hp.com/us-en/document/c05610239",
+    },
+    {
+      brand: "SAMSUNG",
+      code: "203S",
+      printers: [
+        "M3320ND",
+        "M3820ND",
+        "M3820DW",
+        "M4020ND",
+      ],
+      source:
+        "https://support.hp.com/us-en/document/c05616138",
+    },
+    {
+      brand: "SAMSUNG",
+      code: "D203L",
+      printers: [
+        "M3320ND",
+        "M3820ND",
+        "M3820DW",
+        "M4020ND",
+      ],
+      source:
+        "https://support.hp.com/us-en/document/c05616138",
+    },
+    {
+      brand: "SAMSUNG",
+      code: "203U",
+      printers: [
+        "M3320ND",
+        "M3820ND",
+        "M3820DW",
+        "M4020ND",
+      ],
+      source:
+        "https://support.hp.com/us-en/document/c05616138",
+    },
   ];
