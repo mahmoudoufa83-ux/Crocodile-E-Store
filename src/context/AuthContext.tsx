@@ -19,6 +19,12 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 
+import type {
+  DocumentData,
+  DocumentReference,
+  DocumentSnapshot,
+} from "firebase/firestore";
+
 import { auth, db } from "../firebase";
 
 export type User = {
@@ -48,6 +54,27 @@ type AuthContextType = {
 
 const AuthContext =
   createContext<AuthContextType | null>(null);
+
+/*
+ * قراءة مستند المستخدم ممكن تفشل مرة
+ * واحدة (الشبكة أو كوتة فايرستور)،
+ * وساعتها الأدمن كان بيدخل كإنه مش
+ * أدمن ويشوف "No Orders Found".
+ * بنحاول قراءة تانية قبل ما نستسلم.
+ */
+async function getDocWithRetry(
+  ref: DocumentReference<DocumentData>
+): Promise<DocumentSnapshot<DocumentData>> {
+  try {
+    return await getDoc(ref);
+  } catch (error) {
+    await new Promise((resolve) =>
+      setTimeout(resolve, 1500)
+    );
+
+    return getDoc(ref);
+  }
+}
 
 export function AuthProvider({
   children,
@@ -84,7 +111,7 @@ export function AuthProvider({
             );
 
             const snapshot =
-              await getDoc(userRef);
+              await getDocWithRetry(userRef);
 
             if (!snapshot.exists()) {
               console.log(
