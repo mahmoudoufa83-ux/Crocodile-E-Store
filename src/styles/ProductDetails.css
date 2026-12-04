@@ -914,3 +914,36 @@ html.dark .product-reassurance span {
     padding: 6px 10px;
   }
 }
+
+
+/* =========================
+   هوامش الصفحة زي باقي الموقع
+========================= */
+
+.product-details {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding-left: 8%;
+
+  padding-right: 8%;
+}
+
+@media (max-width: 900px) {
+  .product-details {
+    padding-left: 6%;
+
+    padding-right: 6%;
+  }
+}
+
+/* صورة المنتج ما تاخدش العرض كله على الشاشات الكبيرة */
+
+@media (min-width: 901px) {
+  .details-gallery {
+    max-width: 560px;
+
+    margin: 0 auto;
+  }
+}

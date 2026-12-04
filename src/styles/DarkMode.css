@@ -393,3 +393,13 @@ html.dark:not(.admin-route) .trust-text a {
 html.dark:not(.admin-route) .bestsellers {
   background: #0b1512;
 }
+
+/* شارة "باقي X بس" في الوضع الليلي */
+
+html.dark:not(.admin-route) .low-stock-badge {
+  background: rgba(198, 40, 40, 0.18);
+
+  color: #ffb3b3;
+
+  border-color: rgba(255, 138, 138, 0.45);
+}
