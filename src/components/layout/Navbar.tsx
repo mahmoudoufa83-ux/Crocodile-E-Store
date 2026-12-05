@@ -90,6 +90,9 @@ function Navbar() {
     document.documentElement
       .classList.toggle("dark", next);
 
+    document.documentElement.style.colorScheme =
+      next ? "dark" : "light";
+
     try {
 
       localStorage.setItem(

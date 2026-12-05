@@ -14,6 +14,10 @@
       content="width=device-width, initial-scale=1.0"
     />
 
+    <!-- Tell browsers the site handles light and dark itself,
+         so phones do not re-darken the page or dim product photos -->
+    <meta name="color-scheme" content="light dark" />
+
     <link rel="preconnect" href="https://firestore.googleapis.com" />
     <link rel="preconnect" href="https://identitytoolkit.googleapis.com" />
     <link rel="preconnect" href="https://firebasestorage.googleapis.com" />
@@ -99,6 +103,8 @@
           localStorage.getItem("visitor-theme") === "dark"
         ) {
           document.documentElement.classList.add("dark");
+
+          document.documentElement.style.colorScheme = "dark";
         }
       } catch (e) {}
     </script>

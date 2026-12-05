@@ -1,3 +1,11 @@
+html {
+  color-scheme: light;
+}
+
+html.dark:not(.admin-route) {
+  color-scheme: dark;
+}
+
 /* =========================================================
    CROCODILE E-STORE
    VISITOR DARK MODE
