@@ -197,8 +197,12 @@ html.dark:not(.admin-route) .search-results {
 }
 
 html.dark:not(.admin-route) .search-result-item {
-  background: #151c22;
+  background: #151c22 !important;
   color: #e8ecef;
+}
+
+html.dark:not(.admin-route) .search-result-item strong {
+  color: #8fd3ab;
 }
 
 html.dark:not(.admin-route) .search-result-item:hover {
