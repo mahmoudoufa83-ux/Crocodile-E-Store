@@ -11,6 +11,8 @@ import { useStore } from "../../context/StoreContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { useProducts } from "../../context/ProductContext";
 import { useSearch } from "../../context/SearchContext";
+
+import { searchProducts } from "../../utils/search";
 import { translations } from "../../translations";
 
 /*
@@ -93,6 +95,66 @@ function Hero() {
   const [term, setTerm] = useState("");
 
   /*
+   * نفس اقتراحات البحث اللي في الهيدر،
+   * بس تحت خانة الهيرو.
+   */
+
+  const [showResults, setShowResults] =
+    useState(false);
+
+  const formRef =
+    useRef<HTMLFormElement>(null);
+
+  const searchResults = useMemo(
+    () =>
+      term.trim() === ""
+        ? []
+        : searchProducts(products, term).slice(
+            0,
+            6
+          ),
+    [products, term]
+  );
+
+  useEffect(() => {
+    function handleClickOutside(
+      event: MouseEvent
+    ) {
+      const form = formRef.current;
+
+      if (!form) return;
+
+      if (
+        !form.contains(event.target as Node)
+      ) {
+        setShowResults(false);
+      }
+    }
+
+    document.addEventListener(
+      "mousedown",
+      handleClickOutside
+    );
+
+    return () => {
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside
+      );
+    };
+  }, []);
+
+  function openProduct(
+    productId: string | number
+  ) {
+    setShowResults(false);
+
+    setTerm("");
+
+    navigate(`/product/${String(productId)}`);
+  }
+
+  /*
    * تلات صور منتجات من المتجر نفسه:
    * واحدة من كل قسم الأول، وبعدها
    * نكمل من باقي المنتجات.
@@ -141,6 +203,8 @@ function Hero() {
   ) {
     event.preventDefault();
 
+    setShowResults(false);
+
     setSearch(term.trim());
 
     navigate("/products");
@@ -170,6 +234,7 @@ function Hero() {
           </p>
 
           <form
+            ref={formRef}
             className="hero-search"
             onSubmit={submitSearch}
             role="search"
@@ -179,9 +244,26 @@ function Hero() {
               ref={searchRef}
               type="text"
               value={term}
-              onChange={(event) =>
-                setTerm(event.target.value)
-              }
+              onFocus={() => {
+                if (term.trim() !== "") {
+                  setShowResults(true);
+                }
+              }}
+              onChange={(event) => {
+                const value =
+                  event.target.value;
+
+                setTerm(value);
+
+                setShowResults(
+                  value.trim() !== ""
+                );
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  setShowResults(false);
+                }
+              }}
               placeholder={
                 t.home.heroSearchPlaceholder
               }
@@ -202,6 +284,72 @@ function Hero() {
                 {t.home.heroSearchAction}
               </span>
             </button>
+
+            {showResults &&
+              term.trim() !== "" && (
+                <div className="search-results hero-search-results">
+
+                  {searchResults.length > 0 ? (
+                    searchResults.map(
+                      (product) => (
+                        <button
+                          type="button"
+                          key={String(product.id)}
+                          className="search-result-item"
+                          onClick={() =>
+                            openProduct(
+                              product.id
+                            )
+                          }
+                        >
+                          <img
+                            src={
+                              product.image ||
+                              "https://via.placeholder.com/60x60?text=No+Image"
+                            }
+                            alt={
+                              product.name ||
+                              "Product"
+                            }
+                          />
+
+                          <div className="search-result-info">
+
+                            <h4>
+                              {product.name ||
+                                (isArabic
+                                  ? "منتج بدون اسم"
+                                  : "Unnamed Product")}
+                            </h4>
+
+                            <span>
+                              {product.brand ||
+                                (isArabic
+                                  ? "غير معروف"
+                                  : "Unknown")}
+                            </span>
+
+                            <strong>
+                              {(
+                                product.price ?? 0
+                              ).toLocaleString()}{" "}
+                              EGP
+                            </strong>
+
+                          </div>
+                        </button>
+                      )
+                    )
+                  ) : (
+                    <div className="search-no-results">
+                      {isArabic
+                        ? "لا توجد منتجات 🔍"
+                        : "No Products Found 🔍"}
+                    </div>
+                  )}
+
+                </div>
+              )}
           </form>
 
           <button

@@ -23,7 +23,9 @@
             #e2f2e9 100%
         );
 
-    overflow: hidden;
+    /* الاقتراحات تحت خانة البحث بتخرج
+       بره حدود الهيرو، فمش بنقصها */
+    overflow: visible;
 }
 
 .hero::after {
@@ -134,6 +136,8 @@
 =========================== */
 
 .hero-search {
+    position: relative;
+
     display: flex;
 
     align-items: stretch;
@@ -154,6 +158,12 @@
 
     box-shadow:
         0 16px 34px rgba(21, 128, 61, 0.14);
+}
+
+.hero-search-results {
+    z-index: 40;
+
+    text-align: start;
 }
 
 .hero-search input {
