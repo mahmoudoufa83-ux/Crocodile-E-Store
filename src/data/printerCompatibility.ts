@@ -284,12 +284,11 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       brand: "HP",
       code: "110A",
       printers: [
-        "Laser 107",
-        "Laser 108",
-        "Laser 135",
-        "Laser 136",
-        "Laser 137",
-        "Laser 139",
+        "Laser 108a",
+        "Laser 108w",
+        "Laser MFP 136a",
+        "Laser MFP 136w",
+        "Laser MFP 136nw",
       ],
       source:
         "https://www.hp.com/ph-en/products/ink-toner/product-details/26625540",

@@ -1567,6 +1567,20 @@ export function searchProducts(
         )
       );
 
+      /*
+       * الزائر كتب موديل طابعة فيه حروف
+       * ("136a"): الخراطيش اللي بتشتغل
+       * عليها من جدول التوافق تيجي جنب
+       * الكود اللي بالاسم، مش بدله.
+       */
+      const fitting = productsForCartridges(
+        products,
+        compatibilityCartridges(query)
+      ).filter(
+        (product) =>
+          !seen.has(String(product.id))
+      );
+
       const variants = codeVariantProducts(
         products,
         code,
@@ -1579,6 +1593,7 @@ export function searchProducts(
       return [
         ...exact,
         ...printers,
+        ...fitting,
         ...variants,
       ].slice(0, relatedLimit);
     }
