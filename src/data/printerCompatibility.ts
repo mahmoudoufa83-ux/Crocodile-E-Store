@@ -282,6 +282,20 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
     },
     {
       brand: "HP",
+      code: "110A",
+      printers: [
+        "Laser 107",
+        "Laser 108",
+        "Laser 135",
+        "Laser 136",
+        "Laser 137",
+        "Laser 139",
+      ],
+      source:
+        "https://www.hp.com/ph-en/products/ink-toner/product-details/26625540",
+    },
+    {
+      brand: "HP",
       code: "136A",
       printers: [
         "LaserJet M211",
