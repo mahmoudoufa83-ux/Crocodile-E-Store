@@ -20,7 +20,14 @@ import {
 
 import { getFirestore } from "firebase-admin/firestore";
 
-import { getAuth } from "firebase-admin/auth";
+/*
+ * مفتاح الويب العام للمشروع (نفس اللي
+ * في src/firebase.ts)، بنستخدمه في
+ * فحص توكن المستخدم عن طريق REST.
+ */
+const FIREBASE_API_KEY =
+  process.env.FIREBASE_API_KEY ??
+  "AIzaSyAtihMBJyaqePkIaANrg1O-CKHXUFEa4Lo";
 
 function readServiceAccount(): any {
   const raw =
@@ -64,6 +71,43 @@ export function getDb() {
 }
 
 /*
+ * التحقق من توكن Firebase عن طريق
+ * REST بدل firebase-admin/auth:
+ * مكتبة jose اللي بتحتاجها auth
+ * مش شغالة مع require في الـ runtime.
+ */
+async function verifyIdToken(
+  token: string
+): Promise<{ uid: string } | null> {
+  try {
+    const result = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${FIREBASE_API_KEY}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          idToken: token,
+        }),
+      }
+    );
+
+    if (!result.ok) return null;
+
+    const data: any = await result
+      .json()
+      .catch(() => null);
+
+    const uid = data?.users?.[0]?.localId;
+
+    return uid ? { uid } : null;
+  } catch {
+    return null;
+  }
+}
+
+/*
  * الطلب جاي من لوحة التحكم؟ لازم
  * التوكن بتاع المستخدم، ودور المستخدم
  * يكون admin في مجموعة users.
@@ -84,11 +128,11 @@ export async function isAdminRequest(
   if (!token) return false;
 
   try {
-    const db = getDb();
+    const decoded = await verifyIdToken(token);
 
-    const decoded = await getAuth().verifyIdToken(
-      token
-    );
+    if (!decoded) return false;
+
+    const db = getDb();
 
     const user = await db
       .collection("users")
