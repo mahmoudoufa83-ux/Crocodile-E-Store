@@ -59,18 +59,23 @@ function AdminOrders() {
               <p>
 
                 <strong>Total:</strong>{" "}
-                {order.total.toLocaleString()} EGP
+                {(order.finalTotal ?? order.total).toLocaleString()} EGP
 
               </p>
 
-              {(order.collectionFee ?? 0) > 0 && (
+              {((order.shippingCost ?? 0) > 0 ||
+                (order.collectionFee ?? 0) > 0) && (
                 <p>
 
                   <strong>Shipping:</strong>{" "}
                   {(order.shippingCost ?? 0).toLocaleString()} EGP
-                  {" · "}
-                  <strong>Collection fee:</strong>{" "}
-                  {(order.collectionFee ?? 0).toLocaleString()} EGP
+                  {(order.collectionFee ?? 0) > 0 && (
+                    <>
+                      {" · "}
+                      <strong>Collection fee:</strong>{" "}
+                      {(order.collectionFee ?? 0).toLocaleString()} EGP
+                    </>
+                  )}
                   {" · "}
                   <strong>Paid on delivery:</strong>{" "}
                   {(order.finalTotal ?? 0).toLocaleString()} EGP
@@ -207,7 +212,7 @@ function AdminOrders() {
 
                 <td>
 
-                  {order.total.toLocaleString()} EGP
+                  {(order.finalTotal ?? order.total).toLocaleString()} EGP
 
                 </td>
 

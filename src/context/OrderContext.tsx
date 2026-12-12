@@ -299,7 +299,7 @@ export function OrderProvider({
 
       try {
       await axios.post(
-        "https://crocodile-order-api-production.up.railway.app/send-order",
+        "/api/send-order",
         {
           customerName:
             order.customerName,
@@ -318,6 +318,14 @@ export function OrderProvider({
 
           paymentMethod:
             order.paymentMethod,
+
+          /*
+           * رقم الأوردر عشان يظهر في
+           * الإشعار ونقدر نوصله بسرعة.
+           */
+
+          orderId:
+            orderRef.id,
 
           /*
            * Products total.

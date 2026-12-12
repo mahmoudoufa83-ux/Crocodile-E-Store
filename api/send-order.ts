@@ -1,0 +1,172 @@
+/*
+ * =========================
+ * ORDER NOTIFICATION API
+ * =========================
+ *
+ * إشعار تليجرام لكل أوردر جديد.
+ * كان على خدمة Railway خارجية،
+ * وبقى هنا جوه الموقع نفسه.
+ *
+ * التوكن ومعرّف المحادثة في
+ * متغيّرات البيئة على Vercel
+ * (BOT_TOKEN و CHAT_ID)،
+ * مش في الكود ولا في الريبو.
+ *
+ * الإشعار لو فشل، الأوردر نفسه
+ * بيفضل محفوظ؛ الشيك أوت بيبعت
+ * الطلب هنا بعد الحفظ ومش بيستنى
+ * رد ناجح.
+ */
+
+const TELEGRAM_API = "https://api.telegram.org";
+
+const ADMIN_ORDERS_URL = "https://crocodilehp.com/admin/orders";
+
+/* قيم الدفع زي ما الموقع بيحفظها */
+const PAYMENT_LABELS: Record<string, string> = {
+  "Cash On Delivery": "الدفع عند الاستلام",
+  InstaPay: "إنستاباي",
+};
+
+/* 28540 -> 28,540 */
+function money(value: unknown): string {
+  const amount = Number(value);
+
+  if (!Number.isFinite(amount)) return "0";
+
+  return amount.toLocaleString("en-US");
+}
+
+export default async function handler(
+  request: any,
+  response: any
+) {
+  if (request.method !== "POST") {
+    response
+      .status(405)
+      .json({ success: false, message: "Method not allowed." });
+
+    return;
+  }
+
+  const botToken = process.env.BOT_TOKEN;
+  const chatId = process.env.CHAT_ID;
+
+  if (!botToken || !chatId) {
+    response.status(500).json({
+      success: false,
+      message: "Telegram is not configured.",
+    });
+
+    return;
+  }
+
+  const order = request.body ?? {};
+
+  const items = Array.isArray(order.items)
+    ? order.items
+    : [];
+
+  /*
+   * الإجمالي اللي العميل بيدفعه
+   * (بعد الشحن ورسوم التحصيل).
+   */
+  const total =
+    order.finalTotal ?? order.total ?? 0;
+
+  const shipping = Number(
+    order.shippingCost ?? 0
+  );
+
+  const collectionFee = Number(
+    order.collectionFee ?? 0
+  );
+
+  const lines = [
+    "🛒 أوردر جديد",
+    "",
+    `👤 الاسم: ${order.customerName ?? ""}`,
+    `📧 الإيميل: ${order.email ?? ""}`,
+    `📞 الموبايل: ${order.phone ?? ""}`,
+    `🏙️ المدينة: ${order.city ?? ""}`,
+    `📍 العنوان: ${order.address ?? ""}`,
+    `💳 الدفع: ${
+      PAYMENT_LABELS[order.paymentMethod] ??
+      order.paymentMethod ??
+      ""
+    }`,
+    "",
+    "━━━━━━━━━━━━━━",
+    "",
+    ...items.map(
+      (item: any) =>
+        `• ${item?.name ?? ""} × ${
+          item?.quantity ?? ""
+        }\n${money(item?.price)} جنيه`
+    ),
+    "",
+    "━━━━━━━━━━━━━━",
+    "",
+    ...(shipping > 0
+      ? [`🚚 الشحن: ${money(shipping)} جنيه`]
+      : []),
+    ...(collectionFee > 0
+      ? [
+          `💵 رسوم التحصيل: ${money(
+            collectionFee
+          )} جنيه`,
+        ]
+      : []),
+    `💰 الإجمالي: ${money(total)} جنيه`,
+  ];
+
+  if (order.orderId) {
+    lines.push(
+      "",
+      `🆔 رقم الأوردر: ${order.orderId}`
+    );
+  }
+
+  lines.push(`🔗 ${ADMIN_ORDERS_URL}`);
+
+  try {
+    const result = await fetch(
+      `${TELEGRAM_API}/bot${botToken}/sendMessage`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: lines.join("\n"),
+          disable_web_page_preview: true,
+        }),
+      }
+    );
+
+    const data: any = await result
+      .json()
+      .catch(() => ({}));
+
+    if (!result.ok || !data?.ok) {
+      response.status(500).json({
+        success: false,
+        message:
+          "Failed to send Telegram notification.",
+      });
+
+      return;
+    }
+
+    response.status(200).json({
+      success: true,
+      message: "Telegram notification sent.",
+    });
+  } catch {
+    response.status(500).json({
+      success: false,
+      message: "Failed to send Telegram notification.",
+    });
+  }
+}
