@@ -17,12 +17,12 @@
  * والـ sweep بياخده بعدين.
  */
 
-import { getDb } from "./_admin";
+import { getDb } from "./_admin.js";
 
 import {
   buildOrderMessage,
   sendTelegramMessage,
-} from "./_telegram";
+} from "./_telegram.js";
 
 export default async function handler(
   request: any,

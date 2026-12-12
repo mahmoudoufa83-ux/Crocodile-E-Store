@@ -22,12 +22,12 @@ import {
   getDb,
   isAdminRequest,
   isCronRequest,
-} from "./_admin";
+} from "./_admin.js";
 
 import {
   buildOrderMessage,
   sendTelegramMessage,
-} from "./_telegram";
+} from "./_telegram.js";
 
 const MAX_ORDERS = 25;
 
