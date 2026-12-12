@@ -1,5 +1,11 @@
 import "../styles/AdminProducts.css";
 
+import { useEffect, useRef } from "react";
+
+import axios from "axios";
+
+import { auth } from "../firebase";
+
 import { useOrders } from "../context/OrderContext";
 
 function AdminOrders() {
@@ -8,7 +14,60 @@ function AdminOrders() {
     orders,
     updateOrderStatus,
     deleteOrder,
+    refreshOrders,
   } = useOrders();
+
+  const swept = useRef(false);
+
+  /*
+   * لو فيه أوردر ما اتبعتش على تليجرام
+   * (الشيك أوت قفل قبل الإرسال مثلًا)،
+   * بنجرّب تاني أول ما الأدمن يفتح
+   * الصفحة بدل ما نستنى الـ cron.
+   */
+  useEffect(() => {
+    if (swept.current) return;
+
+    swept.current = true;
+
+    let cancelled = false;
+
+    async function sweep() {
+      try {
+        const user = auth.currentUser;
+
+        if (!user) return;
+
+        const token = await user.getIdToken();
+
+        const result = await axios.post(
+          "/api/sweep-orders",
+          {},
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+            timeout: 20000,
+          }
+        );
+
+        if (
+          !cancelled &&
+          (result.data?.sent ?? 0) > 0
+        ) {
+          await refreshOrders();
+        }
+      } catch {
+        /* الفحص بيفشل بصمت، مش مشكلة */
+      }
+    }
+
+    sweep();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [refreshOrders]);
 
   return (
 
@@ -89,6 +148,17 @@ function AdminOrders() {
                 {order.status}
 
               </p>
+
+              {order.notified === false && (
+                <p
+                  style={{
+                    color: "#b42318",
+                    fontWeight: 600,
+                  }}
+                >
+                  ⚠️ الإشعار ما وصلش على تليجرام
+                </p>
+              )}
 
               <p>
 
@@ -219,6 +289,20 @@ function AdminOrders() {
                 <td>
 
                   {order.status}
+
+                  {order.notified === false && (
+                    <span
+                      title="الإشعار ما وصلش على تليجرام"
+                      style={{
+                        display: "inline-block",
+                        marginInlineStart: "6px",
+                        color: "#b42318",
+                        fontWeight: 600,
+                      }}
+                    >
+                      ⚠️
+                    </span>
+                  )}
 
                 </td>
 

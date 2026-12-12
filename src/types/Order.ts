@@ -39,6 +39,17 @@ export interface Order {
   paymentMethod: string;
 
   userId: string;
+
+  /*
+   * الإشعار على تليجرام: false يعني
+   * لسه ما اتبعتش، وبيتحول true بعد
+   * ما تليجرام يقبل الرسالة.
+   */
+  notified?: boolean;
+
+  notifiedAt?: string;
+
+  notifyError?: string | null;
 }
 
 export interface OrderData {

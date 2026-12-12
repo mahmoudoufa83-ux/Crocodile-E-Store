@@ -1,21 +1,15 @@
 /*
  * =========================
- * ORDER NOTIFICATION API
+ * TELEGRAM HELPERS
  * =========================
  *
- * إشعار تليجرام لكل أوردر جديد.
- * كان على خدمة Railway خارجية،
- * وبقى هنا جوه الموقع نفسه.
+ * بناء رسالة الأوردر وإرسالها.
+ * مستخدمة من /api/notify-order
+ * ومن /api/sweep-orders.
  *
  * التوكن ومعرّف المحادثة في
  * متغيّرات البيئة على Vercel
- * (BOT_TOKEN و CHAT_ID)،
- * مش في الكود ولا في الريبو.
- *
- * الإشعار لو فشل، الأوردر نفسه
- * بيفضل محفوظ؛ الشيك أوت بيبعت
- * الطلب هنا بعد الحفظ ومش بيستنى
- * رد ناجح.
+ * (BOT_TOKEN و CHAT_ID).
  */
 
 const TELEGRAM_API = "https://api.telegram.org";
@@ -81,33 +75,10 @@ function cleanEmail(value: unknown): string {
   return raw;
 }
 
-export default async function handler(
-  request: any,
-  response: any
-) {
-  if (request.method !== "POST") {
-    response
-      .status(405)
-      .json({ success: false, message: "Method not allowed." });
-
-    return;
-  }
-
-  const botToken = process.env.BOT_TOKEN;
-  const chatId = process.env.CHAT_ID;
-
-  if (!botToken || !chatId) {
-    response.status(500).json({
-      success: false,
-      message: "Telegram is not configured.",
-    });
-
-    return;
-  }
-
-  const order = request.body ?? {};
-
-  const items = Array.isArray(order.items)
+export function buildOrderMessage(
+  order: any
+): string {
+  const items = Array.isArray(order?.items)
     ? order.items
     : [];
 
@@ -116,40 +87,40 @@ export default async function handler(
    * (بعد الشحن ورسوم التحصيل).
    */
   const total =
-    order.finalTotal ?? order.total ?? 0;
+    order?.finalTotal ?? order?.total ?? 0;
 
   const shipping = Number(
-    order.shippingCost ?? 0
+    order?.shippingCost ?? 0
   );
 
   const collectionFee = Number(
-    order.collectionFee ?? 0
+    order?.collectionFee ?? 0
   );
 
   const lines = [
     "🛒 أوردر جديد",
     "",
-    `👤 الاسم: ${order.customerName ?? ""}`,
+    `👤 الاسم: ${order?.customerName ?? ""}`,
   ];
 
-  const email = cleanEmail(order.email);
+  const email = cleanEmail(order?.email);
 
   if (email) {
     lines.push(`📧 الإيميل: ${email}`);
   }
 
-  const phone = localPhone(order.phone);
+  const phone = localPhone(order?.phone);
 
   if (phone) {
     lines.push(`📞 الموبايل: ${phone}`);
   }
 
   lines.push(
-    `🏙️ المدينة: ${order.city ?? ""}`,
-    `📍 العنوان: ${order.address ?? ""}`,
+    `🏙️ المدينة: ${order?.city ?? ""}`,
+    `📍 العنوان: ${order?.address ?? ""}`,
     `💳 الدفع: ${
-      PAYMENT_LABELS[order.paymentMethod] ??
-      order.paymentMethod ??
+      PAYMENT_LABELS[order?.paymentMethod] ??
+      order?.paymentMethod ??
       ""
     }`,
     "",
@@ -184,14 +155,27 @@ export default async function handler(
     `💰 الإجمالي: ${money(total)} جنيه`
   );
 
-  if (order.orderId) {
-    lines.push(
-      "",
-      `🆔 رقم الأوردر: ${order.orderId}`
-    );
+  if (order?.id) {
+    lines.push("", `🆔 رقم الأوردر: ${order.id}`);
   }
 
   lines.push(`🔗 ${ADMIN_ORDERS_URL}`);
+
+  return lines.join("\n");
+}
+
+export async function sendTelegramMessage(
+  text: string
+): Promise<{ ok: boolean; error?: string }> {
+  const botToken = process.env.BOT_TOKEN;
+  const chatId = process.env.CHAT_ID;
+
+  if (!botToken || !chatId) {
+    return {
+      ok: false,
+      error: "Telegram is not configured.",
+    };
+  }
 
   try {
     const result = await fetch(
@@ -203,7 +187,7 @@ export default async function handler(
         },
         body: JSON.stringify({
           chat_id: chatId,
-          text: lines.join("\n"),
+          text,
           disable_web_page_preview: true,
         }),
       }
@@ -214,23 +198,20 @@ export default async function handler(
       .catch(() => ({}));
 
     if (!result.ok || !data?.ok) {
-      response.status(500).json({
-        success: false,
-        message:
-          "Failed to send Telegram notification.",
-      });
-
-      return;
+      return {
+        ok: false,
+        error:
+          data?.description ??
+          "Telegram rejected the message.",
+      };
     }
 
-    response.status(200).json({
-      success: true,
-      message: "Telegram notification sent.",
-    });
-  } catch {
-    response.status(500).json({
-      success: false,
-      message: "Failed to send Telegram notification.",
-    });
+    return { ok: true };
+  } catch (error: any) {
+    return {
+      ok: false,
+      error:
+        error?.message ?? "Telegram request failed.",
+    };
   }
 }

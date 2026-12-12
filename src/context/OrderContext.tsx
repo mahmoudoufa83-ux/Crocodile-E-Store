@@ -282,6 +282,14 @@ export function OrderProvider({
             new Date().toISOString(),
 
           status: "Pending",
+
+          /*
+           * لسه ما اتبعتش على تليجرام.
+           * بتتحول لـ true بعد ما تليجرام
+           * يقبل الرسالة بس.
+           */
+
+          notified: false,
         }
       );
 
@@ -298,69 +306,12 @@ export function OrderProvider({
        */
 
       try {
-      await axios.post(
-        "/api/send-order",
-        {
-          customerName:
-            order.customerName,
-
-          email:
-            order.email,
-
-          phone:
-            order.phone,
-
-          city:
-            order.city,
-
-          address:
-            order.address,
-
-          paymentMethod:
-            order.paymentMethod,
-
-          /*
-           * رقم الأوردر عشان يظهر في
-           * الإشعار ونقدر نوصله بسرعة.
-           */
-
-          orderId:
-            orderRef.id,
-
-          /*
-           * Products total.
-           */
-
-          total:
-            productsTotal,
-
-          /*
-           * Shipping price.
-           */
-
-          shippingCost,
-
-          /*
-           * Final total.
-           */
-
-          finalTotal,
-
-          items:
-            order.items.map(
-              (item) => ({
-                name:
-                  item.name,
-
-                quantity:
-                  item.quantity,
-
-                price:
-                  item.price,
-              })
-            ),
-        }
-      );
+        await axios.post(
+          "/api/notify-order",
+          {
+            orderId: orderRef.id,
+          }
+        );
       } catch (notifyError) {
         console.error(
           "Order notification failed",
