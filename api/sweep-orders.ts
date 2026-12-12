@@ -29,6 +29,8 @@ import {
   sendTelegramMessage,
 } from "./lib/telegram.js";
 
+import { assignMissingOrderNumbers } from "./lib/orderNumber.js";
+
 const MAX_ORDERS = 25;
 
 const MAX_AGE_MS =
@@ -55,6 +57,21 @@ export default async function handler(
 
   try {
     const db = getDb();
+
+    /*
+     * أرقام الأوردرات القديمة اللي
+     * اتكتبت قبل الأرقام: بتتملى مرة
+     * واحدة، والصفحة دي بتتنادى من
+     * لوحة التحكم كل مرة.
+     */
+    try {
+      await assignMissingOrderNumbers();
+    } catch (numberError) {
+      console.error(
+        "Order numbering failed",
+        numberError
+      );
+    }
 
     const cutoff = Date.now() - MAX_AGE_MS;
 

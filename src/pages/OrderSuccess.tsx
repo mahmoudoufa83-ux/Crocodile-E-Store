@@ -7,6 +7,8 @@ import { translations } from "../translations";
 
 type SuccessState = {
   orderId?: string;
+
+  orderNumber?: number | null;
   items?: {
     id: string | number;
     name: string;
@@ -71,7 +73,11 @@ function OrderSuccess() {
         <div className="instapay-box">
           <h2>{t.success.orderNumber}</h2>
 
-          <p className="order-id">{state.orderId}</p>
+          <p className="order-id">
+            {state.orderNumber
+              ? `#${state.orderNumber}`
+              : state.orderId}
+          </p>
 
           <Link
             to="/track"

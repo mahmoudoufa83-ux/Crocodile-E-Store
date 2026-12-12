@@ -34,7 +34,10 @@ type OrderContextType = {
 
   addOrder: (
     order: OrderData
-  ) => Promise<string>;
+  ) => Promise<{
+    id: string;
+    orderNumber: number | null;
+  }>;
 
   updateOrderStatus: (
     id: string,
@@ -188,7 +191,10 @@ export function OrderProvider({
 
   async function addOrder(
     order: OrderData
-  ): Promise<string> {
+  ): Promise<{
+    id: string;
+    orderNumber: number | null;
+  }> {
     try {
       /*
        * Products total.
@@ -305,13 +311,24 @@ export function OrderProvider({
        * يفضل محفوظ والعميل مايشوفش خطأ.
        */
 
+      let orderNumber: number | null = null;
+
       try {
-        await axios.post(
+        const notifyResponse = await axios.post(
           "/api/notify-order",
           {
             orderId: orderRef.id,
           }
         );
+
+        /*
+         * السيرفر بيرجّع الرقم القصير
+         * اللي اتحسب في transaction.
+         */
+        orderNumber =
+          Number(
+            notifyResponse?.data?.orderNumber
+          ) || null;
       } catch (notifyError) {
         console.error(
           "Order notification failed",
@@ -335,7 +352,10 @@ export function OrderProvider({
         "✅ Order Saved Successfully"
       );
 
-      return orderRef.id;
+      return {
+        id: orderRef.id,
+        orderNumber,
+      };
     } catch (error) {
       console.error(
         "Order Error:",

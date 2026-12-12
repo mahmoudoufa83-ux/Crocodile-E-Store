@@ -3,7 +3,8 @@ import type { CartItem } from "../context/CartContext";
 export type OrderStatus =
   | "Pending"
   | "Processing"
-  | "Delivered";
+  | "Delivered"
+  | "Cancelled";
 
 export interface Order {
   id: string;

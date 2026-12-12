@@ -15,10 +15,15 @@ export type LocalOrderItem = {
   name: string;
   quantity: number;
   price: number;
+  image?: string;
 };
 
 export type LocalOrder = {
   id: string;
+
+  /* الرقم القصير اللي العميل بيشوفه */
+  orderNumber?: number | null;
+
   date: string;
   total: number;
   paymentMethod: string;

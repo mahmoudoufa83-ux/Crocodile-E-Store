@@ -24,6 +24,8 @@ import {
   sendTelegramMessage,
 } from "./lib/telegram.js";
 
+import { assignOrderNumber } from "./lib/orderNumber.js";
+
 export default async function handler(
   request: any,
   response: any
@@ -73,11 +75,22 @@ export default async function handler(
       ...snapshot.data(),
     } as any;
 
+    /*
+     * رقم الطلب القصير (#1001…):
+     * بيتحسب هنا على السيرفر جوه
+     * transaction، قبل الإشعار، عشان
+     * العميل يشوفه على طول.
+     */
+    const orderNumber = await assignOrderNumber(
+      orderId
+    );
+
     /* اتبعتت قبل كده */
     if (order.notified === true) {
       response.status(200).json({
         success: true,
         already: true,
+        orderNumber,
       });
 
       return;
@@ -119,6 +132,7 @@ export default async function handler(
     response.status(200).json({
       success: true,
       already: false,
+      orderNumber,
     });
   } catch (error: any) {
     response.status(500).json({

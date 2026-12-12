@@ -351,9 +351,9 @@ const en = {
   track: {
     title: "Track Order",
     subtitle:
-      "Orders placed from this device. If you have another order number, message us on WhatsApp.",
+      "Enter the order number you received after checkout to see its status and what to pay on delivery.",
     empty:
-      "No orders saved on this device yet. If you ordered from another device, send us the order number on WhatsApp.",
+      "No orders saved on this device yet. Enter your order number above, or message us on WhatsApp.",
     orderNumber: "Order number",
     date: "Date",
     total: "Total",
@@ -363,6 +363,18 @@ const en = {
       "Order status is confirmed on WhatsApp. Tap the button and send us your order number and we will tell you the latest update.",
     whatsapp: "Ask about this order",
     shop: "Browse products",
+    preparingNumber: "Order number is being prepared",
+    lookupPlaceholder: "Enter your order number, e.g. 1001",
+    lookupButton: "Search",
+    lookupSearching: "Searching…",
+    lookupNotFound:
+      "No order with that number. Check it, or message us on WhatsApp.",
+    lookupError:
+      "We could not load the order right now. Please try again shortly.",
+    localTitle: "Orders placed from this device",
+    shipping: "Shipping",
+    collectionFee: "Collection fee",
+    collect: "To pay on delivery",
   },
 
   footer: {

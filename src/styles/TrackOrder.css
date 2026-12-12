@@ -3,13 +3,13 @@
 ========================= */
 
 .track-page {
-  padding: 120px 8% 80px;
+  padding: 116px 8% 80px;
   background: #f5f7f5;
   min-height: 100vh;
 }
 
 .track-container {
-  max-width: 900px;
+  max-width: 760px;
   margin: 0 auto;
 }
 
@@ -20,181 +20,289 @@
 }
 
 .track-subtitle {
-  margin: 0 0 28px;
+  margin: 0 0 22px;
   color: #5c6b5f;
   line-height: 1.8;
 }
 
-.track-empty {
-  background: #ffffff;
-  border: 1px solid #e6efe8;
-  border-radius: 16px;
-  padding: 40px 28px;
-  text-align: center;
+/* ---------- البحث ---------- */
+
+.track-search {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 14px;
 }
 
-.track-empty p {
-  margin: 0 0 20px;
-  color: #4a5a4d;
-  line-height: 1.9;
+.track-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #d9e5dc;
+  border-radius: 12px;
+  font-size: 15px;
+  background: #ffffff;
+  color: #1f3d24;
 }
+
+.track-search input:focus {
+  outline: 2px solid #cfe6d6;
+  border-color: #8fbf9e;
+}
+
+.track-search button {
+  flex: 0 0 auto;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #1f6b3f;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.track-search button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.track-error {
+  margin: 0 0 14px;
+  color: #b42318;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.track-section {
+  margin: 26px 0 10px;
+  font-size: 16px;
+  color: #1f3d24;
+}
+
+/* ---------- الكارت ---------- */
 
 .track-list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .track-card {
   background: #ffffff;
   border: 1px solid #e6efe8;
   border-radius: 16px;
-  padding: 22px;
+  padding: 18px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
 }
 
-.track-card header {
+.track-card-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-
-  border-bottom: 1px dashed #e2ece4;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eef3ef;
 }
 
-.track-label {
-  display: block;
-  font-size: 12px;
-  color: #7b8a7e;
-  margin-bottom: 4px;
-}
-
-.track-id {
-  font-size: 16px;
+.track-number {
+  margin: 0 0 4px;
+  font-size: 19px;
   color: #1f3d24;
-  word-break: break-all;
 }
 
 .track-date {
   font-size: 13px;
-  color: #7b8a7e;
+  color: #6d7d71;
+}
+
+.track-chip {
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
   white-space: nowrap;
 }
 
+.track-chip.pending {
+  background: #fff3dd;
+  color: #8a5a00;
+}
+
+.track-chip.processing {
+  background: #e6efff;
+  color: #1d4ed8;
+}
+
+.track-chip.delivered {
+  background: #e4f5ea;
+  color: #0b6b3a;
+}
+
+.track-chip.cancelled {
+  background: #f1f3f2;
+  color: #6d7d71;
+}
+
+/* ---------- المنتجات ---------- */
+
 .track-items {
   list-style: none;
-  margin: 0 0 14px;
-  padding: 0;
-
+  margin: 0;
+  padding: 14px 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .track-items li {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 12px;
-
-  font-size: 14px;
 }
 
-.track-items a {
-  color: #2f7d3a;
+.track-items img,
+.track-thumb {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  border: 1px solid #eef3ef;
+  background: #f6f9f7;
+  object-fit: contain;
+}
+
+.track-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.track-item-text a,
+.track-item-text > span {
+  color: #1f3d24;
+  font-size: 14.5px;
+  line-height: 1.6;
   text-decoration: none;
 }
 
-.track-items a:hover {
+.track-item-text a:hover {
   text-decoration: underline;
 }
 
-.track-items span {
-  color: #5c6b5f;
-  white-space: nowrap;
+.track-item-line {
+  font-size: 13px;
+  color: #6d7d71;
 }
 
-.track-totals {
+/* ---------- الفلوس ---------- */
+
+.track-money {
+  border-top: 1px solid #eef3ef;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: #3c4b40;
+}
+
+.track-money > div {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-
-  padding-top: 12px;
-  border-top: 1px dashed #e2ece4;
-
-  font-size: 14px;
-  color: #4a5a4d;
 }
 
-.track-note {
-  margin: 14px 0;
-  font-size: 13px;
-  color: #7b8a7e;
-  line-height: 1.8;
+.track-collect {
+  margin-top: 4px;
+  padding: 11px 13px;
+  background: #f0f7f2;
+  border-radius: 10px;
+  font-size: 15px;
+  color: #1f3d24;
+}
+
+.track-collect strong {
+  font-size: 16px;
+}
+
+/* ---------- الزرار ---------- */
+
+.track-action {
+  display: block;
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: #1f6b3f;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.track-action:hover {
+  background: #17552f;
+}
+
+/* ---------- فاضي ---------- */
+
+.track-empty {
+  background: #ffffff;
+  border: 1px solid #e6efe8;
+  border-radius: 16px;
+  padding: 34px 24px;
+  text-align: center;
+}
+
+.track-empty p {
+  margin: 0 0 18px;
+  color: #4a5a4d;
+  line-height: 1.9;
 }
 
 .track-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 12px 22px;
-
-  border-radius: 10px;
-
-  background: #5aa860;
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 12px;
+  background: #1f6b3f;
   color: #ffffff;
-
-  font-weight: 600;
-  font-size: 14px;
-
   text-decoration: none;
+  font-weight: 700;
 }
 
-.track-btn.whatsapp {
-  background: #25d366;
-  color: #0b3d1e;
-}
+/* ---------- الموبايل ---------- */
 
-.track-btn:hover {
-  filter: brightness(0.96);
-}
-
-html.dark .track-page {
-  background: #101a13;
-}
-
-html.dark .track-card,
-html.dark .track-empty {
-  background: #16221a;
-  border-color: #26382a;
-}
-
-html.dark .track-container h1,
-html.dark .track-id {
-  color: #e8f3ea;
-}
-
-html.dark .track-subtitle,
-html.dark .track-empty p,
-html.dark .track-items span,
-html.dark .track-totals {
-  color: #a9bbac;
-}
-
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .track-page {
-    padding: 110px 16px 90px;
+    padding: 96px 14px 56px;
+  }
+
+  .track-container h1 {
+    font-size: 23px;
+  }
+
+  .track-subtitle {
+    font-size: 14px;
   }
 
   .track-card {
-    padding: 18px;
+    padding: 14px;
+    border-radius: 14px;
   }
 
-  .track-totals {
-    flex-direction: column;
-    gap: 6px;
+  .track-number {
+    font-size: 17px;
+  }
+
+  .track-search button {
+    padding: 13px 18px;
+  }
+
+  .track-items img,
+  .track-thumb {
+    width: 46px;
+    height: 46px;
   }
 }

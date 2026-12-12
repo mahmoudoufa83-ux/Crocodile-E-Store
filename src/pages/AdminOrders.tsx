@@ -203,6 +203,17 @@ function AdminOrders() {
                 </button>
 
                 <button
+                  onClick={() =>
+                    updateOrderStatus(
+                      order.id,
+                      "Cancelled"
+                    )
+                  }
+                >
+                  Cancelled
+                </button>
+
+                <button
                   onClick={() => {
 
                     const confirmDelete =
@@ -356,6 +367,19 @@ function AdminOrders() {
                   >
 
                     Delivered
+
+                  </button>
+
+                  <button
+                    onClick={() =>
+                      updateOrderStatus(
+                        order.id,
+                        "Cancelled"
+                      )
+                    }
+                  >
+
+                    Cancelled
 
                   </button>
 

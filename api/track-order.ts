@@ -1,0 +1,154 @@
+/*
+ * =========================
+ * TRACK ONE ORDER
+ * =========================
+ *
+ * العميل بيدوّر برقم الطلب القصير
+ * (#1001) أو بالـ id القديم الطويل.
+ *
+ * بيرجع بيانات الكارت بس: مفيش
+ * تليفون ولا عنوان ولا إيميل ولا
+ * userId. اسم العميل أول كلمة بس.
+ */
+
+import { getDb } from "./lib/admin.js";
+
+function firstName(value: unknown): string {
+  const full = String(value ?? "").trim();
+
+  if (!full) return "";
+
+  return full.split(/\s+/)[0];
+}
+
+function publicOrder(doc: any) {
+  const data = doc.data() ?? {};
+
+  const items = Array.isArray(data.items)
+    ? data.items.map((item: any) => ({
+        id: item?.id ?? "",
+
+        name: String(item?.name ?? ""),
+
+        quantity: Number(item?.quantity ?? 0),
+
+        price: Number(item?.price ?? 0),
+
+        image: String(item?.image ?? ""),
+      }))
+    : [];
+
+  return {
+    id: doc.id,
+
+    orderNumber:
+      typeof data.orderNumber === "number"
+        ? data.orderNumber
+        : null,
+
+    date: String(data.date ?? ""),
+
+    status: String(data.status ?? "Pending"),
+
+    items,
+
+    total: Number(data.total ?? 0),
+
+    shippingCost: Number(data.shippingCost ?? 0),
+
+    collectionFee: Number(
+      data.collectionFee ?? 0
+    ),
+
+    finalTotal: Number(data.finalTotal ?? 0),
+
+    paymentMethod: String(
+      data.paymentMethod ?? ""
+    ),
+
+    customerFirstName: firstName(
+      data.customerName
+    ),
+  };
+}
+
+export default async function handler(
+  request: any,
+  response: any
+) {
+  const raw = String(
+    request.query?.q ??
+      request.query?.id ??
+      ""
+  ).trim();
+
+  const query = raw.replace(/^#/, "");
+
+  if (!query) {
+    response.status(400).json({
+      success: false,
+      message: "q is required.",
+    });
+
+    return;
+  }
+
+  try {
+    const db = getDb();
+
+    let doc: any = null;
+
+    /* رقم قصير */
+    if (/^\d+$/.test(query)) {
+      const byNumber = await db
+        .collection("orders")
+        .where(
+          "orderNumber",
+          "==",
+          Number(query)
+        )
+        .limit(1)
+        .get();
+
+      if (!byNumber.empty) {
+        doc = byNumber.docs[0];
+      }
+    }
+
+    /* الـ id القديم (أو أي id) */
+    if (!doc) {
+      const byId = await db
+        .collection("orders")
+        .doc(query)
+        .get();
+
+      if (byId.exists) doc = byId;
+    }
+
+    if (!doc) {
+      response.status(404).json({
+        success: false,
+        message: "Order not found.",
+      });
+
+      return;
+    }
+
+    response.setHeader(
+      "Cache-Control",
+      "no-store"
+    );
+
+    response.status(200).json({
+      success: true,
+      order: publicOrder(doc),
+    });
+  } catch (error: any) {
+    response.status(500).json({
+      success: false,
+      message: String(
+        error?.message ?? "Failed."
+      ),
+    });
+  }
+}

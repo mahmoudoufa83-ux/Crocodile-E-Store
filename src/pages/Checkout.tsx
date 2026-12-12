@@ -285,7 +285,8 @@ function Checkout() {
         );
       }
 
-      const orderId = await addOrder({
+      const { id: orderId, orderNumber } =
+        await addOrder({
         customerName:
           customerName.trim(),
 
@@ -360,10 +361,12 @@ function Checkout() {
         name: item.name,
         quantity: item.quantity,
         price: item.price,
+        image: item.image,
       }));
 
       saveLocalOrder({
         id: orderId,
+        orderNumber,
         date: new Date().toISOString(),
         total: finalTotal,
         paymentMethod,
@@ -376,6 +379,7 @@ function Checkout() {
       navigate("/order-success", {
         state: {
           orderId,
+          orderNumber,
           paymentMethod,
           finalTotal,
           shippingCost,
