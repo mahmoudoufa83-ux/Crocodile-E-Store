@@ -22,6 +22,7 @@ import { translations } from "./translations";
 
 const Home = lazy(() => import("./pages/Home"));
 const Products = lazy(() => import("./pages/Products"));
+const Compare = lazy(() => import("./pages/Compare"));
 const ProductDetails = lazy(() => import("./pages/ProductDetails"));
 const Cart = lazy(() => import("./pages/Cart"));
 const Wishlist = lazy(() => import("./pages/Wishlist"));
@@ -120,6 +121,11 @@ function App() {
         <Route
           path="/products"
           element={<Products />}
+        />
+
+        <Route
+          path="/compare"
+          element={<Compare />}
         />
 
         <Route
