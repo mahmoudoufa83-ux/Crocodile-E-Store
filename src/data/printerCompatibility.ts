@@ -271,9 +271,7 @@ export const PRINTER_COMPATIBILITY: PrinterCompatibility[] =
       code: "107A",
       printers: [
         "Laser 107",
-        "Laser 108",
         "Laser 135",
-        "Laser 136",
         "Laser 137",
         "Laser 139",
       ],
