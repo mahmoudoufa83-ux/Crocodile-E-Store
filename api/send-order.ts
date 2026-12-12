@@ -37,6 +37,50 @@ function money(value: unknown): string {
   return amount.toLocaleString("en-US");
 }
 
+/*
+ * ‫+201222208253 / 00201222208253
+ * -> 01222208253
+ */
+function localPhone(value: unknown): string {
+  const raw = String(value ?? "").replace(
+    /[\s\-()]/g,
+    ""
+  );
+
+  if (!raw) return "";
+
+  if (raw.startsWith("+20")) {
+    return `0${raw.slice(3)}`;
+  }
+
+  if (raw.startsWith("0020")) {
+    return `0${raw.slice(4)}`;
+  }
+
+  /* 20 + 10 أرقام = نفس الرقم بالكود الدولي */
+  if (/^20\d{10}$/.test(raw)) {
+    return `0${raw.slice(2)}`;
+  }
+
+  return raw;
+}
+
+/*
+ * الإيميل بيتشال لو فاضي أو مش
+ * إيميل أصلًا (نقطة لوحدها مثلًا).
+ */
+function cleanEmail(value: unknown): string {
+  const raw = String(value ?? "").trim();
+
+  if (!raw) return "";
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) {
+    return "";
+  }
+
+  return raw;
+}
+
 export default async function handler(
   request: any,
   response: any
@@ -86,8 +130,21 @@ export default async function handler(
     "🛒 أوردر جديد",
     "",
     `👤 الاسم: ${order.customerName ?? ""}`,
-    `📧 الإيميل: ${order.email ?? ""}`,
-    `📞 الموبايل: ${order.phone ?? ""}`,
+  ];
+
+  const email = cleanEmail(order.email);
+
+  if (email) {
+    lines.push(`📧 الإيميل: ${email}`);
+  }
+
+  const phone = localPhone(order.phone);
+
+  if (phone) {
+    lines.push(`📞 الموبايل: ${phone}`);
+  }
+
+  lines.push(
     `🏙️ المدينة: ${order.city ?? ""}`,
     `📍 العنوان: ${order.address ?? ""}`,
     `💳 الدفع: ${
@@ -106,19 +163,26 @@ export default async function handler(
     ),
     "",
     "━━━━━━━━━━━━━━",
-    "",
-    ...(shipping > 0
-      ? [`🚚 الشحن: ${money(shipping)} جنيه`]
-      : []),
-    ...(collectionFee > 0
-      ? [
-          `💵 رسوم التحصيل: ${money(
-            collectionFee
-          )} جنيه`,
-        ]
-      : []),
-    `💰 الإجمالي: ${money(total)} جنيه`,
-  ];
+    ""
+  );
+
+  if (shipping > 0) {
+    lines.push(
+      `🚚 الشحن: ${money(shipping)} جنيه`
+    );
+  }
+
+  if (collectionFee > 0) {
+    lines.push(
+      `💵 رسوم التحصيل: ${money(
+        collectionFee
+      )} جنيه`
+    );
+  }
+
+  lines.push(
+    `💰 الإجمالي: ${money(total)} جنيه`
+  );
 
   if (order.orderId) {
     lines.push(
