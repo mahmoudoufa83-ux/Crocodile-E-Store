@@ -59,6 +59,45 @@ function money(value: number): string {
   return value.toLocaleString("en-US");
 }
 
+/* سرعة مختصرة تنفع على الموبايل */
+function compactSpeed(line: string): string {
+  if (!line) return "";
+
+  if (/حرف\/ثانية/.test(line)) {
+    const chars = line.match(/(\d+)\s*حرف\/ثانية/);
+
+    return chars ? `${chars[1]} حرف/ث` : line;
+  }
+
+  const photos = [
+    ...line.matchAll(/(\d+(?:\.\d+)?)\s*صورة\s*\/\s*دقيقة/g),
+  ].map((match) => match[1]);
+
+  if (photos.length) {
+    return photos.length >= 2
+      ? `${photos[0]} أسود / ${photos[1]} ألوان صورة/د`
+      : `${photos[0]} صورة/د`;
+  }
+
+  const pages = [
+    ...line.matchAll(/(\d+)\s*صفحة\s*\/\s*دقيقة/g),
+  ].map((match) => match[1]);
+
+  if (!pages.length) return line;
+
+  const colour = /ألوان/.test(line);
+
+  const a4 = /A4|Letter/i.test(line);
+
+  if (colour && pages.length >= 2) {
+    return `${pages[0]} أسود / ${pages[1]} ألوان ص/د`;
+  }
+
+  if (colour) return `${pages[0]} ص/د (أسود وألوان)`;
+
+  return a4 ? `${pages[0]} ص/د (A4)` : `${pages[0]} ص/د`;
+}
+
 function availability(
   product: Product | undefined
 ): string {
@@ -328,9 +367,9 @@ function Compare() {
     {
       label: "سرعة الطباعة",
       value: (product) =>
-        specValue(product, [
-          "سرعة الطباعة",
-        ]) || "غير متوفر",
+        compactSpeed(
+          specValue(product, ["سرعة الطباعة"])
+        ) || "غير متوفر",
     },
     {
       label: "أقصى مقاس ورق",
@@ -375,6 +414,37 @@ function Compare() {
 
         <h1>مقارنة طابعتين</h1>
 
+        <style>{`
+          @media (max-width: 640px) {
+            .cmp-wrap { padding-inline-start: 0 !important; overflow-x: visible !important; }
+            .cmp-table { display: block; font-size: 12.5px !important; }
+            .cmp-table thead, .cmp-table tbody { display: block; }
+            .cmp-table tr {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              column-gap: 10px;
+              padding: 8px 0;
+              border-bottom: 1px solid #eee;
+            }
+            .cmp-table th, .cmp-table td {
+              padding: 0 !important;
+              border: 0 !important;
+              min-width: 0 !important;
+              white-space: normal !important;
+              font-size: 12.5px !important;
+            }
+            .cmp-table tr > *:first-child {
+              grid-column: 1 / -1;
+              font-size: 11px !important;
+              font-weight: 600;
+              opacity: 0.65;
+              margin-bottom: 4px;
+            }
+            .cmp-table thead tr > *:first-child { opacity: 0.45; }
+            .cmp-table thead tr { border-bottom: 2px solid #e5e5e5; }
+          }
+        `}</style>
+
         <p style={{ opacity: 0.8 }}>
           اختار طابعتين من اللي عندنا وشوف
           الفرق بينهم في السعر والسرعة
@@ -413,6 +483,7 @@ function Compare() {
           </p>
         ) : (
           <div
+            className="cmp-wrap"
             style={{
               overflowX: "auto",
               paddingInlineStart: "72px",
@@ -420,6 +491,7 @@ function Compare() {
           >
 
             <table
+              className="cmp-table"
               style={{
                 width: "100%",
                 borderCollapse: "collapse",
