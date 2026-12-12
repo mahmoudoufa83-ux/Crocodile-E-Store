@@ -81,9 +81,22 @@ export default async function handler(
      * transaction، قبل الإشعار، عشان
      * العميل يشوفه على طول.
      */
-    const orderNumber = await assignOrderNumber(
-      orderId
-    );
+    let orderNumber: number | null = null;
+
+    /*
+     * لو الترقيم فشل لأي سبب، الإشعار
+     * بيكمل عادي والرقم بيتملى بعدين.
+     */
+    try {
+      orderNumber = await assignOrderNumber(
+        orderId
+      );
+    } catch (numberError) {
+      console.error(
+        "Order numbering failed",
+        numberError
+      );
+    }
 
     /* اتبعتت قبل كده */
     if (order.notified === true) {
