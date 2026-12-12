@@ -333,7 +333,7 @@ function Compare() {
           <div
             style={{
               overflowX: "auto",
-              paddingInlineEnd: "56px",
+              paddingInlineStart: "72px",
             }}
           >
 
