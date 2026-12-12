@@ -160,7 +160,7 @@ function PrinterPicker({
         onChange={(event) =>
           setQuery(event.target.value)
         }
-        placeholder="ابحث بالموديل: 136A أو L3250"
+        placeholder="ابحث بالموديل…"
         style={{
           width: "100%",
           padding: "8px",
