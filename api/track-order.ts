@@ -13,14 +13,6 @@
 
 import { getDb } from "./lib/admin.js";
 
-function firstName(value: unknown): string {
-  const full = String(value ?? "").trim();
-
-  if (!full) return "";
-
-  return full.split(/\s+/)[0];
-}
-
 function publicOrder(doc: any) {
   const data = doc.data() ?? {};
 
@@ -34,7 +26,16 @@ function publicOrder(doc: any) {
 
         price: Number(item?.price ?? 0),
 
-        image: String(item?.image ?? ""),
+        /*
+         * بعض الصور محفوظة base64 جوه
+         * الأوردر، وده بيكبّر الرد
+         * من غير لزوم. بنبعتها فاضية
+         * والكارت بيحط مكانها مربع.
+         */
+        image: String(item?.image ?? "")
+          .startsWith("data:")
+          ? ""
+          : String(item?.image ?? ""),
       }))
     : [];
 
@@ -64,10 +65,6 @@ function publicOrder(doc: any) {
 
     paymentMethod: String(
       data.paymentMethod ?? ""
-    ),
-
-    customerFirstName: firstName(
-      data.customerName
     ),
   };
 }
