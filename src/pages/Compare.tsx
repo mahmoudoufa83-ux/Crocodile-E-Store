@@ -276,7 +276,11 @@ function Compare() {
               onChange={(event) =>
                 pick("a", event.target.value)
               }
-              style={{ width: "100%", padding: "8px" }}
+              style={{
+                width: "100%",
+                maxWidth: "100%",
+                padding: "8px",
+              }}
             >
               <option value="">
                 اختار طابعة
@@ -299,7 +303,11 @@ function Compare() {
               onChange={(event) =>
                 pick("b", event.target.value)
               }
-              style={{ width: "100%", padding: "8px" }}
+              style={{
+                width: "100%",
+                maxWidth: "100%",
+                padding: "8px",
+              }}
             >
               <option value="">
                 اختار طابعة
@@ -322,7 +330,12 @@ function Compare() {
             اختار طابعتين عشان المقارنة تظهر.
           </p>
         ) : (
-          <div style={{ overflowX: "auto" }}>
+          <div
+            style={{
+              overflowX: "auto",
+              paddingInlineEnd: "56px",
+            }}
+          >
 
             <table
               style={{
