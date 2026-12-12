@@ -15,7 +15,7 @@
 
 import "../styles/ProductPage.css";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 
 import {
   Link,
@@ -71,6 +71,128 @@ function availability(
   if (stock <= 5) return `باقي ${stock} بس`;
 
   return "متوفر";
+}
+
+/* اسم قصير للطابعة: الماركة والموديل بس */
+const SHORT_NAMES: Record<string, string> = {
+  "2E3Ia2uiI9853ySQ81cD": "Epson EcoTank L8050",
+  "7MZzgoMdMD3FvhrVSF4U": "HP Laser MFP 136w",
+  "BAfgKhsIDPLs8O3AmBxy": "HP LaserJet Pro MFP 4103dw",
+  "DP0YPCTc3twFfKOuBmBb": "Epson LQ 350",
+  "Fg26JJOkacFh4TKLM3lz": "HP Laser 108a",
+  "GLFbEVj1FbaD7WxCrJSR": "HP Laser MFP 136A",
+  "JVKmtxHIk4zPbIeGy3Su": "HP Laser 135A",
+  "O1JfQQsLNAGkPhPimQWU": "HP Smart Tank 520",
+  "O2HR0nThmX28xShsBGre": "Epson EcoTank L11050",
+  "PNcIx9lC2hjQQT5GRndP": "Canon i-SENSYS LBP6030B",
+  "T637aLrV166IMPOf9SHf": "HP Laser 108W",
+  "XptoLZKLKr40MoIb7a7N": "HP LaserJet M111w",
+  "ghnCY1aSQA0sz3dColvW": "Epson EcoTank L3350",
+  "goq8T0AmrsuOnoi2zX5y": "Canon MF3010",
+  "jHV5cPKQaa82F6I9N2ky": "HP LaserJet M111A",
+  "jerUW7HrGKOxtpU3NJ4k": "HP LaserJet MFP M141W",
+  "kFNnV8FAEu5GoL0wyjLr": "Epson EcoTank L18050",
+  "kH8fv3nj3ToItv2lX5lS": "HP LaserJet MFP M141a",
+  "l0ciPvKQ937TFyf4pGwn": "Epson EcoTank L3210",
+  "lgm3m74fVJAcFdDTs19Y": "Epson EcoTank L14150",
+  "lociqES1g5CS2bUt4rJi": "Epson EcoTank L3250",
+  "sNnrCttJbR4I4H1qwlMS": "HP LaserJet Pro 4003dw",
+  "w0CZqGjcgD88VA97X0Uu": "Canon PIXMA G3410",
+  "ynBKUT0dmDKZSeYTYAR2": "HP LaserJet Pro MFP 4103fdw",
+};
+
+function shortName(product: Product): string {
+  return (
+    SHORT_NAMES[String(product.id)] || product.name
+  );
+}
+
+/* اختيار الطابعة: بحث بالموديل + قايمة */
+function PrinterPicker({
+  label,
+  value,
+  printers,
+  onPick,
+}: {
+  label: string;
+  value: string;
+  printers: Product[];
+  onPick: (id: string) => void;
+}) {
+  const [query, setQuery] = useState("");
+
+  const options = useMemo(() => {
+    const q = query.trim().toLowerCase();
+
+    const list = q
+      ? printers.filter(
+          (printer) =>
+            shortName(printer)
+              .toLowerCase()
+              .includes(q) ||
+            printer.name.toLowerCase().includes(q)
+        )
+      : printers;
+
+    if (
+      value &&
+      !list.some(
+        (printer) => String(printer.id) === value
+      )
+    ) {
+      const chosen = printers.find(
+        (printer) => String(printer.id) === value
+      );
+
+      if (chosen) return [chosen, ...list];
+    }
+
+    return list;
+  }, [printers, query, value]);
+
+  return (
+    <label>
+      {label}
+
+      <input
+        type="search"
+        value={query}
+        onChange={(event) =>
+          setQuery(event.target.value)
+        }
+        placeholder="ابحث بالموديل: 136A أو L3250"
+        style={{
+          width: "100%",
+          padding: "8px",
+          marginBottom: "6px",
+          boxSizing: "border-box",
+        }}
+      />
+
+      <select
+        value={value}
+        onChange={(event) =>
+          onPick(event.target.value)
+        }
+        style={{
+          width: "100%",
+          maxWidth: "100%",
+          padding: "8px",
+        }}
+      >
+        <option value="">اختار طابعة</option>
+
+        {options.map((printer) => (
+          <option
+            key={printer.id}
+            value={printer.id}
+          >
+            {shortName(printer)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
 }
 
 function Compare() {
@@ -269,59 +391,19 @@ function Compare() {
           }}
         >
 
-          <label>
-            الطابعة الأولى
-            <select
-              value={params.get("a") || ""}
-              onChange={(event) =>
-                pick("a", event.target.value)
-              }
-              style={{
-                width: "100%",
-                maxWidth: "100%",
-                padding: "8px",
-              }}
-            >
-              <option value="">
-                اختار طابعة
-              </option>
-              {printers.map((printer) => (
-                <option
-                  key={printer.id}
-                  value={printer.id}
-                >
-                  {printer.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <PrinterPicker
+            label="الطابعة الأولى"
+            value={params.get("a") || ""}
+            printers={printers}
+            onPick={(id) => pick("a", id)}
+          />
 
-          <label>
-            الطابعة التانية
-            <select
-              value={params.get("b") || ""}
-              onChange={(event) =>
-                pick("b", event.target.value)
-              }
-              style={{
-                width: "100%",
-                maxWidth: "100%",
-                padding: "8px",
-              }}
-            >
-              <option value="">
-                اختار طابعة
-              </option>
-              {printers.map((printer) => (
-                <option
-                  key={printer.id}
-                  value={printer.id}
-                >
-                  {printer.name}
-                </option>
-              ))}
-            </select>
-          </label>
+          <PrinterPicker
+            label="الطابعة التانية"
+            value={params.get("b") || ""}
+            printers={printers}
+            onPick={(id) => pick("b", id)}
+          />
 
         </div>
 
@@ -374,8 +456,9 @@ function Compare() {
 
                       <Link
                         to={`/product/${printer.id}`}
+                        title={printer.name}
                       >
-                        {printer.name}
+                        {shortName(printer)}
                       </Link>
 
                     </th>
