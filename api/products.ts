@@ -225,7 +225,7 @@ export default async function handler(
     "Cache-Control",
     source === "snapshot"
       ? "public, s-maxage=300, stale-while-revalidate=86400"
-      : "public, s-maxage=5, stale-while-revalidate=30"
+      : "public, max-age=0, s-maxage=5, stale-while-revalidate=30"
   );
 
   response.status(200).json({
