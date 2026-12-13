@@ -26,9 +26,6 @@ const DOCS =
 
 const CATALOG_DOC = `${DOCS}/catalog/current?key=${API_KEY}`;
 
-const PRODUCTS_COLLECTION =
-  `${DOCS}/products?pageSize=300&key=${API_KEY}`;
-
 /* المستند بيتجدد كل 6 ساعات كحد أقصى */
 const MAX_AGE_MS = 30 * 60 * 1000;
 
@@ -98,54 +95,6 @@ function toFields(fields: Field): Record<string, unknown> {
   });
 
   return result;
-}
-
-/* كل المنتجات من الـ collection - 216 قراءة */
-async function readCollection(): Promise<
-  Record<string, unknown>[]
-> {
-  const items: Record<string, unknown>[] = [];
-
-  let pageToken = "";
-
-  for (let page = 0; page < 4; page += 1) {
-    const url =
-      PRODUCTS_COLLECTION +
-      (pageToken
-        ? `&pageToken=${encodeURIComponent(pageToken)}`
-        : "");
-
-    const result = await fetch(url, {
-      cache: "no-store",
-    });
-
-    if (!result.ok) {
-      throw new Error(
-        `collection ${result.status}`
-      );
-    }
-
-    const body = (await result.json()) as {
-      documents?: {
-        name: string;
-        fields?: Field;
-      }[];
-      nextPageToken?: string;
-    };
-
-    (body.documents ?? []).forEach((document) => {
-      items.push({
-        ...toFields(document.fields ?? {}),
-        id: document.name.split("/").pop(),
-      });
-    });
-
-    pageToken = body.nextPageToken ?? "";
-
-    if (!pageToken) break;
-  }
-
-  return items;
 }
 
 /* مستند واحد فيه الكتالوج كله - قراءة واحدة */
