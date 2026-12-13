@@ -81,6 +81,15 @@ export default async function handler(
 
   const query = raw.replace(/^#/, "");
 
+  /*
+   * آخر ٤ أرقام من موبايل العميل.
+   * الأرقام متسلسلة وسهلة التخمين،
+   * فمش بنرجّع تفاصيل طلب برقم لوحده.
+   */
+  const phoneDigits = String(
+    request.query?.p ?? ""
+  ).replace(/\D/g, "");
+
   if (!query) {
     response.status(400).json({
       success: false,
@@ -120,6 +129,26 @@ export default async function handler(
         .get();
 
       if (byId.exists) doc = byId;
+    }
+
+    /*
+     * البحث بالرقم القصير: لازم آخر
+     * ٤ أرقام تطابق. الرسالة واحدة
+     * سواء الرقم غلط أو الموبايل غلط.
+     */
+    if (doc && /^\d+$/.test(query)) {
+      const stored = String(
+        doc.data()?.phone ?? ""
+      ).replace(/\D/g, "");
+
+      const provided = phoneDigits.slice(-4);
+
+      if (
+        provided.length < 4 ||
+        stored.slice(-4) !== provided
+      ) {
+        doc = null;
+      }
     }
 
     if (!doc) {

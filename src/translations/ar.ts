@@ -367,6 +367,12 @@ const ar = {
     shipping: "الشحن",
     collectionFee: "رسوم التحصيل",
     collect: "المطلوب عند الاستلام",
+    phoneLabel: "آخر ٤ أرقام من رقم الموبايل",
+    phonePlaceholder: "آخر ٤ أرقام الموبايل",
+    reorder: "اطلب نفس الطلب تاني",
+    reorderPartial:
+      "ضفنا اللي متوفر للسلة. دول مش متوفرين دلوقتي:",
+    goToCart: "روح للسلة",
   },
 
   footer: {

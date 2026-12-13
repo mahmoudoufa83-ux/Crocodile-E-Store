@@ -17,9 +17,14 @@
 
 import { useState } from "react";
 
-import { Link } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+} from "react-router-dom";
 
 import { useStore } from "../context/StoreContext";
+import { useCart } from "../context/CartContext";
+import { useProducts } from "../context/ProductContext";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../translations";
 
@@ -62,7 +67,21 @@ function TrackOrder() {
 
   const { settings } = useStore();
 
+  const navigate = useNavigate();
+
+  const { addToCart } = useCart();
+
+  const { products } = useProducts();
+
   const [query, setQuery] = useState("");
+
+  const [phoneLast4, setPhoneLast4] =
+    useState("");
+
+  const [reorderNote, setReorderNote] = useState<{
+    key: string;
+    skipped: string[];
+  } | null>(null);
   const [result, setResult] = useState<CardOrder | null>(null);
   const [searching, setSearching] = useState(false);
   const [error, setError] = useState("");
@@ -106,11 +125,16 @@ function TrackOrder() {
     setSearching(true);
     setError("");
     setResult(null);
+    setReorderNote(null);
 
     try {
       const response = await fetch(
         `/api/track-order?q=${encodeURIComponent(
           value
+        )}&p=${encodeURIComponent(
+          phoneLast4
+            .replace(/\D/g, "")
+            .slice(-4)
         )}`
       );
 
@@ -152,6 +176,64 @@ function TrackOrder() {
     } finally {
       setSearching(false);
     }
+  }
+
+  /*
+   * اطلب نفس الطلب تاني: بنقرا
+   * المنتجات الحالية بأسعارها
+   * ومخزونها، مش أسعار الأوردر
+   * القديم. اللي مش موجود بيتقال
+   * للعميل بالنص.
+   */
+  function reorder(order: CardOrder) {
+    const skipped: string[] = [];
+
+    order.items.forEach((item) => {
+      const product = products.find(
+        (candidate) =>
+          String(candidate.id) === String(item.id)
+      );
+
+      if (!product) {
+        skipped.push(item.name);
+        return;
+      }
+
+      const stock = Number(product.stock ?? 0);
+
+      if (!(stock > 0)) {
+        skipped.push(product.name);
+        return;
+      }
+
+      const quantity = Math.min(
+        Math.max(1, Number(item.quantity || 1)),
+        stock
+      );
+
+      for (let i = 0; i < quantity; i += 1) {
+        addToCart({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          brand: product.brand,
+          category: product.category,
+          stock: product.stock,
+        });
+      }
+
+      if (quantity < item.quantity) {
+        skipped.push(product.name);
+      }
+    });
+
+    if (skipped.length === 0) {
+      navigate("/cart");
+      return;
+    }
+
+    setReorderNote({ key: order.key, skipped });
   }
 
   function card(order: CardOrder) {
@@ -287,6 +369,40 @@ function TrackOrder() {
             {t.track.whatsapp}
           </a>
         )}
+
+        {order.items.length > 0 && (
+          <button
+            type="button"
+            className="track-reorder"
+            onClick={() => reorder(order)}
+          >
+            {t.track.reorder}
+          </button>
+        )}
+
+        {reorderNote &&
+          reorderNote.key === order.key && (
+            <div className="track-reorder-note">
+              <p>{t.track.reorderPartial}</p>
+
+              <ul>
+                {reorderNote.skipped.map(
+                  (name, index) => (
+                    <li key={`${name}-${index}`}>
+                      {name}
+                    </li>
+                  )
+                )}
+              </ul>
+
+              <Link
+                className="track-action"
+                to="/cart"
+              >
+                {t.track.goToCart}
+              </Link>
+            </div>
+          )}
       </article>
     );
   }
@@ -313,6 +429,19 @@ function TrackOrder() {
             }
             placeholder={t.track.lookupPlaceholder}
             aria-label={t.track.lookupPlaceholder}
+          />
+
+          <input
+            type="tel"
+            inputMode="numeric"
+            className="track-phone"
+            value={phoneLast4}
+            onChange={(event) =>
+              setPhoneLast4(event.target.value)
+            }
+            placeholder={t.track.phonePlaceholder}
+            aria-label={t.track.phoneLabel}
+            maxLength={6}
           />
 
           <button

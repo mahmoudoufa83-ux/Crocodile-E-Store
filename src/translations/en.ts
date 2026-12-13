@@ -375,6 +375,12 @@ const en = {
     shipping: "Shipping",
     collectionFee: "Collection fee",
     collect: "To pay on delivery",
+    phoneLabel: "Last 4 digits of your phone",
+    phonePlaceholder: "Last 4 digits",
+    reorder: "Order the same items again",
+    reorderPartial:
+      "We added what is in stock. Not available right now:",
+    goToCart: "Go to cart",
   },
 
   footer: {

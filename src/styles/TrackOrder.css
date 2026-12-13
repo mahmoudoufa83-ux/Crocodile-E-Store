@@ -29,8 +29,25 @@
 
 .track-search {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin: 0 0 14px;
+}
+
+.track-search .track-phone {
+  flex: 0 1 160px;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #d9e5dc;
+  border-radius: 12px;
+  font-size: 15px;
+  background: #ffffff;
+  color: #1f3d24;
+}
+
+.track-search .track-phone:focus {
+  outline: 2px solid #cfe6d6;
+  border-color: #8fbf9e;
 }
 
 .track-search input {
@@ -246,6 +263,50 @@
   background: #17552f;
 }
 
+/* ---------- اطلب تاني ---------- */
+
+.track-reorder {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #1f6b3f;
+  background: #ffffff;
+  color: #1f6b3f;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.track-reorder:hover {
+  background: #f0f7f2;
+}
+
+.track-reorder-note {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #fff8e8;
+  border: 1px solid #f0dfb8;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #6b4d00;
+  line-height: 1.7;
+}
+
+.track-reorder-note p {
+  margin: 0 0 6px;
+}
+
+.track-reorder-note ul {
+  margin: 0 0 10px;
+  padding-inline-start: 18px;
+}
+
+.track-reorder-note .track-action {
+  margin-top: 6px;
+}
+
 /* ---------- فاضي ---------- */
 
 .track-empty {
@@ -298,6 +359,10 @@
 
   .track-search button {
     padding: 13px 18px;
+  }
+
+  .track-search .track-phone {
+    flex: 1 1 120px;
   }
 
   .track-items img,
