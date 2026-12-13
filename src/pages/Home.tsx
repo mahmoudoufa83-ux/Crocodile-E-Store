@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import Reveal from "../components/common/Reveal";
 
 import Hero from "../components/home/Hero";
+import CategoryCircles from "../components/home/CategoryCircles";
 import TrustStrip from "../components/home/TrustStrip";
 import BestSellers from "../components/home/BestSellers";
 import Categories from "../components/home/Categories";
@@ -51,6 +52,12 @@ function Home() {
       ========================== */}
 
       <Hero />
+
+      {/* =========================
+          CATEGORY CIRCLES
+      ========================== */}
+
+      <CategoryCircles />
 
       {/* =========================
           TRUST STRIP

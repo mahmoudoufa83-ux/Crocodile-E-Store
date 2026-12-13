@@ -35,6 +35,7 @@ const ar = {
     printers: "الطابعات",
     toners: "التونر",
     ink: "الحبر",
+    ribbon: "الريبون",
 
     printersDescription:
       "طابعات أصلية Inkjet وLaser للمنزل والمكتب والأعمال.",

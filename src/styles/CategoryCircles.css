@@ -1,0 +1,89 @@
+/* =========================
+   CATEGORY CIRCLES
+========================= */
+
+.cat-circles {
+  padding: 26px 6% 10px;
+  background: #f5f7f5;
+}
+
+.cat-circles-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 34px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.cat-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.cat-circle-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: 1px solid #dcebe1;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(16, 40, 30, 0.06);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cat-circle-img img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+
+.cat-circle:hover .cat-circle-img {
+  border-color: #1f6b3f;
+  transform: translateY(-2px);
+}
+
+.cat-circle-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1f3d24;
+}
+
+@media (max-width: 640px) {
+  .cat-circles {
+    padding: 18px 4% 4px;
+  }
+
+  .cat-circles-row {
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  .cat-circle {
+    flex: 1 1 0;
+    gap: 7px;
+  }
+
+  .cat-circle-img {
+    width: 68px;
+    height: 68px;
+  }
+
+  .cat-circle-name {
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.3;
+  }
+}

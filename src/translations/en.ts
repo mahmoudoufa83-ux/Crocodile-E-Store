@@ -35,6 +35,7 @@ const en = {
     printers: "Printers",
     toners: "Toners",
     ink: "Ink",
+    ribbon: "Ribbons",
 
     printersDescription:
       "Original inkjet and laser printers for home, office and business.",
