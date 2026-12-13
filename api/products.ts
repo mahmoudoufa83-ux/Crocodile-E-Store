@@ -214,13 +214,18 @@ export default async function handler(
    * بتحديث سريع. إعادة البناء من
    * المنتجات غالية، فبتتخزن 6 ساعات.
    */
+  /*
+   * المستند بيتحدّث فورًا بعد أي
+   * تعديل من اللوحة، فمدة الكاش
+   * قصيرة عشان التعديل يبان في
+   * ثواني. النسخة المحفوظة أطول
+   * لأنها بتتغير مرة في اليوم.
+   */
   response.setHeader(
     "Cache-Control",
-    source === "collection"
-      ? "public, s-maxage=1800, stale-while-revalidate=86400"
-      : source === "snapshot"
-        ? "public, s-maxage=300, stale-while-revalidate=86400"
-        : "public, s-maxage=60, stale-while-revalidate=86400"
+    source === "snapshot"
+      ? "public, s-maxage=300, stale-while-revalidate=86400"
+      : "public, s-maxage=5, stale-while-revalidate=30"
   );
 
   response.status(200).json({

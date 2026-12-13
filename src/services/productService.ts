@@ -6,7 +6,7 @@ import {
   updateDoc,
 } from "firebase/firestore";
 
-import { db } from "../firebase";
+import { auth, db } from "../firebase";
 
 import type { Product } from "../context/ProductContext";
 
@@ -55,11 +55,53 @@ export async function getProducts(): Promise<Product[]> {
   throw new Error("catalog_unavailable");
 }
 
+/*
+ * بعد أي كتابة، بنبلّغ السيرفر يحدّث
+ * مستند الكتالوج اللي الموقع بيقرا
+ * منه، عشان التعديل يبان على طول.
+ */
+async function refreshCatalog(
+  productId: string,
+  action: "upsert" | "delete"
+) {
+  try {
+    const token =
+      await auth.currentUser?.getIdToken();
+
+    const response = await fetch(
+      "/api/catalog-refresh",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token
+            ? { Authorization: `Bearer ${token}` }
+            : {}),
+        },
+        body: JSON.stringify({
+          productId,
+          action,
+        }),
+      }
+    );
+
+    if (!response.ok) {
+      console.warn(
+        "Catalog refresh failed",
+        response.status
+      );
+    }
+  } catch (error) {
+    console.warn("Catalog refresh failed", error);
+  }
+}
+
 export async function addProduct(product: Product) {
   const { id, ...data } = product;
 
-  await addDoc(productsRef, data);
+  const created = await addDoc(productsRef, data);
 
+  await refreshCatalog(created.id, "upsert");
 }
 
 export async function updateProduct(product: Product) {
@@ -70,6 +112,7 @@ export async function updateProduct(product: Product) {
     data
   );
 
+  await refreshCatalog(String(id), "upsert");
 }
 
 export async function deleteProduct(id: string | number) {
@@ -77,4 +120,5 @@ export async function deleteProduct(id: string | number) {
     doc(db, "products", String(id))
   );
 
+  await refreshCatalog(String(id), "delete");
 }
