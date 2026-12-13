@@ -242,3 +242,30 @@ grid-template-columns:1fr;
     padding-bottom: 150px;
   }
 }
+
+/* ---------- فشل تسجيل الطلب ---------- */
+
+.order-failed {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #f0d8b0;
+  border-radius: 12px;
+  background: #fff8ea;
+  color: #6b4d00;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.order-failed p {
+  margin: 0 0 8px;
+}
+
+.order-failed a {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #1f6b3f;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+}

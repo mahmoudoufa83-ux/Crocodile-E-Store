@@ -15,7 +15,11 @@
 
 import "../styles/ProductPage.css";
 
-import { useMemo, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
 import {
   Link,
@@ -25,6 +29,11 @@ import {
 import { useProducts } from "../context/ProductContext";
 
 import { inkForPrinter } from "../data/printerInk";
+
+import {
+  saveComparePick,
+  clearComparePick,
+} from "../utils/comparePick";
 
 import type { Product } from "../types/Product";
 
@@ -267,6 +276,19 @@ function Compare() {
 
   const second = byId.get(params.get("b") || "");
 
+  /*
+   * بنفتكر أول طابعة اختارها، عشان
+   * لما يرجع يدوس «قارن» على طابعة
+   * تانية نكمّل بدل ما نبدأ من الأول.
+   */
+  useEffect(() => {
+    const a = params.get("a") || "";
+    const b = params.get("b") || "";
+
+    if (a && b) clearComparePick();
+    else if (a) saveComparePick(a);
+  }, [params]);
+
   function pick(
     key: "a" | "b",
     value: string
@@ -476,6 +498,22 @@ function Compare() {
           />
 
         </div>
+
+        {first && !second && (
+          <p
+            style={{
+              background: "#f0f7f2",
+              border: "1px solid #d7e8dc",
+              borderRadius: "10px",
+              padding: "10px 12px",
+              fontSize: "14px",
+            }}
+          >
+            اخترت {shortName(first)}. اختار
+            الطابعة التانية عشان المقارنة
+            تظهر.
+          </p>
+        )}
 
         {!first || !second ? (
           <p>

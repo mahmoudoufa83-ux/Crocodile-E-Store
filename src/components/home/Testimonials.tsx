@@ -23,6 +23,55 @@ type Review = {
   approved: boolean;
 };
 
+/*
+ * التقييمات المعتمدة بتتخزن على الجهاز
+ * ٦ ساعات، عشان كل زيارة للرئيسية ما
+ * تقراش كل التقييمات من Firestore.
+ */
+const REVIEWS_CACHE_KEY = "crocodile-testimonials-v1";
+
+const REVIEWS_CACHE_TTL = 6 * 60 * 60 * 1000;
+
+function readCachedReviews(): Review[] | null {
+  try {
+    const raw = localStorage.getItem(
+      REVIEWS_CACHE_KEY
+    );
+
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw);
+
+    if (
+      !parsed ||
+      Date.now() - Number(parsed.at) >
+        REVIEWS_CACHE_TTL
+    ) {
+      return null;
+    }
+
+    return Array.isArray(parsed.items)
+      ? (parsed.items as Review[])
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedReviews(items: Review[]) {
+  try {
+    localStorage.setItem(
+      REVIEWS_CACHE_KEY,
+      JSON.stringify({
+        at: Date.now(),
+        items,
+      })
+    );
+  } catch {
+    /* التخزين مش متاح - مش مشكلة */
+  }
+}
+
 function Testimonials() {
 
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -58,6 +107,8 @@ function Testimonials() {
 
       setReviews(data);
 
+      writeCachedReviews(data);
+
     } catch (error) {
 
       console.error(error);
@@ -71,6 +122,14 @@ function Testimonials() {
   }
 
   useEffect(() => {
+
+    const cached = readCachedReviews();
+
+    if (cached) {
+      setReviews(cached);
+      setLoading(false);
+      return;
+    }
 
     loadReviews();
 

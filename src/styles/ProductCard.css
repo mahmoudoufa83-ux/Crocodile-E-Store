@@ -346,3 +346,36 @@
   font-weight: 700;
   z-index: 2;
 }
+
+/* =========================
+   COMPARE BUTTON (PRINTERS)
+========================= */
+
+.compare-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 8px 0 4px;
+  padding: 9px 12px;
+  border: 1px dashed #9cc3a9;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1f6b3f;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.compare-btn:hover {
+  background: #f0f7f2;
+  border-style: solid;
+}
+
+@media (max-width: 640px) {
+  .compare-btn {
+    margin: 6px 0 6px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}

@@ -171,6 +171,8 @@ const en = {
       "🚚 Free shipping on all orders for a limited time",
     egp: "EGP",
     unknownBrand: "Unknown",
+    compare: "Compare",
+    comparePrinters: "Compare printers",
     loadMore: "Load more products",
   },
 
@@ -293,6 +295,11 @@ const en = {
     freeShipTitle: "Free shipping:",
     freeShipBody: "Your order ships free for a limited time, on Crocodile Print Solutions.",
     placingOrder: "Placing Order...",
+    orderFailed:
+      "We could not save your order right now. Nothing has been charged. Message us on WhatsApp and we will finish it with you.",
+    orderFailedButton: "Finish on WhatsApp",
+    orderFailedWhatsapp:
+      "Hi, I was trying to place an order on the site and it did not go through. Can you help me finish it?",
     couponCode: "Coupon code",
     applyCoupon: "Apply",
     couponApplied: "Coupon applied",

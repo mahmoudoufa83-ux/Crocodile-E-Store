@@ -2,6 +2,8 @@ import "../styles/ProductPage.css";
 
 import { useEffect, useMemo, useState } from "react";
 
+import { Link } from "react-router-dom";
+
 import ProductCard from "../components/common/ProductCard";
 import ProductSkeleton from "../components/common/ProductSkeleton";
 import FilterSidebar from "../components/products/FilterSidebar";
@@ -423,6 +425,13 @@ function Products() {
               {filteredProducts.length}{" "}
               {t.products.productsWord}
             </p>
+
+            <Link
+              to="/compare"
+              className="compare-link"
+            >
+              {t.products.comparePrinters}
+            </Link>
           </div>
 
           <div className="products-grid">

@@ -20,6 +20,11 @@ import type { Product } from "../../types/Product";
 import { useLanguage } from "../../context/LanguageContext";
 import { translations } from "../../translations";
 
+import {
+  readComparePick,
+  saveComparePick,
+} from "../../utils/comparePick";
+
 function ProductCard({
   product,
 }: {
@@ -44,6 +49,25 @@ function ProductCard({
       : 0;
 
   const productPath = `/product/${String(product.id)}`;
+
+  /*
+   * «قارن» على الطابعات بس. لو فيه
+   * طابعة متختارة قبل كده، بنكمل
+   * بيها بدل ما نبدأ من الأول.
+   */
+  const isPrinter =
+    (product.category || "").toUpperCase() ===
+    "PRINTER";
+
+  const comparePick = isPrinter
+    ? readComparePick()
+    : "";
+
+  const comparePath =
+    comparePick &&
+    comparePick !== String(product.id)
+      ? `/compare?a=${comparePick}&b=${product.id}`
+      : `/compare?a=${product.id}`;
 
   function openProduct() {
     navigate(productPath);
@@ -341,6 +365,18 @@ function ProductCard({
           </motion.button>
 
         </div>
+
+        {isPrinter && (
+          <Link
+            className="compare-btn"
+            to={comparePath}
+            onClick={() =>
+              saveComparePick(String(product.id))
+            }
+          >
+            {t.products.compare}
+          </Link>
+        )}
 
       </div>
     </motion.div>

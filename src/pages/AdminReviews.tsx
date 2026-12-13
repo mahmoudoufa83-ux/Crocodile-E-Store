@@ -4,7 +4,7 @@ import {
   collection,
   deleteDoc,
   doc,
-  onSnapshot,
+  getDocs,
   updateDoc,
   query,
   orderBy,
@@ -46,8 +46,8 @@ function AdminReviews() {
       orderBy("createdAt", "desc")
     );
 
-    const unsubscribe =
-      onSnapshot(q, (snapshot) => {
+    getDocs(q)
+      .then((snapshot) => {
         const data = snapshot.docs.map(
           (doc) => ({
             id: doc.id,
@@ -59,9 +59,10 @@ function AdminReviews() {
         );
 
         setReviews(data);
+      })
+      .catch((error) => {
+        console.error(error);
       });
-
-    return () => unsubscribe();
   }, []);
 
   const filteredReviews =

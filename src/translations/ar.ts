@@ -164,6 +164,8 @@ const ar = {
     freeShippingAll: "🚚 شحن مجاني على جميع الطلبات لفترة محدودة",
     egp: "جنيه",
     unknownBrand: "غير معروف",
+    compare: "قارن",
+    comparePrinters: "قارن طابعتين",
     loadMore: "عرض المزيد من المنتجات",
   },
 
@@ -286,6 +288,11 @@ const ar = {
     freeShipTitle: "شحن مجاني:",
     freeShipBody: "طلبك هيتوصلك مجانًا لفترة محدودة، على حساب Crocodile Print Solutions.",
     placingOrder: "جاري تنفيذ الطلب...",
+    orderFailed:
+      "مش قادرين نسجّل الطلب دلوقتي. متقلقش، مفيش حاجة اتخصمت منك. ابعتلنا على واتساب وهنكمّل معاك الطلب على طول.",
+    orderFailedButton: "كمّل طلبك على واتساب",
+    orderFailedWhatsapp:
+      "أهلاً، كنت بحاول أكمّل طلب على الموقع ومقدرتش. ممكن أساعدوني أكمله؟",
     couponCode: "كود الخصم",
     applyCoupon: "تطبيق",
     couponApplied: "تم تطبيق الكوبون",

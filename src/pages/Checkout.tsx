@@ -58,6 +58,9 @@ function Checkout() {
   const [paymentMethod, setPaymentMethod] =
     useState("Cash On Delivery");
 
+  const [orderFailed, setOrderFailed] =
+    useState(false);
+
   const [placingOrder, setPlacingOrder] =
     useState(false);
 
@@ -227,6 +230,8 @@ function Checkout() {
 
     try {
       setPlacingOrder(true);
+
+      setOrderFailed(false);
 
       /*
        * كل كود خصم له حد أقصى للاستخدام،
@@ -422,9 +427,7 @@ function Checkout() {
         return;
       }
 
-      alert(
-        "Failed to place your order. Please try again."
-      );
+      setOrderFailed(true);
 
     } finally {
       setPlacingOrder(false);
@@ -726,6 +729,24 @@ function Checkout() {
                 )}
               </div>
             )}
+
+          {orderFailed && (
+            <div className="order-failed">
+              <p>{t.checkout.orderFailed}</p>
+
+              <a
+                href={`https://wa.me/${(
+                  settings.whatsapp || ""
+                ).replace(/\D/g, "")}?text=${encodeURIComponent(
+                  t.checkout.orderFailedWhatsapp
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.checkout.orderFailedButton}
+              </a>
+            </div>
+          )}
 
           <button
             className="place-order"
