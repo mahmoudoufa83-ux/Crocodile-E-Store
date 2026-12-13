@@ -516,9 +516,11 @@ function Compare() {
         )}
 
         {!first || !second ? (
-          <p>
-            اختار طابعتين عشان المقارنة تظهر.
-          </p>
+          first && !second ? null : (
+            <p>
+              اختار طابعتين عشان المقارنة تظهر.
+            </p>
+          )
         ) : (
           <div
             className="cmp-wrap"
