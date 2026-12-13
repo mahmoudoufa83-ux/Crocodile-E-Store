@@ -222,23 +222,19 @@ export default async function handler(
     /* بنكمل للخطة اللي بعدها */
   }
 
-  /* 2) المستند قديم أو مش موجود: نقرأ المنتجات */
-  if (!items.length) {
-    try {
-      items = await readCollection();
-
-      if (!items.length && staleDoc.length) {
-        items = staleDoc;
-        source = "stale-doc";
-      } else {
-        source = "collection";
-      }
-    } catch {
-      if (staleDoc.length) {
-        items = staleDoc;
-        source = "stale-doc";
-      }
-    }
+  /*
+   * 2) المستند قديم: بنستخدمه زي ما هو.
+   *
+   * مش بنقرا مجموعة المنتجات هنا خالص:
+   * قراءتها 214 قراءة في الطلب الواحد،
+   * وأي حد بيضيف بارامتر عشوائي في اللينك
+   * بيكسر الكاش ويحرق حصة اليوم. النسخة
+   * المحفوظة (public/catalog-snapshot.json)
+   * بتتبني من GitHub Action كل يوم.
+   */
+  if (!items.length && staleDoc.length) {
+    items = staleDoc;
+    source = "stale-doc";
   }
 
   /* 3) Firestore واقع أو الحصة خلصت: النسخة المحفوظة */
