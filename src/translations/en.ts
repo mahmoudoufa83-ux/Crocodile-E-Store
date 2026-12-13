@@ -173,6 +173,9 @@ const en = {
     unknownBrand: "Unknown",
     compare: "Compare",
     comparePrinters: "Compare printers",
+    catalogUnavailable:
+      "The catalogue is not available right now. Try refreshing in a moment, or message us on WhatsApp and we will take your order.",
+    catalogWhatsapp: "Message us on WhatsApp",
     loadMore: "Load more products",
   },
 

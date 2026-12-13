@@ -10,6 +10,7 @@ import FilterSidebar from "../components/products/FilterSidebar";
 import Reveal from "../components/common/Reveal";
 
 import { useSearch } from "../context/SearchContext";
+import { useStore } from "../context/StoreContext";
 import { useFilter } from "../context/FilterContext";
 import { useProducts } from "../context/ProductContext";
 
@@ -22,7 +23,10 @@ function Products() {
   const t = translations[language];
   const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useSearch();
-  const { products, loading } = useProducts();
+  const { products, loading, catalogError } =
+    useProducts();
+
+  const { settings } = useStore();
 
   const {
     category,
@@ -438,6 +442,21 @@ function Products() {
 
             {loading && products.length === 0 ? (
               <ProductSkeleton count={8} />
+            ) : catalogError &&
+              products.length === 0 ? (
+              <div className="catalog-error">
+                <p>{t.products.catalogUnavailable}</p>
+
+                <a
+                  href={`https://wa.me/${(
+                    settings.whatsapp || ""
+                  ).replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.products.catalogWhatsapp}
+                </a>
+              </div>
             ) : filteredProducts.length > 0 ? (
               visibleProducts.map(
                 (product, index) => (

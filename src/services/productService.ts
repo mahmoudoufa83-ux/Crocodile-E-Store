@@ -1,17 +1,13 @@
 import {
   collection,
   addDoc,
-  getDocs,
   deleteDoc,
   doc,
   updateDoc,
 } from "firebase/firestore";
 
 import { db } from "../firebase";
-import {
-  restListCollection,
-  withTimeout,
-} from "./firestoreRest";
+
 import type { Product } from "../context/ProductContext";
 
 const productsRef = collection(db, "products");
@@ -43,49 +39,21 @@ async function getProductsFromApi(): Promise<
 }
 
 export async function getProducts(): Promise<Product[]> {
-  try {
-    const fromApi = await getProductsFromApi();
+  /*
+   * الكتالوج من /api/products بس.
+   * مفيش قراءة مباشرة من Firestore
+   * في المتصفح، عشان ما حدش يقدر
+   * يسحب الكتالوج بالمفتاح العام
+   * ويستهلك حصة اليوم.
+   */
+  const fromApi = await getProductsFromApi();
 
-    if (fromApi.length) {
-      return fromApi;
-    }
-  } catch (error) {
-    console.warn(
-      "Products: API route failed, trying Firestore",
-      error
-    );
+  if (fromApi.length) {
+    return fromApi;
   }
 
-  try {
-    const snapshot = await withTimeout(
-      getDocs(productsRef),
-      7000
-    );
-
-    return snapshot.docs.map((document) => ({
-      ...(document.data() as Omit<Product, "id">),
-      id: document.id,
-    })) as Product[];
-  } catch (error) {
-    /*
-     * قناة Firestore المباشرة فشلت
-     * أو خدت وقت طويل، فبنقرأ من
-     * REST بدل ما المتجر يفضل فاضي.
-     */
-
-    console.warn(
-      "Products: Firestore SDK failed, using REST",
-      error
-    );
-
-    const documents =
-      await restListCollection("products");
-
-    return documents as unknown as Product[];
-  }
+  throw new Error("catalog_unavailable");
 }
-
-
 
 export async function addProduct(product: Product) {
   const { id, ...data } = product;

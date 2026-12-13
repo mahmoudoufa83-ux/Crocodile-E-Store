@@ -27,6 +27,9 @@ type ProductContextType = {
   deleteProduct: (id: string | number) => Promise<void>;
 
   refreshProducts: () => Promise<void>;
+
+  /* الكتالوج مش متاح دلوقتي (الـ API وقع) */
+  catalogError: boolean;
 };
 
 const ProductContext =
@@ -147,6 +150,9 @@ export function ProductProvider({
     initialCache.items.length === 0
   );
 
+  const [catalogError, setCatalogError] =
+    useState(false);
+
   const refreshProducts = useCallback(
     async () => {
       try {
@@ -156,6 +162,8 @@ export function ProductProvider({
           setProducts(data);
 
           writeProductsCache(data);
+
+          setCatalogError(false);
         }
       } catch (error) {
         console.error(
@@ -179,12 +187,16 @@ export function ProductProvider({
             setProducts(retry);
 
             writeProductsCache(retry);
+
+            setCatalogError(false);
           }
         } catch (retryError) {
           console.error(
             "Products retry failed",
             retryError
           );
+
+          setCatalogError(true);
         }
       } finally {
         setLoading(false);
@@ -268,6 +280,7 @@ export function ProductProvider({
         updateProduct,
         deleteProduct,
         refreshProducts,
+        catalogError,
       }}
     >
       {children}

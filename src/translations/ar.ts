@@ -166,6 +166,9 @@ const ar = {
     unknownBrand: "غير معروف",
     compare: "قارن",
     comparePrinters: "قارن طابعتين",
+    catalogUnavailable:
+      "الكتالوج مش متاح دلوقتي. جرب تحدّث الصفحة بعد شوية، أو كلمنا على واتساب ونجهزلك طلبك.",
+    catalogWhatsapp: "كلمنا على واتساب",
     loadMore: "عرض المزيد من المنتجات",
   },
 
