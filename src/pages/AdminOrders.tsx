@@ -12,6 +12,7 @@ function AdminOrders() {
 
   const {
     orders,
+    loading,
     updateOrderStatus,
     deleteOrder,
     refreshOrders,
@@ -85,7 +86,15 @@ function AdminOrders() {
 
       <div className="mobile-orders">
 
-        {orders.length === 0 ? (
+        {loading && orders.length === 0 ? (
+
+          <div className="empty-orders">
+
+            <h3>Loading orders…</h3>
+
+          </div>
+
+        ) : orders.length === 0 ? (
 
           <div className="empty-orders">
 
@@ -277,7 +286,9 @@ function AdminOrders() {
                 style={{ textAlign: "center" }}
               >
 
-                No Orders Found
+                {loading
+                  ? "Loading orders…"
+                  : "No Orders Found"}
 
               </td>
 
