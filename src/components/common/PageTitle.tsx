@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 import { useLanguage } from "../../context/LanguageContext";
+import { ABOUT_PAGE_LIVE } from "../../config/features";
 import { translations } from "../../translations";
 
 /*
@@ -29,7 +30,7 @@ const ROUTE_TITLES: Record<string, string> = {
   "/login": "login",
   "/register": "register",
   "/order-success": "orderSuccess",
-  "/about": "about",
+  ...(ABOUT_PAGE_LIVE ? { "/about": "about" } : {}),
 };
 
 function PageTitle() {
