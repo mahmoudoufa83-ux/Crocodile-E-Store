@@ -784,7 +784,8 @@ function Checkout() {
 
                 <span>
                   {item.quantity} ×{" "}
-                  {item.price} {t.products.egp}
+                  {Number(item.price).toLocaleString()}{" "}
+                  {t.products.egp}
                 </span>
               </div>
             )

@@ -24,7 +24,8 @@ function Wishlist() {
             <div>
               <h3>{item.name}</h3>
               <p>
-                {item.price} {t.products.egp}
+                {Number(item.price).toLocaleString()}{" "}
+                {t.products.egp}
               </p>
             </div>
 

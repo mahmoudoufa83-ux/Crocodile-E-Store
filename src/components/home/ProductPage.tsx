@@ -61,7 +61,7 @@ function ProductPage() {
 
             <h3>{product.name}</h3>
 
-            <span>{product.price}</span>
+            <span>{Number(product.price).toLocaleString()}</span>
 
             <button>View Details</button>
 

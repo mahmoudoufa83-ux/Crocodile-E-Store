@@ -296,7 +296,8 @@ function ProductCard({
         <div className="price">
 
           <h2>
-            {product.price ?? 0} {t.products.egp}
+            {Number(product.price ?? 0).toLocaleString()}{" "}
+            {t.products.egp}
           </h2>
 
           {(product.oldPrice ?? 0) >

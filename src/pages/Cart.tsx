@@ -107,7 +107,8 @@ function Cart() {
 
                       <h4>
 
-                        {item.price} {t.products.egp}
+                        {Number(item.price).toLocaleString()}{" "}
+                        {t.products.egp}
 
                       </h4>
 
