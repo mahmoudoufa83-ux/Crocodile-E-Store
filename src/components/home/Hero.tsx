@@ -222,7 +222,9 @@ function Hero() {
           </span>
 
           <h1 className="hero-title">
-            {settings.storeName}
+            {isArabic
+              ? settings.storeName
+              : t.home.storeName}
           </h1>
 
           <h3 className="hero-subtitle">

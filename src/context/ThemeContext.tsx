@@ -86,8 +86,11 @@ export function ThemeProvider({
     document.body.style.background =
       theme.background;
 
-    document.title =
-      theme.websiteTitle;
+    /*
+     * عنوان الصفحة بقى بيتحدد في
+     * PageTitle حسب الصفحة نفسها، فمش
+     * بنكتبه هنا عشان ما نغطهوش.
+     */
 
   }, [theme]);
 

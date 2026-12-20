@@ -12,6 +12,9 @@ import Footer from "./components/layout/Footer";
 import WhatsAppButton from "./components/common/WhatsAppButton";
 import MobileTabBar from "./components/layout/MobileTabBar";
 import ScrollManager from "./components/common/ScrollManager";
+import PageTitle from "./components/common/PageTitle";
+
+import { ABOUT_PAGE_LIVE } from "./config/features";
 
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 
@@ -38,6 +41,7 @@ const MyOrders = lazy(() => import("./pages/MyOrders"));
 
 const Returns = lazy(() => import("./pages/Returns"));
 const Terms = lazy(() => import("./pages/Terms"));
+const About = lazy(() => import("./pages/About"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
@@ -101,6 +105,12 @@ function App() {
       ========================== */}
 
       <ScrollManager />
+
+      {/* =========================
+          PAGE TITLE
+      ========================== */}
+
+      <PageTitle />
 
       {/* =========================
           ROUTES
@@ -192,6 +202,13 @@ function App() {
         {/* =========================
             TERMS
         ========================== */}
+
+        {ABOUT_PAGE_LIVE && (
+          <Route
+            path="/about"
+            element={<About />}
+          />
+        )}
 
         <Route
           path="/terms"

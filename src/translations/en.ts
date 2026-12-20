@@ -57,6 +57,8 @@ const en = {
 
     printersTonersInks: "PRINTERS • TONERS • INKS",
 
+    storeName: "Crocodile Print Solutions",
+
     heroSubtitle:
       "ORIGINAL & COMPATIBLE • WHOLESALE PRICES FOR SHOPS & BUSINESSES",
 
@@ -406,6 +408,24 @@ const en = {
     shipping: "Shipping",
     getDirections: "Get Directions",
     rights: "All Rights Reserved.",
+  },
+
+  pages: {
+    home: "Crocodile Print Solutions | Printers, Inks & Toners",
+    cart: "Your Cart | Crocodile Print Solutions",
+    checkout: "Checkout | Crocodile Print Solutions",
+    wishlist: "Wishlist | Crocodile Print Solutions",
+    track: "Track Your Order | Crocodile Print Solutions",
+    returns: "Returns & Shipping Rates | Crocodile Print Solutions",
+    terms: "Terms & Conditions | Crocodile Print Solutions",
+    privacy: "Privacy Policy | Crocodile Print Solutions",
+    compare: "Compare Printers | Crocodile Print Solutions",
+    orders: "My Orders | Crocodile Print Solutions",
+    login: "Sign In | Crocodile Print Solutions",
+    register: "Create Account | Crocodile Print Solutions",
+    orderSuccess: "Order Received | Crocodile Print Solutions",
+    notFound: "Page Not Found | Crocodile Print Solutions",
+    about: "About Us | Crocodile Print Solutions",
   },
 
   admin: {
