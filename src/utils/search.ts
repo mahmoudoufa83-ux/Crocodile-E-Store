@@ -1519,13 +1519,21 @@ export function searchProducts(
             : 0
         );
 
+      /*
+       * المنتجات اللي رقمها في اسمها
+       * (زي طابعة 108a و108w لما الزائر
+       * يكتب "108") بتيجي قبل الخراطيش
+       * اللي بتشتغل عليها، عشان صاحب
+       * المحل يشوف الطابعة نفسها في أول
+       * النتايج، مش بعد حبر وطابعات تانية.
+       */
       const strong = dedupeProducts([
         ...exact,
+        ...named,
         ...productsForCartridges(
           products,
           cartridges
         ),
-        ...named,
         ...printerProductsFor(
           products,
           cartridges
