@@ -819,7 +819,16 @@ function ProductDetails() {
 
                 <li>
                   {t.product.category} :{" "}
-                  {product.category || t.products.unknownBrand}
+                  {({
+                    PRINTER: t.home.printers,
+                    TONER: t.home.toners,
+                    INK: t.home.ink,
+                    RIBBON: t.home.ribbon,
+                  } as Record<string, string>)[
+                    String(product.category || "").toUpperCase()
+                  ] ||
+                    product.category ||
+                    t.products.unknownBrand}
                 </li>
 
                 {reviews.length > 0 && (
