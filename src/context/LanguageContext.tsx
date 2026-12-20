@@ -29,9 +29,15 @@ export function LanguageProvider({
       const savedLanguage =
         localStorage.getItem("crocodile-language");
 
-      return savedLanguage === "ar"
-        ? "ar"
-        : "en";
+      /*
+       * الزائر الجديد بيفتح الموقع عربي،
+       * والزائر اللي اختار إنجليزي قبل
+       * كده بيفضل إنجليزي زي ما اختار.
+       */
+
+      return savedLanguage === "en"
+        ? "en"
+        : "ar";
     });
 
   useEffect(() => {

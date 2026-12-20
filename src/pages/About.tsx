@@ -43,7 +43,7 @@ function About() {
 
 إحنا في 21 ضريح سعد زغلول، السيدة زينب، القاهرة.
 
-التوصيل: القاهرة والجيزة بيوصلك طلبك من مندوبين المحل نفسه، وباقي محافظات مصر عن طريق شركة شحن.
+التوصيل: القاهرة بيوصلك طلبك من مندوبين المحل نفسه، والجيزة وباقي محافظات مصر عن طريق شركة شحن.
 
 لو محتاج فاتورة إلكترونية ضريبية، بنصدرها لك على الطلب.
 
@@ -52,7 +52,7 @@ function About() {
 
 We are at 21 Darih Saad Zaghloul, El Sayeda Zeinab, Cairo.
 
-Delivery: Cairo and Giza are delivered by the shop's own couriers, and the rest of Egypt's governorates by a shipping company.
+Delivery: Cairo is delivered by the shop's own couriers, and Giza and the rest of Egypt's governorates by a shipping company.
 
 If you need a tax e-invoice, we issue it with your order.
 

@@ -11,19 +11,22 @@
  * shipping cost, so a governorate order
  * paid in cash costs shipping + collection.
  *
- * Cairo and Giza keep their own shipping
- * price and no collection fee.
+ * Cairo is the only city delivered by the
+ * shop's own couriers, so it is the only
+ * one with no collection fee. Giza goes
+ * with the shipping company like the rest
+ * of the governorates.
  */
 
 export const COD_COLLECTION_FEE = 130;
 
 /*
- * The two cities priced locally.
- * Everything else is treated as a
- * governorate order.
+ * Cairo only. Giza ships with the
+ * governorates, so cash on delivery there
+ * carries the courier's collection fee.
  */
 
-export const LOCAL_CITIES = ["Cairo", "Giza"];
+export const LOCAL_CITIES = ["Cairo"];
 
 export function isLocalCity(city: string): boolean {
   return LOCAL_CITIES.includes((city || "").trim());
