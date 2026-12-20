@@ -2,6 +2,7 @@ import "../styles/Checkout.css";
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FaWhatsapp } from "react-icons/fa";
 
 import { useCart } from "../context/CartContext";
 import { useOrders } from "../context/OrderContext";
@@ -454,6 +455,27 @@ function Checkout() {
           <h2>
             {t.checkout.billingDetails}
           </h2>
+
+          {/*
+           * على الموبايل الشريط السفلي مش بيظهر
+           * في الشيك أوت، فأزرار التواصل العائمة
+           * اتشالت. الرابط ده بديل صغير ثابت
+           * في أول الفورم عشان العميل يلاقي حد
+           * يكلمه وهو بيطلب.
+           */}
+
+          <a
+            className="checkout-wa-help"
+            href={`https://wa.me/${(
+              settings.whatsapp || "201025864809"
+            ).replace(/\D/g, "")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaWhatsapp />
+
+            {t.products.catalogWhatsapp}
+          </a>
 
           <label
             className="field-label"

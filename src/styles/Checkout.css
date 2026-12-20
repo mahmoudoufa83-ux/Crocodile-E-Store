@@ -269,3 +269,39 @@ grid-template-columns:1fr;
   text-decoration: none;
   font-weight: 700;
 }
+
+/* =========================
+   MOBILE WHATSAPP HELP
+   الشريط السفلي والأزرار العائمة مش
+   ظاهرين في الشيك أوت، فالرابط ده بديل
+   ثابت في أول الفورم، على الموبايل بس.
+========================= */
+
+.checkout-wa-help{
+  display:none;
+}
+
+@media (max-width:900px){
+
+  .checkout-wa-help{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    width:fit-content;
+
+    margin:2px 0 16px;
+    padding:9px 14px;
+
+    border-radius:10px;
+    background:rgba(37,211,102,.12);
+    color:#0f7a41;
+
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+  }
+
+  .checkout-wa-help svg{
+    font-size:18px;
+  }
+}

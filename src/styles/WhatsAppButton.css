@@ -183,57 +183,19 @@
   }
 }
 
-@media (max-width:768px) {
+/*
+ * على الموبايل الأزرار العائمة بتغطي
+ * المحتوى، وكانت بتحط فوق خانة العنوان
+ * وطريقة الدفع في الشيك أوت. اتشالت من
+ * الموبايل بالكامل (حتى 900px، نفس حد
+ * الشريط السفلي). بديلها: واتساب في
+ * الشريط السفلي، وفيسبوك في الفوتر،
+ * ورابط واتساب ثابت في أول الشيك أوت.
+ */
 
-  .floating-contact {
-    right: 14px;
-    bottom: 14px;
-    gap: 10px;
-  }
-
-  /*
-   * الفيس والواتس الاتنين ظاهرين على
-   * الموبايل كمان، بس أصغر شوية عشان
-   * م يغطوش المحتوى، ومساحة تحت صفحة
-   * الشيك أوت اتظبطت في Checkout.css
-   * عشان م يغطوش زرار تأكيد الطلب.
-   */
-
-  .floating-contact-btn {
-    width: 42px;
-    height: 42px;
-    font-size: 20px;
-  }
-
-  .whatsapp-button {
-    width:56px;
-    height:56px;
-    font-size:30px;
-  }
-
-  .whatsapp-tooltip{
-    display:none;
-  }
-}
-
-@media (max-width:480px){
+@media (max-width:900px){
 
   .floating-contact{
-    right:16px;
-    bottom:16px;
-    gap:9px;
+    display:none;
   }
-
-  .floating-contact-btn{
-    width:44px;
-    height:44px;
-    font-size:21px;
-  }
-
-  .whatsapp-button{
-    width:52px;
-    height:52px;
-    font-size:28px;
-  }
-
 }
