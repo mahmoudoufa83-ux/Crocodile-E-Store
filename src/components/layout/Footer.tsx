@@ -107,7 +107,7 @@ function Footer() {
             </li>
 
             <li>
-              <a href="/#wholesale">
+              <a href="/about">
                 {t.navbar.about}
               </a>
             </li>
@@ -128,10 +128,6 @@ function Footer() {
           <h3>{t.footer.customerService}</h3>
 
           <ul>
-
-            <li>
-              <a href="/about">{t.footer.about}</a>
-            </li>
 
             <li>
               <a href="/track">
