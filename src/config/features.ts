@@ -8,4 +8,4 @@
  * بيفتحها، فمحدش يقدر يشوفها.
  */
 
-export const ABOUT_PAGE_LIVE = false;
+export const ABOUT_PAGE_LIVE = true;

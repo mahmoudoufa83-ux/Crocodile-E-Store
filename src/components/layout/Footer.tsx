@@ -130,6 +130,10 @@ function Footer() {
           <ul>
 
             <li>
+              <a href="/about">{t.footer.about}</a>
+            </li>
+
+            <li>
               <a href="/track">
                 {t.footer.trackOrder}
               </a>

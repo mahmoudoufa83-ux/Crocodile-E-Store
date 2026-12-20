@@ -400,6 +400,7 @@ const en = {
     tagline: "Printers, cartridges, toners and office supplies, original and compatible.",
     quickLinks: "Quick Links",
     customerService: "Customer Service",
+    about: "About Us",
     trackOrder: "Track Order",
     contactTitle: "Contact",
     returnsRefunds: "Returns & Refunds",

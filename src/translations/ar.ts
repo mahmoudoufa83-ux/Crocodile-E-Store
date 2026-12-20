@@ -392,6 +392,7 @@ const ar = {
     tagline: "طابعات وخراطيش وتونر ومستلزمات مكتبية، أصلي ومتوافق.",
     quickLinks: "روابط سريعة",
     customerService: "خدمة العملاء",
+    about: "من نحن",
     trackOrder: "تتبع الطلب",
     contactTitle: "تواصل معنا",
     returnsRefunds: "الاسترجاع والاسترداد",

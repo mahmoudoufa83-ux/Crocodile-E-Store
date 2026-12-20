@@ -36,3 +36,20 @@
     font-size: 15px;
   }
 }
+/* =========================
+   ABOUT PAGE WHATSAPP
+========================= */
+
+.about-whatsapp{
+  margin-top:16px;
+  font-size:16px;
+  line-height:1.9;
+}
+
+.about-whatsapp a{
+  color:#0f7a41;
+  font-weight:700;
+  text-decoration:underline;
+  direction:ltr;
+  unicode-bidi:embed;
+}
