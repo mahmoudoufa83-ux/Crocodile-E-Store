@@ -91,7 +91,12 @@ function Products() {
         ? `${category} `
         : "منتجات ";
 
-    const pageTitle = `${brandPart}${categoryPart}طابعات وأحبار وتونر في مصر | Crocodile Print Solutions`;
+    const siteBrand =
+      language === "ar"
+        ? "كروكودايل للأحبار"
+        : "Crocodile Print Solutions";
+
+    const pageTitle = `${brandPart}${categoryPart}طابعات وأحبار وتونر في مصر | ${siteBrand}`;
 
     const pageDescription = `تسوق ${brandPart}${categoryPart}طابعات، أحبار، وتونر أونلاين في مصر بأفضل الأسعار. توصيل سريع لجميع المحافظات: القاهرة، الجيزة، الإسكندرية، وباقي مصر مع Crocodile Print Solutions.`;
 
@@ -223,9 +228,11 @@ function Products() {
      */
     return () => {
       document.title =
-        "Crocodile Print Solutions";
+        language === "ar"
+          ? "كروكودايل للأحبار | طابعات وأحبار وتونر"
+          : "Crocodile Print Solutions | Printers, Inks & Toners";
     };
-  }, [category, brand]);
+  }, [category, brand, language]);
 
   /*
    * توحيد اسم الـ Category

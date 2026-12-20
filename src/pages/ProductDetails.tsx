@@ -148,7 +148,11 @@ function ProductDetails() {
      * TITLE
      */
     document.title =
-      `${productName} | ${brand} | Crocodile Print Solutions`;
+      `${productName} | ${brand} | ${
+        language === "ar"
+          ? "كروكودايل للأحبار"
+          : "Crocodile Print Solutions"
+      }`;
 
     /*
      * DESCRIPTION
@@ -348,7 +352,9 @@ function ProductDetails() {
 
     return () => {
       document.title =
-        "Crocodile Print Solutions";
+        language === "ar"
+          ? "كروكودايل للأحبار | طابعات وأحبار وتونر"
+          : "Crocodile Print Solutions | Printers, Inks & Toners";
 
       const currentCanonical =
         document.querySelector(
@@ -360,7 +366,7 @@ function ProductDetails() {
           "https://crocodilehp.com/";
       }
     };
-  }, [product]);
+  }, [product, language]);
 
   /*
    * حفظ المنتج في Recently Viewed
